@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:,">
-<meta name="version" content="6.6.61">
+<meta name="version" content="6.6.62">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>StockIQ v6.6.61</title>
+<title>StockIQ v6.6.62</title>
 <style>
 :root{
   --f-sans:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
@@ -137,7 +137,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;padding:10px 16px 8px">
     <div>
       <div style="font-size:20px;font-weight:800">Stock<em style="color:#00c8f0;font-style:normal">IQ</em></div>
-      <div style="font-family:monospace;font-size:10px;color:var(--mut)">v6.6.61 &middot; <span id="hdr-cnt">--</span> Titel &middot; Datenstand <span id="hdr-date">--</span></div>
+      <div style="font-family:monospace;font-size:10px;color:var(--mut)">v6.6.62 &middot; <span id="hdr-cnt">--</span> Titel &middot; Datenstand <span id="hdr-date">--</span></div>
       <div id="hdr-rangbasis" style="font-family:monospace;font-size:10px;color:var(--mut)">Rangbasis D1-IND seit 03.11.2026; D1 als Schatten</div>
     </div>
     <div id="hdr-rechts" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 6px;margin-left:auto;font-family:monospace;font-size:11px;color:var(--mut)">
@@ -186,7 +186,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   </div>
   <!-- S417 W-3: Filterzeile 2 (Kennzeichen), i-Punkt am Ende -->
   <div id="wl-f2" class="wl-frow" style="margin-bottom:8px">
-    <button id="wl-aw-btn" class="wf" onclick="toggleAwFilter()">Auswahl (--)</button>
+    <button id="wl-aw-btn" class="wf" onclick="toggleAwFilter()">Kaufkandidat (--)</button>
     <button id="wl-tr-btn" class="wf" onclick="toggleTrFilter()">Trend (--)</button>
     <button id="wl-u2-btn" class="wf" onclick="toggleU2Filter()">U200 (--)</button>
     <button id="wl-hi-btn" class="wf" onclick="toggleHiFilter()">HIST (--)</button>
@@ -209,7 +209,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   <div id="wl-erl-box" style="display:none">
   <div id="wl-monatskauf-erl" class="wl-erl-blk">
     <div style="margin-bottom:3px"><strong style="color:#7a9bb5">Monatskauf in f&uuml;nf Schritten</strong></div>
-    <div style="margin-bottom:3px">1. Am Monatsende den rangh&ouml;chsten BUY-Titel kaufen, der nicht im Depot liegt.</div>
+    <div style="margin-bottom:3px">1. Am Monatsende den rangh&ouml;chsten Kaufkandidaten kaufen: Rang 1 bis 5, nicht &uuml;berdehnt, ohne Warnstufe hoch, &uuml;ber der 200-Tage-Linie. Liegt er schon im Depot, ist ein Nachkauf m&ouml;glich. Gibt es keinen, geht das Geld in den Kern.</div>
     <div style="margin-bottom:3px">2. Vorher im Depot pr&uuml;fen, ob der Kauf eine Grenze des Depot-Solls (Region, Sektor, Deckel Einzeltitel) &uuml;berschreitet. Gesperrt hei&szlig;t: der Vorschlag &uuml;berspringt den Titel; die Entscheidung bleibt beim Anleger. Q und KGV sind Information, keine Auswahlregel.</div>
     <div style="margin-bottom:3px">3. Zw&ouml;lf Monate halten &ndash; auch bei R&uuml;ckschl&auml;gen und auch, wenn der Titel zwischendurch aus BUY f&auml;llt.</div>
     <div style="margin-bottom:3px">4. Am Kauftag des Monats, in dem das Pr&uuml;fdatum liegt: noch BUY und zul&auml;ssig &rarr; weitere zw&ouml;lf Monate halten; sonst entscheidest Du im Tab Monat. Titel, die nicht &uuml;ber ein BUY gekauft wurden, haben keine Verkaufsregel. Verkauf St&uuml;ck f&uuml;r St&uuml;ck, Auswahl beim Anleger.</div>
@@ -218,7 +218,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   </div>
   <div style="background:rgba(122,155,181,.07);border-left:3px solid #7a9bb5;border-radius:6px;padding:8px 12px;margin-bottom:8px;font-size:11px;color:var(--mut);line-height:1.5"><strong style="color:#7a9bb5">BUY</strong> (Stand 11/2026): BUY zeigt die Titel mit der st&auml;rksten Zw&ouml;lf-Monats-Entwicklung im Vergleich zur eigenen Branche (oberstes Zehntel). Die R&uuml;ckrechnung hat diese Gruppe als Ganzes best&auml;tigt; die H&ouml;he ist &uuml;berzeichnet, weil nur heute noch gehandelte Titel z&auml;hlen. Getestet als Korb mit zw&ouml;lf Monaten Haltedauer, nicht als Einzeltitel-Tipp.</div>
   <div id="wl-kennz-erl" style="background:rgba(122,155,181,.07);border-left:3px solid #7a9bb5;border-radius:6px;padding:8px 12px;margin-bottom:8px;font-size:11px;color:var(--mut);line-height:1.6">
-    <div style="margin-bottom:3px"><strong style="color:#7a9bb5">Auswahl</strong>: die vorderen Pl&auml;tze der BUY-Liste. Diese Gruppe hat in der R&uuml;ckrechnung am besten abgeschnitten.</div>
+    <div style="margin-bottom:3px"><strong style="color:#7a9bb5">Kaufkandidat</strong>: Rang 1 bis 5, nicht &uuml;berdehnt, ohne Warnstufe hoch, &uuml;ber der 200-Tage-Linie. Pr&auml;ferenz, ungetestet. <strong style="color:#7a9bb5">BUY gesperrt</strong>: oberstes Zehntel, aber Warnstufe hoch oder unter der 200-Tage-Linie (Grund in der Zeile). <strong style="color:#7a9bb5">gesperrt: &Uuml;berdehnung</strong>: Kurs in wenigen Monaten mindestens verdreifacht, danach um 30 % oder mehr gefallen, altes Hoch nicht zur&uuml;ckerobert; kein BUY, steht unter WATCH.</div>
     <div style="margin-bottom:3px"><strong style="color:#7a9bb5">Trend</strong>: das fr&uuml;here Kaufsignal. Es hat im Test keinen eigenen Vorteil gezeigt und dient nur der Information.</div>
     <div style="margin-bottom:3px"><strong style="color:#7a9bb5">U200</strong>: Kurs unter der 200-Tage-Linie. Ein Kennzeichen, kein Verkaufssignal.</div>
     <div style="margin-bottom:3px"><strong style="color:#7a9bb5">Schnitt</strong>: Titel, die nach beiden Rangbasen (Branchenvergleich und rohe Zw&ouml;lf-Monats-Entwicklung) im obersten Zehntel stehen. Hypothesenkandidat, ungetestet; kein Kaufhinweis.</div>
@@ -500,7 +500,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 
 <div class="page" id="p6">
   <div style="font-size:20px;font-weight:800;margin-bottom:4px">&#128218; Hilfe &amp; Bedienungsanleitung</div>
-  <div style="font-family:monospace;font-size:11px;color:var(--mut);margin-bottom:18px">StockIQ v6.6.61 &middot; Stand Juli 2026</div>
+  <div style="font-family:monospace;font-size:11px;color:var(--mut);margin-bottom:18px">StockIQ v6.6.62 &middot; Stand Juli 2026</div>
   <div style="background:#0c1420;border:2px solid #ff9f1c;border-radius:12px;padding:16px;margin-bottom:12px">
     <div style="font-size:15px;font-weight:700;margin-bottom:10px;color:#ff9f1c">&#128241; Lokal speichern &amp; als App nutzen</div>
     <div style="font-size:12px;color:var(--mut);line-height:1.9">
@@ -554,7 +554,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
       <div style="margin-bottom:3px"><strong style="color:#ff6666">SELL Abstieg</strong>: Der Titel war vor 12 Monaten BUY und ist es heute nicht mehr. Vorzeichen richtig, nicht gesichert. Getestet 12.10.2026: Ersetzen war im Mittel besser als Halten, aber nicht statistisch gesichert; der Rang hilft nicht bei der Wahl, welcher Titel bleibt. Die Verkaufsentscheidung bleibt beim Anleger.</div>
       <div style="margin-bottom:3px"><strong style="color:#7a9bb5">HOLD</strong> (nur Depot): innerhalb der Haltezeit.</div>
       <div style="margin-bottom:3px"><strong style="color:#7a9bb5">WATCH</strong>: alle &uuml;brigen.</div>
-      <div>Kennzeichen (Auswahl, Trend, U200) sind Zusatzinformation.</div>
+      <div>Kennzeichen (Kaufkandidat, Trend, U200) sind Zusatzinformation.</div>
     </div>
     <div style="padding:10px 12px;background:rgba(255,63,63,.06);border-left:3px solid #ff3f3f;border-radius:6px;margin-bottom:10px;font-family:monospace;font-size:11px">
       <div style="color:#ff6666;font-weight:700;margin-bottom:4px">SELL Abstieg</div>
@@ -636,10 +636,10 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 
   <!-- BUY / AUSWAHL / TREND (S370) -->
   <div style="background:#0c1420;border:1px solid #1a2a3a;border-radius:12px;padding:16px;margin-bottom:12px">
-    <div style="font-size:15px;font-weight:700;margin-bottom:10px;color:#7a9bb5">&#128202; BUY, Auswahl und Trend</div>
-    <div style="font-size:12px;color:var(--mut);line-height:1.7"><b>BUY</b> kennzeichnet die Titel im obersten Zehntel der Zw&ouml;lf-Monats-Entwicklung im Vergleich zur eigenen Branche. Diese Gruppe hat in der R&uuml;ckrechnung &uuml;ber 25 Jahre den Korb nach Kosten geschlagen; die H&ouml;he des Vorsprungs ist &uuml;berzeichnet, weil nur heute noch gehandelte Titel in der Rechnung stehen. <b>Auswahl</b> markiert die vorderen Pl&auml;tze der BUY-Liste &ndash; gedacht f&uuml;r ein Depot mit wenigen Einzeltiteln. <b>Trend</b> ist das fr&uuml;here Kaufsignal; es bleibt als Zusatzinformation sichtbar und hat in der R&uuml;ckrechnung keinen Vorteil gezeigt. So war es getestet: kaufen und zw&ouml;lf Monate halten. Der Kaufmonat spielte in der R&uuml;ckrechnung keine Rolle. Warten auf einen R&uuml;cksetzer und ein fester Verlust-Stopp haben das Ergebnis verschlechtert. Die BUY-Liste wird t&auml;glich neu gebildet; an der Grenze wechseln einzelne Titel von Tag zu Tag. Verl&auml;sst ein Titel die Liste, ist das kein Verkaufssignal. Ein BUY-Titel kann zugleich ein Warnzeichen tragen (zum Beispiel U200: Kurs unter der 200-Tage-Linie); beide Aussagen stehen dann nebeneinander.</div>
+    <div style="font-size:15px;font-weight:700;margin-bottom:10px;color:#7a9bb5">&#128202; BUY, Kaufkandidat und Trend</div>
+    <div style="font-size:12px;color:var(--mut);line-height:1.7"><b>BUY</b> kennzeichnet die Titel im obersten Zehntel der Zw&ouml;lf-Monats-Entwicklung im Vergleich zur eigenen Branche. Diese Gruppe hat in der R&uuml;ckrechnung &uuml;ber 25 Jahre den Korb nach Kosten geschlagen; die H&ouml;he des Vorsprungs ist &uuml;berzeichnet, weil nur heute noch gehandelte Titel in der Rechnung stehen. <b>Kaufkandidat</b> markiert die Titel auf Rang 1 bis 5, die weder &uuml;berdehnt sind noch Warnstufe hoch tragen und &uuml;ber der 200-Tage-Linie schlie&szlig;en; nur aus ihnen kommt der Kaufvorschlag (Pr&auml;ferenz, ungetestet). Ein BUY-Titel mit Warnstufe hoch oder unter der 200-Tage-Linie hei&szlig;t <b>BUY gesperrt</b>; ein &uuml;berdehnter Titel hei&szlig;t <b>gesperrt: &Uuml;berdehnung</b> und z&auml;hlt nicht als BUY. <b>Trend</b> ist das fr&uuml;here Kaufsignal; es bleibt als Zusatzinformation sichtbar und hat in der R&uuml;ckrechnung keinen Vorteil gezeigt. So war es getestet: kaufen und zw&ouml;lf Monate halten. Der Kaufmonat spielte in der R&uuml;ckrechnung keine Rolle. Warten auf einen R&uuml;cksetzer und ein fester Verlust-Stopp haben das Ergebnis verschlechtert. Die BUY-Liste wird t&auml;glich neu gebildet; an der Grenze wechseln einzelne Titel von Tag zu Tag. Verl&auml;sst ein Titel die Liste, ist das kein Verkaufssignal. Ein BUY-Titel kann zugleich ein Warnzeichen tragen (zum Beispiel U200: Kurs unter der 200-Tage-Linie); beide Aussagen stehen dann nebeneinander.</div>
   <div id="hilfe-kennz-erl" style="margin-top:10px;font-size:12px;color:var(--mut);line-height:1.7">
-    <div style="margin-bottom:3px"><strong style="color:#7a9bb5">Auswahl</strong>: die vorderen Pl&auml;tze der BUY-Liste. Diese Gruppe hat in der R&uuml;ckrechnung am besten abgeschnitten.</div>
+    <div style="margin-bottom:3px"><strong style="color:#7a9bb5">Kaufkandidat</strong>: Rang 1 bis 5, nicht &uuml;berdehnt, ohne Warnstufe hoch, &uuml;ber der 200-Tage-Linie. Pr&auml;ferenz, ungetestet. <strong style="color:#7a9bb5">BUY gesperrt</strong>: oberstes Zehntel, aber Warnstufe hoch oder unter der 200-Tage-Linie (Grund in der Zeile). <strong style="color:#7a9bb5">gesperrt: &Uuml;berdehnung</strong>: Kurs in wenigen Monaten mindestens verdreifacht, danach um 30 % oder mehr gefallen, altes Hoch nicht zur&uuml;ckerobert; kein BUY, steht unter WATCH.</div>
     <div style="margin-bottom:3px"><strong style="color:#7a9bb5">Trend</strong>: das fr&uuml;here Kaufsignal. Es hat im Test keinen eigenen Vorteil gezeigt und dient nur der Information.</div>
     <div style="margin-bottom:3px"><strong style="color:#7a9bb5">U200</strong>: Kurs unter der 200-Tage-Linie. Ein Kennzeichen, kein Verkaufssignal.</div>
     <div style="margin-bottom:3px"><strong style="color:#7a9bb5">Schnitt</strong>: Titel, die nach beiden Rangbasen (Branchenvergleich und rohe Zw&ouml;lf-Monats-Entwicklung) im obersten Zehntel stehen. Hypothesenkandidat, ungetestet; kein Kaufhinweis.</div>
@@ -650,7 +650,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   <!-- FILTER DER WATCHLIST (S297) v6.6.18 -->
   <div style="background:#0c1420;border:1px solid #1a2a3a;border-radius:12px;padding:16px;margin-bottom:12px">
     <div style="font-size:15px;font-weight:700;margin-bottom:10px;color:#00c8f0">&#128202; Filter der Watchlist</div>
-    <div style="font-size:12px;color:var(--mut);line-height:1.7;margin-bottom:10px">Die Watchlist zeigt alle bewerteten Titel. Oben stehen die Filter f&uuml;r die Auswahl der Titel (Alle, Sektor, Favoriten, fSc hoch, Dividende), darunter die Kennzeichen (Auswahl, Trend, U200, HIST, Bleibt BUY, Schnitt, Monat). Alle Filter wirken zusammen und &auml;ndern die Reihenfolge nie: Wer den Sektor &bdquo;Technologie&ldquo; und die Kachel BUY w&auml;hlt, sieht nur die BUY-Titel aus der Technologie. Jedes wirkende Element ist markiert. Findet eine Kombination keinen Titel, nennt die Liste die Filter und bietet &bdquo;Filter zur&uuml;cksetzen&ldquo;.</div>
+    <div style="font-size:12px;color:var(--mut);line-height:1.7;margin-bottom:10px">Die Watchlist zeigt alle bewerteten Titel. Oben stehen die Filter f&uuml;r die Auswahl der Titel (Alle, Sektor, Favoriten, fSc hoch, Dividende), darunter die Kennzeichen (Kaufkandidat, Trend, U200, HIST, Bleibt BUY, Schnitt, Monat). Alle Filter wirken zusammen und &auml;ndern die Reihenfolge nie: Wer den Sektor &bdquo;Technologie&ldquo; und die Kachel BUY w&auml;hlt, sieht nur die BUY-Titel aus der Technologie. Jedes wirkende Element ist markiert. Findet eine Kombination keinen Titel, nennt die Liste die Filter und bietet &bdquo;Filter zur&uuml;cksetzen&ldquo;.</div>
     <div style="overflow-x:auto">
     <table style="width:100%;border-collapse:collapse;font-size:11px;color:var(--mut)">
       <tr><th style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a;text-align:left;color:#dce8f5">Bedienelement</th><th style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a;text-align:left;color:#dce8f5">Wirkung</th><th style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a;text-align:left;color:#dce8f5">Art</th><th style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a;text-align:left;color:#dce8f5">&bdquo;Alle&ldquo; setzt zur&uuml;ck</th></tr>
@@ -659,7 +659,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
       <tr><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a"><b>&#9733; Fav</b></td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Nur als Favorit markierte Titel. Ohne Favoriten erscheint statt der Markierung ein Hinweis. Favoriten ohne aktuelle Bewertung werden nicht angezeigt; die Zahl im Knopf z&auml;hlt sie trotzdem mit.</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Filter (Zeile 1)</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">ja</td></tr>
       <tr style="background:#0a1628"><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a"><b>fSc hoch</b></td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Nur Titel mit hohem Fundamentalwert.</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Filter (Zeile 1)</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">ja</td></tr>
       <tr><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a"><b>Dividende</b></td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Nur Titel mit hoher Dividendenrendite. Eine einmalige Sonderdividende kann die Rendite vor&uuml;bergehend erh&ouml;hen.</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Filter (Zeile 1)</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">ja</td></tr>
-      <tr style="background:#0a1628"><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a"><b>Auswahl (n)</b></td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Nur Titel mit dem Kennzeichen Auswahl (vordere Pl&auml;tze der BUY-Liste).</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Filter (Kennzeichen)</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">ja</td></tr>
+      <tr style="background:#0a1628"><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a"><b>Kaufkandidat (n)</b></td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Nur Titel mit dem Kennzeichen Kaufkandidat (Rang 1 bis 5 ohne Sperre).</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Filter (Kennzeichen)</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">ja</td></tr>
       <tr><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a"><b>Trend (n)</b></td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Nur Titel mit dem Kennzeichen Trend (fr&uuml;heres Kaufsignal), bei jedem Etikett.</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Filter (Kennzeichen)</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">ja</td></tr>
       <tr style="background:#0a1628"><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a"><b>U200 (n)</b></td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Nur Titel unter der 200-Tage-Linie, bei jedem Etikett. Ein Kennzeichen, kein Verkaufssignal.</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Filter (Kennzeichen)</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">ja</td></tr>
       <tr><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a"><b>HIST (n)</b></td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Nur Titel mit dem fr&uuml;heren Verkaufssignal aus dem MACD-Histogramm, bei jedem Etikett. Ohne belegte Vorhersagekraft.</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Filter (Kennzeichen)</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">ja</td></tr>
@@ -770,6 +770,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
         </tr>
       </thead>
       <tbody>
+<tr><td style="padding:5px 8px;color:#00e57a">v6.6.62</td><td style="padding:5px 8px;color:var(--mut)">Kaufregel: Kaufvorschlag nur aus Rang 1 bis 5, ohne &Uuml;berdehnung, ohne Warnstufe hoch, &uuml;ber der 200-Tage-Linie; ein gehaltener Titel kann nachgekauft werden (bis zur Einzelposition). Etikett &bdquo;gesperrt: &Uuml;berdehnung&ldquo; (unter WATCH) und &bdquo;BUY gesperrt&ldquo; mit Grund; Kennzeichen &bdquo;Kaufkandidat&ldquo; statt &bdquo;Auswahl&ldquo;; Zeile &bdquo;n von 5 R&auml;ngen frei&ldquo; im Monatsentscheid.</td><td style="padding:5px 8px;color:var(--mut)">01.12.2026</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.61</td><td style="padding:5px 8px;color:var(--mut)">Buchung mit Herkunft: Pflichtfeld &bdquo;Herkunft der Entscheidung&ldquo; (Empfehlung des Systems oder Eigenes Urteil) bei Einzeltiteln, ETF und im Monatsentscheid; jede neue Buchung speichert den Stand des geladenen Laufs (Datum, Etikett, Rang, Warnstufe, Sperren); Hinweis, wenn Buchungsdatum und Lauf abweichen; Spalte Herkunft in der Historie.</td><td style="padding:5px 8px;color:var(--mut)">27.11.2026</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.60</td><td style="padding:5px 8px;color:var(--mut)">Verlauf je Einzeltitel: Aufklapper &bdquo;Verlauf (Beschreibung, keine Empfehlung)&ldquo; im Monatsentscheid und im Bestand &ndash; Linienbild, Tabelle je Quartalsende mit letztem Schluss, Kennwerte; Positionswerte nur auf diesem Ger&auml;t; geladen erst beim &Ouml;ffnen.</td><td style="padding:5px 8px;color:var(--mut)">27.11.2026</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.59</td><td style="padding:5px 8px;color:var(--mut)">Monatsentscheid: &bdquo;F&auml;llig: pr&uuml;fen&ldquo; mit zwei Listen (Gekauft auf StockIQ-Empfehlung (BUY) / Andere K&auml;ufe (ohne BUY-Empfehlung)); Halten ist der Normalfall, Pr&uuml;fentscheid mit Protokoll, Momentaufnahme je Position, Abstand zur Grenze, Frage 5 im Profil.</td><td style="padding:5px 8px;color:var(--mut)">26.11.2026</td></tr>
@@ -866,7 +867,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 <div id="p8" style="display:none;padding:14px">
   <div style="font-size:18px;font-weight:800;margin-bottom:4px">&#128200; Bestand</div>
   <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:14px">
-    Einzeltitel und ETF &middot; Wertentwicklung &middot; v6.6.61
+    Einzeltitel und ETF &middot; Wertentwicklung &middot; v6.6.62
   </div>
   <div id="dp-summary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:14px"></div>
   <div style="background:#0c1420;border:1px solid #1a2a3a;border-radius:12px;padding:14px;margin-bottom:14px">
@@ -1062,7 +1063,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   </details>
 </div><!-- Ende p8 Bestand -->
 
-<div style="font-family:monospace;font-size:10px;color:var(--mut);text-align:center;padding:8px">StockIQ v6.6.61 &middot; Claude (Anthropic) &middot; Juni 2026</div>
+<div style="font-family:monospace;font-size:10px;color:var(--mut);text-align:center;padding:8px">StockIQ v6.6.62 &middot; Claude (Anthropic) &middot; Juni 2026</div>
 
 <!-- ============================================================
      CORE DATA & SCORING
@@ -2094,7 +2095,7 @@ function mpErlToggle(){
    Bericht Rotation (wlBucket BUY == buyIsD1, buyRef12m === true). */
 function u200Is(s){ return isSell(mSig(s)); }
 function histIs(s){ return mSig(s)==='sell_hist'; }
-function bleibtBuy(t){ return buyIsD1(t)&&buyRef12m(t)===true; }
+function bleibtBuy(t){ return krBuyLbl(t)&&buyRef12m(t)===true; }  /* S645: Etikett BUY (wie Bericht Rotation ueber wlBucket) */
 /* S417 W-2: Dividende -- Schwelle nur in WL_DV_MIN, nie im Seitentext. */
 function dvHoch(t){
   var d=kgvDat(t);
@@ -2113,6 +2114,7 @@ function rWL(){
   var i,s,t,scored;
   var buys=0,abst=0,watches=0;
   var n={aw:0,tr:0,u2:0,hi:0,bb:0,sn:0,mo:0};  /* S383/S417/S523/S598: Chip-Zahlen */
+  krBuild();  /* S645: Kaufstatus je Lauf neu (Soll-Stufe kann sich geaendert haben) */
   _wlMoSet=monatMenge();  /* S598: Menge Schritt 4 einmal je Lauf, vor Zaehlung und Zeilenauswahl */
   rMpZeile();
   /* S417 W-5: Fav ohne Favoriten wirkt nicht -- Hinweis statt Markierung. */
@@ -2152,7 +2154,7 @@ function rWL(){
   /* S395 R-1 / S417 W-7: SELL Abstieg zeigt "--", solange die Projektion
      fehlt (AP-3: nie 0 statt fehlend), und ist dann nicht antippbar. */
   if(kpi)kpi.innerHTML=
-    wlKachel('buy','BUY',buys,'#00e57a',true,'BUY zeigt die Titel mit der st&auml;rksten Zw&ouml;lf-Monats-Entwicklung im Vergleich zur eigenen Branche (oberstes Zehntel). Getestet als Korb mit zw&ouml;lf Monaten Haltedauer, nicht als Einzeltitel-Tipp.')
+    wlKachel('buy','BUY',buys,'#00e57a',true,'BUY zeigt die Titel mit der st&auml;rksten Zw&ouml;lf-Monats-Entwicklung im Vergleich zur eigenen Branche (oberstes Zehntel). Getestet als Korb mit zw&ouml;lf Monaten Haltedauer, nicht als Einzeltitel-Tipp. Titel mit Sperre &Uuml;berdehnung z&auml;hlen hier nicht.')
     +wlKachel('abstieg','SELL Abstieg',_abAkt?abst:'--','#ff6666',_abAkt,(refIndFehlt()?REF_IND_AB+' ':'')+'Rangbasis D1-IND. Diese Titel standen vor zw&ouml;lf Monaten auf BUY und stehen heute nicht mehr dort. Vorzeichen richtig, nicht gesichert. Getestet 12.10.2026: Ersetzen war im Mittel besser als Halten, aber nicht statistisch gesichert; der Rang hilft nicht bei der Wahl, welcher Titel bleibt. Die Verkaufsentscheidung bleibt beim Anleger. Im Bestand entscheidet der Kauftag im Monat des Pr&uuml;fdatums.')
     +wlKachel('watch','WATCH',watches,'#00c8f0',true,'Beobachten. Kein Kauf- und kein Verkaufshinweis.');
   wlRend(scored);
@@ -2224,7 +2226,7 @@ function wlAktiveFilter(){
   if(FSC_FILTER) a.push('fSc hoch');
   if(WL_DV_FILTER) a.push('Dividende');
   if(WL_SEARCH) a.push('Suche &quot;'+wlEsc(WL_SEARCH)+'&quot;');
-  if(WL_AW_FILTER) a.push('Auswahl');
+  if(WL_AW_FILTER) a.push('Kaufkandidat');  /* S645 */
   if(WL_TR_FILTER) a.push('Trend');
   if(WL_U2_FILTER) a.push('U200');
   if(WL_HI_FILTER) a.push('HIST');
@@ -2283,8 +2285,8 @@ var _srIcoMap={'#00e57a':'&#128994;','#ffab00':'&#128993;','#ff5252':'&#128308;'
 function srAmpelCls(sig,sr,t){
   if(!SR_AMPEL_ON) return '';
   if(sr===null||sr===undefined) return '';
-  /* S-13: die Ampel folgt dem NEUEN BUY, nicht mehr dem Rohsignal. */
-  var isBuySig=buyIsD1(t);
+  /* S-13: die Ampel folgt dem NEUEN BUY, nicht mehr dem Rohsignal. S645: Etikett BUY (ohne Sperre Ueberdehnung). */
+  var isBuySig=krBuyLbl(t);
   var isSellSig=isSell(sig);
   if(isBuySig){
     if(sr>=1&&sr<=3) return '#00e57a';
@@ -2297,7 +2299,7 @@ function srAmpelCls(sig,sr,t){
   return '';
 }
 function srAmpTitle(sig,sr,col,t){
-  var isBuySig=buyIsD1(t);
+  var isBuySig=krBuyLbl(t);  /* S645 */
   if(isBuySig){
     if(col==='#00e57a') return 'sr-Ampel BUY: Top-Sektor (Rang '+sr+' von 11) -- Sektor stuetzt Kauf';
     if(col==='#ffab00') return 'sr-Ampel BUY: Bottom-Sektor (Rang '+sr+' von 11) -- Kauf gegen Gegenwind, zweimal pruefen';
@@ -2325,7 +2327,7 @@ function srAmpTitle(sig,sr,col,t){
    Eimer SELL (sell_ma, weak) und HOLD (Sell-Blocker) sind entfallen;
    sell_ma ist nur noch das Kennzeichen U200, weak und hold tragen WATCH. */
 function wlBucket(sig,t){
-  if(buyIsD1(t)) return 'BUY';
+  if(krBuyLbl(t)) return 'BUY';  /* S645 W-13: Sperre Ueberdehnung zaehlt nicht in der Kachel BUY */
   if(sellAbstieg(t)) return 'ABSTIEG';
   return 'WATCH';
 }
@@ -2658,9 +2660,65 @@ function awBuild(){
    aufloest. Der Umweg ueber rec.ticker loest den ALIAS-Fall: _awSet
    kennt nur den Rohticker, _scoresIdx auch den Alias-Schluessel. */
 function awIs(t){
+  /* S645 (HALT 0 Frage 2 A, Kla 30.11.2026): das Kennzeichen 'Auswahl' ist durch das Kennzeichen 'Kaufkandidat' ersetzt
+     (Konzept Depot-Soll 3.6.16). awIs bleibt der Name des EINEN Lesers (sigMarks, Chip, wlRowPass) und fragt krKandidat.
+     _awSet (awBuild, Top-h der BUY-Liste, K03) bleibt als Messgroesse ohne Anzeige-Leser. */
+  return krKandidat(t);
+}
+/* ---- S645 (Konzept Depot-Soll 3.6.16 N21, 3.6.17 N22 W-13/W-14): Kaufstatus je Titel. EINE Stelle fuer Kennzeichen
+   Kaufkandidat, Etikett 'BUY gesperrt' / 'gesperrt: Ueberdehnung', Kachel BUY, Stufe Kaufregel der Zulassung und 'noch BUY'.
+   Bedingungen am Lauftag: (1) Rang 1 bis KR_RANG_MAX nach D1-IND (rang12m); (2) keine Ueberdehnung (meUebdWerte 3.6.15, mit
+   ueb_quelle_status und Soll-Stufe ueberdehnung_sperre wie meUebdKontext); (3) keine Warnstufe hoch (meWarnHoch, jede
+   Anlageorientierung); (4) Schluss ueber der 200-Tage-Linie (above200). Null-Regel: fehlt der Wert zu (2), (3) oder (4),
+   sperrt die Bedingung nicht (Hinweis). BUY-Menge, Rang und Messreihen bleiben das oberste Zehntel (buyIsD1).
+   Cache _krMap je Datenladung und vor jeder Watchlist- und Pruefrechnung neu (krBuild); krWerte ist rein. ---- */
+var KR_RANG_MAX=5;  /* Konzept 3.6.16 Startwert, Aenderung nur ueber Form 1 */
+var KR_PROT_RANG=12;  /* Protokoll: Rang 1 bis 12 je Kauftag (3.6.16 Messung) */
+var KR_GRUND={uebd:'\u00dcberdehnung',warn:'Steilanstieg: Warnstufe hoch',trend:'unter der 200-Tage-Linie',rang:'Rang au\u00dferhalb 1 bis 5'};
+var KR_UEBD_LBL='gesperrt: \u00dcberdehnung';
+var KR_SPERR_LBL='BUY gesperrt';
+var KR_KAND_TTL='Kaufkandidat: Rang 1 bis 5, ohne \u00dcberdehnung, ohne Warnstufe hoch, \u00fcber der 200-Tage-Linie. Pr\u00e4ferenz, ungetestet; der Kaufvorschlag im Tab Monat pr\u00fcft zus\u00e4tzlich die Grenzen Deines Depots.';
+var _krMap={},_krVoll=false;
+function krWerte(rec,mac,aus){
+  var o={buy:false,rang:null,uebdW:null,uebd:false,warn:null,ueber200:null,rangOk:false,sperre:[],hinweis:[],kandidat:false},g,w;
+  if(!rec||typeof rec!=='object'||!rec.ticker) return o;
+  o.buy=buyIsD1(rec.ticker);
+  g=rang12m(rec.ticker); o.rang=g?g.r:null; o.rangOk=(o.rang!==null&&o.rang<=KR_RANG_MAX);
+  w=(mac&&mac.ueb_quelle_status==='ok')?meUebdWerte(rec,mac.run_date):{status:'nicht_bestimmbar'};
+  if(aus){ w.status_an=w.status; w.status='stufe_aus'; }
+  o.uebdW=w; o.uebd=(w.status==='sperre_ueberdehnung');
+  o.warn=meWarnHoch(rec);
+  o.ueber200=(rec.above200===true)?true:((rec.above200===false)?false:null);
+  if(o.uebd) o.sperre.push(KR_GRUND.uebd);
+  if(o.warn===true) o.sperre.push(KR_GRUND.warn); else if(o.warn===null) o.hinweis.push('Warnstufe nicht bestimmbar');
+  if(o.ueber200===false) o.sperre.push(KR_GRUND.trend); else if(o.ueber200===null) o.hinweis.push('Lage zur 200-Tage-Linie nicht bestimmbar');
+  if(w.status==='nicht_bestimmbar') o.hinweis.push('\u00dcberdehnung nicht bestimmbar');
+  o.kandidat=o.buy&&o.rangOk&&o.sperre.length===0;
+  return o;
+}
+function krBuild(){
+  var mac=(typeof FD!=='undefined'&&FD&&FD['__macro__'])?FD['__macro__']:null,s=null,aus,i,rec;
+  try{ s=dpSollLoad(); }catch(e){ s=null; }
+  aus=!!(s&&s.ueberdehnung_sperre===false);
+  _krMap={}; _krVoll=false;
+  if(typeof _scoresArr==='undefined'||!_scoresArr||!_scoresArr.length) return;
+  for(i=0;i<_scoresArr.length;i++){ rec=_scoresArr[i]; if(rec&&typeof rec==='object'&&rec.ticker) _krMap[rec.ticker]=krWerte(rec,mac,aus); }
+  _krVoll=true;
+}
+function krStatus(t){
   var rec=(typeof _scoresIdx!=='undefined'&&_scoresIdx)?_scoresIdx[t]:null;
-  if(!rec||typeof rec!=='object'||!rec.ticker) return false;
-  return _awSet[rec.ticker]===true;
+  if(!rec||typeof rec!=='object'||!rec.ticker) return null;
+  if(!_krVoll) krBuild();
+  return _krMap.hasOwnProperty(rec.ticker)?_krMap[rec.ticker]:null;
+}
+function krUebd(t){ var k=krStatus(t); return !!(k&&k.buy&&k.uebd); }  /* W-13/W-14: oberstes Zehntel mit Sperre Ueberdehnung */
+function krKandidat(t){ var k=krStatus(t); return !!(k&&k.kandidat); }
+function krBuyLbl(t){ return buyIsD1(t)&&!krUebd(t); }  /* Etikett BUY oder 'BUY gesperrt': Kachel und Gruppe BUY */
+/* Klartext 3.6.15 Nr. 5 am Titel mit Sperre Ueberdehnung, dazu Rate und Etikett; weitere Sperren nebeneinander */
+function krUebdText(k){
+  var r=[],i;
+  for(i=0;i<k.sperre.length;i++) if(k.sperre[i]!==KR_GRUND.uebd) r.push(k.sperre[i]);
+  return meUebdText(k.uebdW)+'. '+ME_UEBD_RATE+' ('+ME_UEBD_ETIKETT+')'+(r.length?' Weitere Sperren: '+r.join(', ')+'.':'');
 }
 
 /* ---- Etikett und Kennzeichen (EINE Stelle fuer WL und Depot) --------
@@ -2684,10 +2742,7 @@ function sigPill(txt,col,title){
    Verrechnung. */
 function sigMarks(t,sig){
   var m=[],isBuy=buyIsD1(t);
-  if(isBuy&&awIs(t)) m.push({txt:'Auswahl',col:'#00c8f0',
-    ttl:'Auswahl: vordere Plaetze der BUY-Liste. '
-      + 'Rueckrechnung bestanden, mit Vorbehalt: der Vorsprung stammt '
-      + 'ueberwiegend aus den Jahren bis 2011.'});
+  if(isBuy&&awIs(t)) m.push({txt:'Kaufkandidat',col:'#00c8f0',ttl:KR_KAND_TTL});  /* S645: ersetzt 'Auswahl' (HALT 0 Frage 2 A) */
   /* S395 R-1: Pillen PEG-BLK/RSI-BLK entfallen -- Bewertung und
      Ueberdehnung stehen nur noch als Information in der Detailansicht. */
   /* S394 R-4: sell_ma nur noch als neutrales Kennzeichen U200, bei jedem
@@ -2755,15 +2810,15 @@ var ME_ANLEITUNG=[
   'So gehst du am Kauftag vor (einmal im Monat, Standard: letzter Handelstag).',
   'Vorher: Im Tab Bestand die Buchungen pr\u00fcfen; Cash und Werte au\u00dferhalb des Depots auf diesem Ger\u00e4t eintragen. Entscheide jeden Monat auf demselben Ger\u00e4t -- die Daten bleiben im Browser und werden nicht abgeglichen.',
   '0 Anlageklassen: Zuerst vergleicht die Seite jede Anlageklasse mit deinem Soll. Liegen Aktien \u00fcber ihrem Korridor, geht frisches Geld in die Klasse, die am weitesten unter ihrem Soll liegt -- in das Referenzpapier, das du f\u00fcr diese Klasse gew\u00e4hlt hast. Liegt der riskante Teil (Aktien, Gold, BTC, Rohstoffe) \u00fcber der Grenze deiner Anlageorientierung, geht frisches Geld nur in Anleihen oder Cash; ein Kauf bleibt m\u00f6glich, wenn ihn ein Verkauf aus Schritt 1 in derselben Anlageklasse bezahlt und das Gekaufte nicht riskanter ist als das Verkaufte (bei Aktien: Warnstufe gleich oder niedriger, ein ETF statt eines Einzeltitels ist erlaubt, umgekehrt nicht). Fehlen Cash oder Werte au\u00dferhalb, ist das Ergebnis nur ein Hinweis.',  /* S612 B-4: Zeile 0 nach Konzept 3.6.7 (N16); Zeile 4 folgt mit D-3b */
-  '1 F\u00e4llig: pr\u00fcfen: Die Seite zeigt Positionen, deren Pr\u00fcfdatum im Kaufmonat liegt oder fr\u00fcher, in zwei Listen. Gekauft auf StockIQ-Empfehlung (BUY): heute noch BUY und zul\u00e4ssig -- weitere 12 Monate; sonst entscheidest Du. Andere K\u00e4ufe (ohne BUY-Empfehlung): Du siehst Zul\u00e4ssigkeit und Verlauf, keine Verkaufsempfehlung. Halten ist der Normalfall: ohne Deinen Entscheid wird nichts verkauft, die Position wartet bis zum n\u00e4chsten Kauftag. Ein Verkauf tr\u00e4gt einen Grund (Verlauf, Risikobudget, Geldbedarf, Tausch). Verkauft wird St\u00fcck f\u00fcr St\u00fcck.',  /* S620 B-9: Textvorschlag HALT 1 */
+  '1 F\u00e4llig: pr\u00fcfen: Die Seite zeigt Positionen, deren Pr\u00fcfdatum im Kaufmonat liegt oder fr\u00fcher, in zwei Listen. Gekauft auf StockIQ-Empfehlung (BUY): heute noch BUY und zul\u00e4ssig -- weitere 12 Monate; sonst entscheidest Du. Ein Titel mit Sperre \u00dcberdehnung gilt dabei nicht als BUY. Andere K\u00e4ufe (ohne BUY-Empfehlung): Du siehst Zul\u00e4ssigkeit und Verlauf, keine Verkaufsempfehlung. Halten ist der Normalfall: ohne Deinen Entscheid wird nichts verkauft, die Position wartet bis zum n\u00e4chsten Kauftag. Ein Verkauf tr\u00e4gt einen Grund (Verlauf, Risikobudget, Geldbedarf, Tausch). Verkauft wird St\u00fcck f\u00fcr St\u00fcck.',  /* S620 B-9: Textvorschlag HALT 1 */
   '2 Platz: Liegt der Einzeltitel-Teil nach den Verk\u00e4ufen unter dem Deckel? Gesperrt: kein Einzeltitel-Kauf, weiter mit 3.',
   '3 Kern: Liegt der Kern-ETF unter seinem Band, geht das Geld zuerst dorthin; kommt kein Kauf zustande, ebenfalls.',
-  '4 Zulassung: F\u00fcr jeden BUY-Titel ohne Depotposition zeigt die Seite, was ein Kauf in Durchschnittsgr\u00f6\u00dfe mit Region, Sektor und Deckel macht: frei, Hinweis oder gesperrt. Dazu pr\u00fcft sie die Kaufbremse, die Regel deiner Anlageorientierung zu Titeln nach steilem Anstieg und die Bewertung: ein Titel im teuersten Drittel der Kandidaten nach KGV* ist gesperrt, wenn seine Qualit\u00e4t in der unteren H\u00e4lfte liegt oder sein Gewinn nicht w\u00e4chst. Ein Titel, dessen Kurs sich in wenigen Monaten mindestens verdreifacht hat, danach um 30 % oder mehr gefallen ist und sein altes Hoch nicht wieder erreicht hat, ist gesperrt, bis er das Hoch \u00fcberschreitet oder ein Jahr vergangen ist.',  /* S613 B-5: Zeile 4 nach Konzept 3.6.7 */
-  '5 Vorschlag: der rangh\u00f6chste zugelassene Titel und die drei besten Paare aus Verkauf und Kauf. Das Dreieck ist das Warnetikett nach steilem Anstieg. Ob es den Kauf sperrt, h\u00e4ngt von deiner Anlageorientierung und den Grenzen im Soll ab: bei Kapitalerhalt immer, sonst erst, wenn das Depot schon so viele Positionen mit Warnstufe hoch h\u00e4lt, wie das Soll erlaubt (Schritt 4). Die Vergleichszeile zeigt, was die Rangliste allein und die Challenger gekauft h\u00e4tten: Beobachtung, keine Empfehlung.',
+  '4 Zulassung: F\u00fcr jeden BUY-Titel zeigt die Seite, was ein Kauf in Durchschnittsgr\u00f6\u00dfe mit Region, Sektor und Deckel macht: frei, Hinweis oder gesperrt. Kaufvorschlag wird nur ein Titel auf Rang 1 bis 5, der nicht \u00fcberdehnt ist, keine Warnstufe hoch tr\u00e4gt und \u00fcber der 200-Tage-Linie schlie\u00dft. Einen Titel, den Du schon h\u00e4ltst, kannst Du nachkaufen, solange die Position die Grenze f\u00fcr eine Einzelposition im Soll nicht \u00fcberschreitet; das Pr\u00fcfdatum bleibt das des Erstkaufs. Dazu pr\u00fcft sie die Kaufbremse, die Regel Deiner Anlageorientierung und die Bewertung: ein Titel im teuersten Drittel der Kandidaten nach KGV* ist gesperrt, wenn seine Qualit\u00e4t in der unteren H\u00e4lfte liegt oder sein Gewinn nicht w\u00e4chst. Ein Titel, dessen Kurs sich in wenigen Monaten mindestens verdreifacht hat, danach um 30 % oder mehr gefallen ist und sein altes Hoch nicht wieder erreicht hat, ist gesperrt, bis er das Hoch \u00fcberschreitet oder ein Jahr vergangen ist.',  /* S613 B-5: Zeile 4 nach Konzept 3.6.7 */
+  '5 Vorschlag: der rangh\u00f6chste zugelassene Titel und die drei besten Paare aus Verkauf und Kauf; dazu die Zeile, wie viele der R\u00e4nge 1 bis 5 frei sind und was die \u00fcbrigen sperrt. Erf\u00fcllt kein Titel alle Bedingungen, gibt es in diesem Monat keinen Einzeltitel-Kauf (Schritt 3). Das Dreieck ist das Warnetikett nach steilem Anstieg; Warnstufe hoch sperrt den Kaufvorschlag f\u00fcr jede Anlageorientierung (Schritt 4). Die Vergleichszeile zeigt, was die Rangliste allein und die Challenger gekauft h\u00e4tten: Beobachtung, keine Empfehlung.',
   '6 Buchung: Verkauf und Kauf eintragen. Weichst du vom Vorschlag ab, nenne den Grund. Danach das Exportpaket ziehen.',
   'Was getestet ist: die Auswahl nach Rang, als Korb. Die Grenzen (Anlageklassen, riskanter Teil, Deckel, Region, Sektor) und die Sperren nach Bewertung und \u00dcberdehnung sind deine Pr\u00e4ferenzen, ungetestet.'  /* S613 B-5: Textregel Kla 24.11.2026 (W-7) */
 ];
-var ME_PROFIL_HILFE_TXT='Deine Anlageorientierung steuert, wie der Monatsentscheid mit Titeln mit Warnstufe hoch umgeht: Kapitalerhalt kauft keine, Ausgewogen h\u00f6chstens eine im ganzen Depot, Rendite-max h\u00f6chstens eine je Sektor. Die Zeile Riskanter Teil zeigt die Obergrenze deiner Orientierung und den schlechtesten Ertrag nach zwei Jahren im R\u00fcckblick. Alles sind Pr\u00e4ferenzen, verbindlich f\u00fcr den Vorschlag und ungetestet; du kannst in Schritt 6 mit Grund abweichen.';  /* S593 A-7: Absatz Anlageorientierung (Wortlaut Brief); eine Konstante */
+var ME_PROFIL_HILFE_TXT='Einen Titel mit Warnstufe hoch schl\u00e4gt der Monatsentscheid f\u00fcr keine Anlageorientierung vor (Kaufregel, Schritt 4). Deine Anlageorientierung steuert die Obergrenze des riskanten Teils: Die Zeile Riskanter Teil zeigt die Obergrenze deiner Orientierung und den schlechtesten Ertrag nach zwei Jahren im R\u00fcckblick. Alles sind Pr\u00e4ferenzen, verbindlich f\u00fcr den Vorschlag und ungetestet; du kannst in Schritt 6 mit Grund abweichen.';  /* S593 A-7: Absatz Anlageorientierung (Wortlaut Brief); eine Konstante */
 function meAnleitungHtml(){ var h='',i; for(i=0;i<ME_ANLEITUNG.length;i++) h+='<div class="me-anl-z" style="margin-bottom:4px">'+ME_ANLEITUNG[i]+'</div>'; return h+'<div class="me-anl-profil" style="margin-bottom:4px">'+ME_PROFIL_HILFE_TXT+'</div>'; }
 /* Muster wlErlToggle: beim Laden zu, Zustand nicht gespeichert */
 function meAnlToggle(){
@@ -2802,14 +2857,17 @@ function kzAbschnitt(liste){
 }
 /* sigView: EINZIGE Etikettbildung. Rueckgabe {buy,lbl,col,bdg,ttl}. */
 function sigView(t,sig){
-  var isBuy=buyIsD1(t),lbl,col;
+  var isBuy=buyIsD1(t),k=isBuy?krStatus(t):null,lbl,col,ttl='',grund='';
   /* S394 R-2: Rangfolge wie wlBucket; SELL MA, WEAK, HOLD*, HOLD entfallen.
-     S395 R-1: PEG-BLK/RSI-BLK entfallen, pb und rsi_block tragen WATCH. */
-  if(isBuy)                  { lbl='BUY';              col='#00e57a'; }
-  else if(sellAbstieg(t))    { lbl='SELL Abstieg';     col='#ff6666'; }
-  else                       { lbl='WATCH';            col='#7a9bb5'; }
-  return {buy:isBuy,lbl:lbl,col:col,bdg:sigBadges(t,sig),
-          ttl:isBuy?buyTitle(t):(lbl==='SELL Abstieg'?ABST_TTL:'')};  /* S423 G: Etikett SELL Abstieg */
+     S395 R-1: PEG-BLK/RSI-BLK entfallen, pb und rsi_block tragen WATCH.
+     S645 (3.6.16 Anzeige, N22 W-13): oberstes Zehntel mit Sperre Ueberdehnung -> 'gesperrt: Ueberdehnung' ohne BUY (buy false,
+     Gruppe WATCH, HALT 0 Frage 3 A); mit Sperre Warnstufe hoch oder unter der 200-Tage-Linie -> 'BUY gesperrt' mit Grund. */
+  if(isBuy&&k&&k.uebd)                { isBuy=false; lbl=KR_UEBD_LBL; col='#ffab00'; grund=krUebdText(k); ttl=grund; }
+  else if(isBuy&&k&&k.sperre.length)  { lbl=KR_SPERR_LBL; col='#9be7bd'; grund=k.sperre.join(', '); ttl=KR_SPERR_LBL+': '+grund; }
+  else if(isBuy)                      { lbl='BUY';              col='#00e57a'; ttl=buyTitle(t); }
+  else if(sellAbstieg(t))             { lbl='SELL Abstieg';     col='#ff6666'; ttl=ABST_TTL; }  /* S423 G: Etikett SELL Abstieg */
+  else                                { lbl='WATCH';            col='#7a9bb5'; }
+  return {buy:isBuy,lbl:lbl,col:col,bdg:sigBadges(t,sig),ttl:ttl,grund:grund};
 }
 function wlRend(scored){
   /* S395: Drei Gruppen: BUY (= D1), SELL Abstieg, WATCH -- Zuordnung in wlBucket. */
@@ -2884,7 +2942,7 @@ function wlRend(scored){
     h+='<div class="wl-rl"><span class="wl-rang" style="font-family:monospace;font-size:10px;color:'+topC+'"'+(rg===null?'':' title="Rang '+rg.r+' von '+rg.n+' (Zw&ouml;lf-Monats-Entwicklung im Vergleich zur Branche)"')+'>'+(rg===null?'--':rg.r)+'</span><span style="font-size:15px;font-weight:800;flex-shrink:0">'+s.t+'</span>'+armBdg(s.t)+'<span class="wl-rn">'+dName(s)+'</span></div>';
     var _sC=WL2[s.t]?'#ff9f1c':'#456278';
     var _sB='<button onclick="event.stopPropagation();wl2Toggle(\''+s.t+'\');rWL();" style="font-size:14px;color:'+_sC+';background:transparent;border:none;cursor:pointer;padding:2px 4px;min-width:28px;min-height:28px;line-height:1">'+(WL2[s.t]?'&#9733;':'&#9734;')+'</button>';
-    h+='<div class="wl-rb">'+sktBdg+hcBdg+'<span title="'+_sv.ttl+'" style="font-family:monospace;font-size:10px;padding:2px 7px;border-radius:4px;background:rgba(255,255,255,.06);color:'+sc2+'">'+slbl+'</span>'+_sv.bdg+(_sv.buy?warnBdg(s.t):'')+srAmpBdg+dB+_sB+'</div></div>';  /* S441 C.1: Score-Badge entfaellt (nur Detail Block 2) */
+    h+='<div class="wl-rb">'+sktBdg+hcBdg+'<span title="'+_sv.ttl+'" style="font-family:monospace;font-size:10px;padding:2px 7px;border-radius:4px;background:rgba(255,255,255,.06);color:'+sc2+'">'+slbl+'</span>'+_sv.bdg+(buyIsD1(s.t)?warnBdg(s.t):'')+srAmpBdg+dB+_sB+'</div></div>';  /* S441 C.1: Score-Badge entfaellt (nur Detail Block 2) */
     /* S459: genau vier Zellen 12M, Q, KGV, Div; KGV neutral ohne Farbe (S405). Schmal bricht die Zeile um (.wl-kz). */
     h+='<div class="wl-kz">';
     h+='<div class="wl-12m" style="font-family:monospace;font-size:10px"><span style="color:var(--mut)">12M </span><span>'+r12D+'</span></div>';
@@ -2901,6 +2959,7 @@ function wlRend(scored){
       h+='<div style="font-family:monospace;font-size:10px;color:#ffd700;margin-top:4px">&#11088; Score+Mom+Sektor konvergent (Kontext)'+sktLabel+'</div>';
     }
     if(isAbst){h+='<div style="font-family:monospace;font-size:10px;color:#ff6666;margin-top:4px">vor 12 Monaten BUY, heute nicht</div>';}
+    if(_sv.grund){h+='<div class="wl-sperre" style="font-family:monospace;font-size:10px;color:'+_sv.col+';margin-top:4px">'+(_sv.lbl===KR_SPERR_LBL?'gesperrt: ':'')+_sv.grund+'</div>';}  /* S645 */
     h+='</div>';
     return h;
   }
@@ -2999,7 +3058,9 @@ function wlDetail(ticker){
   /* S398 R-2: Begruendungszeile = Etikett in Klartext. Die Kette des alten
      Kaufsignals (ZL, 200MA, Hist mit Mindestwert, PEG-Vergleich) entfaellt
      (Schutzziel A). Kennzeichen als Pillen darunter, dann die Info-Zeilen. */
-  var why=_svD.buy?'BUY: geh&ouml;rt zu den Titeln mit der st&auml;rksten Zw&ouml;lf-Monats-Entwicklung im Vergleich zur eigenen Branche.'
+  var why=_svD.lbl===KR_UEBD_LBL?(KR_UEBD_LBL+': '+_svD.grund)  /* S645 */
+         :_svD.lbl===KR_SPERR_LBL?(KR_SPERR_LBL+' ('+_svD.grund+'): geh&ouml;rt zum obersten Zehntel, ist aber kein Kaufkandidat.')
+         :_svD.buy?'BUY: geh&ouml;rt zu den Titeln mit der st&auml;rksten Zw&ouml;lf-Monats-Entwicklung im Vergleich zur eigenen Branche.'
          :isAbstD?'SELL Abstieg: vor zw&ouml;lf Monaten BUY, heute nicht mehr. Vorzeichen richtig, nicht gesichert.'
          :'WATCH: kein Kauf- und kein Verkaufshinweis.';
   var sigTitleSuffix=isAbstD?' (SELL Abstieg)':'';
@@ -3211,7 +3272,7 @@ function toggleDvFilter(){ WL_DV_FILTER = !WL_DV_FILTER; rWL(); }
    Laden steht "--". Nicht persistiert, "Alle" setzt beide zurueck. */
 function wlChipPaint(){
   /* S417: Text "Name (n)"; die Markierung setzt wlPaint (Klasse on). */
-  var defs=[['wl-aw-btn','Auswahl',_wlAwN],['wl-tr-btn','Trend',_wlTrN],['wl-u2-btn','U200',_wlU2N],
+  var defs=[['wl-aw-btn','Kaufkandidat',_wlAwN],['wl-tr-btn','Trend',_wlTrN],['wl-u2-btn','U200',_wlU2N],
             ['wl-hi-btn','HIST',_wlHiN],['wl-bb-btn','Bleibt BUY',_wlBbN],['wl-sn-btn','Schnitt',_wlSnN],['wl-mo-btn','Monat',_wlMoN]],i,b;
   for(i=0;i<defs.length;i++){
     b=document.getElementById(defs[i][0]); if(!b) continue;
@@ -3743,7 +3804,7 @@ function loadScores() {
         }
         if ((mac.gold_eur || mac.silver_eur) && typeof rGSR === 'function') { rGSR(); }
       }
-      var PAGE_VERSION = 'v6.6.61';
+      var PAGE_VERSION = 'v6.6.62';
       window.SIQ_PAGE_VERSION = PAGE_VERSION;  /* S572 A-4: meta.page_version im Exportpaket */
       if (mac && mac.dashboard_version
           && mac.dashboard_version !== PAGE_VERSION
@@ -3781,6 +3842,7 @@ function loadScores() {
       /* S370 S-5: Rangliste und Auswahl EINMAL je Datenladung bilden --
          hier, weil _scoresIdx ab dieser Zeile vollstaendig ist (AP-1). */
       awBuild();
+      krBuild();  /* S645: Kaufstatus je Titel (nach __macro__ und _scoresIdx) */
       /* FD-Fallback: scores.json-Werte vorbelegen fuer Ticker ohne
          fundamentals.json-Upload (fcf=fcf_yield, roce=roce, identisch).
          applyFund() ueberschreibt bei manuellem Upload (Reihenfolge OK). */
@@ -5797,7 +5859,7 @@ function dpPruefMap(){
     st = starts.hasOwnProperty(p.t) ? starts[p.t] : (p.buyDate || '');
     x = fm.hasOwnProperty(p.t) ? fm[p.t] : null;
     s = dpPruefZustand(st, k.kd.datum, x, etf[p.t] === true);
-    if(x){ s.bewertet = (buyPctFor(p.t) !== null); s.zul = k.unv ? null : x.zulOk; s.liste = x.liste; }  /* S620 B-2 */
+    if(x){ s.bewertet = (buyPctFor(p.t) !== null); s.zul = k.unv ? null : x.zulOk; s.liste = x.liste; s.uebd = x.uebd === true; }  /* S620 B-2; S645 W-14 */
     if(s.code === 'verl' && ent[p.t] && ent[p.t][s.letzt]) s.entschieden = true;
     if((s.code === 'haelt' || s.code === 'verl') && s.naechst.substring(0, 7) === ymN){ s.naechsterMonat = true; m++; }
     res[p.t] = s;
@@ -5816,6 +5878,7 @@ function dpPruefNaechst(start, heute){
 function dpPruefVorschau(s){
   if(s && s.liste === 'b') return '(ohne BUY-Empfehlung, Dein Entscheid)';  /* S620 HALT 1 Textregel (4) */  /* S620 B-2: keine Verkaufsaussage fuer Liste b */
   if(!s || s.bewertet !== true) return '';
+  if(s.uebd === true) return '(heute gesperrt: &Uuml;berdehnung)';  /* S645 W-14 */
   if(s.buy !== true) return '(heute nicht BUY)';
   if(s.zul === true) return '(heute BUY und zul&auml;ssig)';
   if(s.zul === false) return '(heute BUY, nicht zul&auml;ssig)';
@@ -6318,7 +6381,7 @@ function dpRenderTable(){
     c.t = '<td style="padding:5px 6px;color:#00c8f0;font-weight:700;font-family:monospace;cursor:pointer;text-decoration:underline dotted" title="In WL-Detailansicht &ouml;ffnen" onclick="goTab(1,document.getElementById(\'tb1\'));setTimeout(function(){wlDetail(\''+p.t+'\');},80)">'+p.t+dpUnivZusatz(p.t)+'</td>';
     c.name = '<td class="best-name" title="'+etfEsc(p.name)+'" style="padding:5px 6px;color:#dce8f5;font-size:10px">'+p.name+'</td>';
     c.akt = '<td style="padding:5px 6px;text-align:right;color:'+aktC+';font-size:10px">'+aktStr+'</td>';
-    c.sig = '<td style="padding:5px 6px;text-align:center;color:'+sigC+';font-size:10px;font-weight:700" title="'+(sigLbl==='SELL Abstieg'?ABST_TTL:(sigLbl==='HOLD'?'HOLD: '+KZ_ROLLE.K10:_dpSv.ttl))+'">'+sigLbl+_dpSv.bdg+(_dpSv.buy?warnBdg(p.t):'')+_dpSrBdg+'</td>';
+    c.sig = '<td style="padding:5px 6px;text-align:center;color:'+sigC+';font-size:10px;font-weight:700" title="'+(sigLbl==='SELL Abstieg'?ABST_TTL:(sigLbl==='HOLD'?'HOLD: '+KZ_ROLLE.K10:_dpSv.ttl))+'">'+sigLbl+_dpSv.bdg+(buyIsD1(p.t)?warnBdg(p.t):'')+_dpSrBdg+'</td>';
     c.pruef = dpPruefZelle(_dpPm[p.t], _mt);
     var _dpRg = rang12m(p.t);  /* S599 B-4: dieselbe Quelle wie WL-Spalte 1 (K02); nur Information */
     c.rang = '<td class="dp-rang" style="padding:5px 6px;text-align:center;font-family:monospace;font-size:10px;white-space:nowrap;color:#dce8f5">'+(_dpRg===null?'--':_dpRg.r+' von '+_dpRg.n)+'</td>';
@@ -8362,7 +8425,7 @@ function meZulProfil(z,b){
    aus D-3b (KGV*, Ueberdehnung): x.stufen = [function(t,x) -> {g}|{h}|null], in D-3a nicht gesetzt, ohne Wirkung.
    x = {L, roh, soll, op, aus, pr, rk, stufen}. Rueckgabe {zone,g,h,...} wie bisher, zone1 = Zone der Stufe 1 (Paare).
    Alle Leser (Vorschlag, Schritt-4-Liste, Schritt 5, Paar-Zusatz, Kauf-Dropdown, Protokoll) lesen nur. */
-var ME_ZUL_STUFEN=['region_sektor_deckel','kaufbremse','profil','riskant','ueberdehnung','kgv_stern'];  /* S613 W-1: riskanter Teil -> Ueberdehnung -> KGV* (Konzept 3.6.15 Nr. 2, 3.6.14 Nr. 3) */
+var ME_ZUL_STUFEN=['region_sektor_deckel','kaufbremse','profil','riskant','kaufregel','ueberdehnung','kgv_stern'];  /* S645: Stufe Kaufregel (3.6.16) nach dem riskanten Teil */  /* S613 W-1: riskanter Teil -> Ueberdehnung -> KGV* (Konzept 3.6.15 Nr. 2, 3.6.14 Nr. 3) */
 function meZulStufe(z,b,key){
   if(!b) return z;
   var o=meKop(z);
@@ -8432,6 +8495,36 @@ function meUebdText(w){
   var k=meZahl(w.monate)?Math.max(1,Math.round(w.monate)):null;
   return 'Kurs in '+(k===null?'--':k)+' Monaten auf das '+w.faktor.toFixed(1).replace('.',',')+'-Fache gestiegen (Hoch '+meUebdHoch(w)+' am '+meDatumDe(w.hoch_datum)+'), danach bis zu '+Math.round(w.rueck*100)+' % gefallen, altes Hoch nicht wieder erreicht (heute '+Math.round(w.abstand*100)+' % darunter)';
 }
+/* S645 (3.6.16 Regel, Nachkauf W-10; HALT 0 Frage 4: Grenze Einzelposition): Stufe Kaufregel -- (1) Rang 1 bis 5, (3) Warnstufe hoch,
+   (4) unter der 200-Tage-Linie, dazu fuer einen gehaltenen Titel die Einzelposition aus dem Soll nach dem Nachkauf (ohne Band).
+   (2) Ueberdehnung bleibt eigene Stufe (meStufeUebd). Werte aus krStatus (EIN PRAEDIKAT mit Etikett und Kennzeichen). */
+function meNachkaufWert(t){
+  var i,p,w=0,da=false,cp,r=dpRohTicker(t);
+  for(i=0;i<DEPOT_POSITIONS.length;i++){
+    p=DEPOT_POSITIONS[i];
+    if(!(p.shares>0)||(p.t!==t&&dpRohTicker(p.t)!==r)) continue;
+    cp=dpCurrentPrice(p.t); if(cp===null) return null;
+    w+=p.shares*cp; da=true;
+  }
+  return da?w:0;
+}
+function meNachkaufDeckel(t,x){
+  var w=meNachkaufWert(t),s=x?x.soll:null,p;
+  if(w===0) return null;
+  if(w===null) return {h:'Deckel je Einzeltitel nicht bestimmbar (Position ohne Kurs)'};
+  if(!s||typeof s.position_max!=='number'||!x.L||!x.op||!(x.L.E>0)) return null;
+  p=(w+x.op.w)/x.L.E*100;
+  return p>s.position_max?{g:'Deckel je Einzeltitel ('+dpSgPct(p)+' nach dem Nachkauf, max '+s.position_max+' %)'}:null;
+}
+function meStufeKaufregel(t,x){
+  var k=krStatus(t),g=[],h=[],d;
+  if(!k) return {h:'Kaufregel nicht bestimmbar'};
+  if(!k.rangOk) g.push(k.rang===null?'Rang nicht bestimmbar':KR_GRUND.rang);
+  if(k.warn===true) g.push(KR_GRUND.warn); else if(k.warn===null) h.push('Warnstufe nicht bestimmbar');
+  if(k.ueber200===false) g.push(KR_GRUND.trend); else if(k.ueber200===null) h.push('Lage zur 200-Tage-Linie nicht bestimmbar');
+  d=meNachkaufDeckel(t,x); if(d&&d.g) g.push(d.g); else if(d&&d.h) h.push(d.h);
+  return g.length?{g:g.join('; ')}:(h.length?{h:h.join('; ')}:null);
+}
 function meStufeUebd(t,x){ var w=(x&&x.uebd)?x.uebd.titel[t]:null; return (w&&w.status==='sperre_ueberdehnung')?{g:meUebdText(w)}:null; }
 /* S613 B-2 (Konzept Depot-Soll 3.6.14 Nr. 1-5, N14): KGV*-Sperre. Grundmenge = Kandidaten des Monats mit gueltigem KGV* (Mittel > 0); bei n
    solchen die ceil(n/3) mit dem hoechsten KGV* teuer, dazu Gleichstand mit dem letzten (oberes Terzil); n < 3 -> kein Titel teuer.
@@ -8494,7 +8587,7 @@ function meQGeladen(kand){ var i; if(typeof _qualDash==='undefined'||!_qualDash|
 function meKgvFeldDa(){ var k,r; if(typeof _scoresIdx==='undefined'||!_scoresIdx) return false; for(k in _scoresIdx){ r=_scoresIdx[k]; if(_scoresIdx.hasOwnProperty(k)&&r&&typeof r==='object'&&r.hasOwnProperty('kgv_stern')) return true; } return false; }
 function meStufenKontext(kand,soll){
   var rec=function(t){ return warnRec(t); },qp=function(t){ return (typeof qualPct==='function')?qualPct(t):null; };
-  return {stufen:[meStufeUebd,meStufeKgv],uebd:meUebdKontext(kand,soll,rec,meMacro()),kgv:meKgvKontext(kand,soll,rec,qp,meQGeladen(kand),meKgvFeldDa())};
+  return {stufen:[meStufeKaufregel,meStufeUebd,meStufeKgv],uebd:meUebdKontext(kand,soll,rec,meMacro()),kgv:meKgvKontext(kand,soll,rec,qp,meQGeladen(kand),meKgvFeldDa())};
 }
 /* W-2 (a): Status je Kandidat = erster sperrender Grund in der Reihenfolge der Zulassung, sonst frei/hinweis */
 function meKandStatus(z){
@@ -8504,6 +8597,7 @@ function meKandStatus(z){
   if(z.bremse==='gesperrt') return 'kaufbremse';
   if(z.profil==='gesperrt') return 'profil';
   if(z.riskant==='gesperrt') return 'riskant';
+  if(z.kaufregel==='gesperrt') return 'kaufregel';  /* S645 */
   if(z.ueberdehnung==='gesperrt') return 'ueberdehnung';
   if(z.kgv_stern==='gesperrt') return 'kgv_stern';
   return 'gesperrt';
@@ -8545,12 +8639,27 @@ function meStufenMetaProt(c){
   return {ueb:{status_tag:s.uebd.aus?'stufe_aus':s.uebd.tag,quelle_status:s.uebd.quelle,n:s.uebd.n,m:s.uebd.m},
     kgv:{status_tag:s.kgv.aus?'stufe_aus':s.kgv.tag,n:s.kgv.n,t:s.kgv.t,k:s.kgv.k,gesperrt:s.kgv.gesp,schwelle:s.kgv.schwelle,median_q:s.kgv.median_q,q_geladen:s.kgv.q_geladen}};
 }
+/* S645 (3.6.16 Messung, B-7): je Kauftag Rang 1 bis 12 mit den vier Bedingungen und Grund (Werte aus krStatus) */
+function meKaufregelProt(){
+  var l=[],i,s,g,k,seen={};
+  for(i=0;i<STOCKS.length;i++){
+    s=STOCKS[i]; g=rang12m(s.t);
+    if(g===null||g.r>KR_PROT_RANG) continue;
+    k=krStatus(s.t);
+    if(!k||seen[s.t]) continue;
+    seen[s.t]=true;
+    l.push({ticker:s.t,rang:g.r,buy:k.buy,b1_rang:k.rangOk,b2_ueberdehnung:k.uebdW?k.uebdW.status:null,b3_warn_hoch:k.warn,b4_ueber200:k.ueber200,
+      kaufkandidat:k.kandidat,grund:k.sperre.length?k.sperre.join(', '):(k.rangOk?null:KR_GRUND.rang)});
+  }
+  l.sort(function(a,b){ return (a.rang-b.rang)||(a.ticker<b.ticker?-1:(a.ticker>b.ticker?1:0)); });
+  return l;
+}
 function meKandProt(c){
   var l=[],i,x,u,k,s=c?c.stufen:null;
   if(!c||!c.kand) return [];
   for(i=0;i<c.kand.length;i++){
     x=c.kand[i]; u=s?s.uebd.titel[x.t]:null; k=s?s.kgv.titel[x.t]:null;
-    l.push({ticker:x.t,rang:x.r,status:meNul(x.status),
+    l.push({ticker:x.t,rang:x.r,status:meNul(x.status),gehalten:x.gehalten===true,
       ueb:u?{faktor:meNul(u.faktor),monate:meNul(u.monate),hoch:meNul(u.hoch),hoch_datum:meNul(u.hoch_datum),rueck:meNul(u.rueck),abstand:meNul(u.abstand),status:u.status,status_an:meNul(u.status_an)}:null,
       kgv:k?{kgv_stern:k.kgv_stern,n_gj:k.n_gj,entst:k.entst,niprobe_abw:k.niprobe_abw,q:k.q,lage:k.lage,q_haelfte:k.q_haelfte,status:k.status,status_an:meNul(k.status_an)}:null});
   }
@@ -8809,7 +8918,7 @@ function meWarnErl(){
   h='<details id="me-warn-erl" style="margin-top:6px;font-size:10px;color:#9fb0c0"><summary style="cursor:pointer">Was das Warnetikett bedeutet</summary><div style="line-height:1.6;margin-top:4px">'
     +'<b>Anstieg Titel</b>: Kursver&auml;nderung mit Dividenden der letzten 24 Monate. <b>Anstieg Branche</b>: derselbe Wert f&uuml;r den gleichgewichteten Index der Industrie (mindestens drei Titel, sonst Sektor). '
     +'<b>Endverlust</b>: 24 Monate nach dem Stichtag mindestens 25 % im Minus. <b>R&uuml;ckschlag</b>: Fall um mindestens 25 % vom laufenden Hoch innerhalb der 24 Monate. '
-    +'Stufen Titel: erh&ouml;ht ab 100 %, hoch ab 200 %. Stufen Branche: erh&ouml;ht ab 50 %, hoch ab 150 %. Das Etikett &auml;ndert nie die Reihenfolge und ist keine Verkaufsregel; den Kauf sperrt es nur &uuml;ber die Regeln deiner Anlageorientierung (Schritt 4). Belegstufe 2: die Grenzen wurden nach Sicht der Daten gew&auml;hlt.';
+    +'Stufen Titel: erh&ouml;ht ab 100 %, hoch ab 200 %. Stufen Branche: erh&ouml;ht ab 50 %, hoch ab 150 %. Das Etikett &auml;ndert nie die Reihenfolge und ist keine Verkaufsregel; die Stufe hoch sperrt den Kaufvorschlag f&uuml;r jede Anlageorientierung (Schritt 4). Belegstufe 2: die Grenzen wurden nach Sicht der Daten gew&auml;hlt.';
   h+='<div class="me-bremse-erl" style="margin-top:4px">'+ME_BREMSE_TXT+'</div>';  /* S591 A-4 */
   if(m){
     h+='<div class="dp-scroll" style="margin-top:4px"><table style="border-collapse:collapse;font-size:10px"><tr><th style="text-align:left;padding:2px 6px">Zelle</th><th style="text-align:right;padding:2px 6px">N</th><th style="text-align:right;padding:2px 6px">Endverlust</th><th style="text-align:right;padding:2px 6px">R&uuml;ckschlag</th></tr>';
@@ -8830,10 +8939,10 @@ function meKandListe(avg){
   for(i=0;i<DEPOT_POSITIONS.length;i++){ p=DEPOT_POSITIONS[i]; im[p.t]=true; im[dpRohTicker(p.t)]=true; }
   for(i=0;i<STOCKS.length;i++){
     s=STOCKS[i];
-    if(im[s.t]||im[dpRohTicker(s.t)]||!buyIsD1(s.t)) continue;
+    if(!buyIsD1(s.t)) continue;  /* S645 (W-10 Nachkauf): gehaltene BUY-Titel sind Kandidaten; Rang 1-5 und Sperren prueft die Zulassung */
     g=rang12m(s.t);
     if(g===null) continue;
-    l.push({t:s.t,name:s.n||s.t,r:g.r,n:g.n,op:meOp(s.t,avg)});
+    l.push({t:s.t,name:s.n||s.t,r:g.r,n:g.n,op:meOp(s.t,avg),gehalten:!!(im[s.t]||im[dpRohTicker(s.t)])});
   }
   l.sort(function(a,b){ return (a.r-b.r)||(a.t<b.t?-1:(a.t>b.t?1:0)); });
   return l;
@@ -8913,6 +9022,8 @@ function meVergleichHtml(a){
   }
   return h+'</div>';
 }
+/* S645: Arm 'Rang allein' (Regel bis N20, Schatten) bleibt der ranghoechste BUY-Titel ohne Depotposition */
+function meChampion(kand){ var i; for(i=0;i<kand.length;i++) if(!kand[i].gehalten) return kand[i]; return null; }
 function meKern(){
   var kd=etfKernDaten(),K=0,T=0,sym=null,i,p,e,cp,bed=null;
   for(i=0;i<ETF_POSITIONS.length;i++){
@@ -8945,6 +9056,7 @@ function meNameCmp(a,b){
   return r!==0?r:(a.t<b.t?-1:(a.t>b.t?1:0));
 }
 function mePruefKern(){
+  krBuild();  /* S645 */
   var soll=dpSollLoad(),dp=[],etf=[],ohne=0,nAus=0,i,p,cp,heute=dpHeute(),prot=meLoad(),kd=meKauftag(heute,prot.param.kauftag),r,roh;
   for(i=0;i<DEPOT_POSITIONS.length;i++){ p=DEPOT_POSITIONS[i]; cp=dpCurrentPrice(p.t); if(cp===null) ohne++; else dp.push({t:p.t,w:p.shares*cp}); }
   for(i=0;i<ETF_POSITIONS.length;i++){
@@ -8961,14 +9073,15 @@ function mePruefKern(){
     st=starts.hasOwnProperty(p.t)?starts[p.t]:(p.buyDate||'');
     rec=(buyPctFor(p.t)===null)?null:_scoresIdx[p.t];
     li=dpListe(starts.hasOwnProperty(p.t)?zk.tx[p.t]:null);  /* S620 B-2 */
-    f=meFaelligStatus(st,kd.datum,heute,rec,mac,buyIsD1(p.t),ent[p.t],li);
+    var ub=krUebd(p.t);  /* S645 W-14: Sperre Ueberdehnung gilt am Pruefdatum nicht als 'noch BUY' */
+    f=meFaelligStatus(st,kd.datum,heute,rec,mac,buyIsD1(p.t)&&!ub,ent[p.t],li);
     if(!f) continue;
     cp=dpCurrentPrice(p.t); w=cp===null?null:p.shares*cp; o=meOp(p.t,w===null?0:w);
     zul=meZul(L0,roh,soll,o,true);
     var g=rang12m(p.t),e=(w===null)?null:meEntlastung(L0,roh,soll,o,w);
     var x={t:p.t,name:p.name||p.t,pruef:f.pruef,quelle:f.quelle,buy:f.buy,zul:zul,zulOk:zul.zone!=='gesperrt',r:g?g.r:null,n:g?g.n:null,w:w,op:o,ent:e,
       anteil:(w!==null&&roh.E>0)?w/roh.E*100:null,gewinn:cp===null?null:(cp-p.buyPrice)*p.shares,shares:p.shares,cp:cp,
-      liste:li,start:st,real:(typeof p.realized==='number'&&isFinite(p.realized))?p.realized:0,nm:meAnzName(p)};  /* S620 B-2/B-4 */
+      liste:li,start:st,real:(typeof p.realized==='number'&&isFinite(p.realized))?p.realized:0,nm:meAnzName(p),uebd:ub};  /* S620 B-2/B-4; S645 uebd */
     x.status=(li==='a')?((f.buy&&x.zulOk)?'halten':'kandidat'):'altbestand';  /* S620: Liste b ohne Verkaufsaussage */
     faellig.push(x);
     if(x.status==='halten') halten.push(x); else if(x.status==='kandidat') kandV.push(x);
@@ -8996,7 +9109,7 @@ function meBerechne(){
   var verk=[];
   for(i=0;i<faellig.length;i++) if(faellig[i].w!==null&&(faellig[i].status==='kandidat'||ME_UI.verkauf[faellig[i].t])) verk.push(faellig[i]);  /* S620: Paare nur mit Kandidaten der Liste a oder gewaehlten Verkaeufen (Liste b ohne Verkaufsaussage) */
   ME_CALC={gv:gv,soll:soll,r:r,roh:roh,kd:kd,heute:heute,prot:prot,ohne:ohne,nAus:nAus,unv:unv,faellig:faellig,halten:halten,kandV:kandV,LV:LV,LP:LP,pZone:pZone,platz:platz,erl:erl,avg:avg,
-    profil:pr,rt:rt,s0:s0,frisch:frisch,kand:kand,stufen:sk,vs:unv?{v:null,ueb:[]}:meVorschlag(kand,platz),champion:kand.length?kand[0]:null,paare:[],paarVs:null,kern:meKern()};
+    profil:pr,rt:rt,s0:s0,frisch:frisch,kand:kand,stufen:sk,vs:unv?{v:null,ueb:[]}:meVorschlag(kand,platz),champion:meChampion(kand),paare:[],paarVs:null,kern:meKern()};
   if(!unv){ var alleP=mePaareAlle(roh,soll,verk,kand,platz0,rt,sk); ME_CALC.paare=alleP.slice(0,3); ME_CALC.paarVs=ME_CALC.vs.v?mePaarVorschlag(alleP,ME_CALC.vs.v.t):null; }
   ME_CALC.arme=meVergleich(ME_CALC);  /* S572 A-2 */
   return ME_CALC;
@@ -9514,7 +9627,7 @@ function meS1Zeile(c,x,k,s,nc){
     +'<td style="'+s+'">'+dpDatumTxt(x.pruef)+(x.quelle==='nb'?' (Pr&uuml;fstand nicht bewertbar)':'')+'</td>'
     +'<td style="'+s+'">'+meJN(x.buy)+'</td>'
     +'<td style="'+s+'" title="'+etfEsc(warnPlain(x.zul.g.concat(x.zul.h).join('; ')))+'">'+(c.unv?'--':meJN(x.zulOk))+'</td>'
-    +(k==='a'?'<td class="me-pruefung" style="'+s+'">'+(x.status==='halten'?'weitere 12 Monate':'Kandidat: Dein Entscheid')+'</td>':'')
+    +(k==='a'?'<td class="me-pruefung" style="'+s+'">'+(x.status==='halten'?'weitere 12 Monate':'Kandidat: Dein Entscheid'+(x.uebd?' (Grund: &Uuml;berdehnung)':''))+'</td>':'')  /* S645 W-14 */
     +'<td style="'+s+'">'+(x.r===null?'--':x.r)+'</td>'
     +'<td style="'+s+'">'+(x.ent?mePp(x.ent.sum)+' ('+mePp(x.ent.reg)+'/'+mePp(x.ent.sek)+'/'+mePp(x.ent.pos)+')':'--')+'</td>'
     +'<td style="'+s+'">'+(x.anteil===null?'--':dpSgPct(x.anteil))+'</td></tr>';
@@ -9737,7 +9850,7 @@ var ME_VK_GRUENDE=['Verlauf','Risikobudget','Geldbedarf','Tausch'];
 function meSchreiben(p){ var j=JSON.stringify(p); try{ localStorage.setItem(ME_KEY,j); return localStorage.getItem(ME_KEY)===j; }catch(e){ return false; } }
 function mePruefEintrag(c,x,entscheid,grund,zusatz){
   var a=dpAnker(x.start),nx=(a&&x.pruef)?dpPruefDaten(a,x.pruef).naechst:null;
-  return {kauftag:c.kd.datum,t:x.t,liste:x.liste,entscheid:entscheid,grund:grund||null,zusatz:zusatz||null,buy_heute:x.buy===true,
+  return {kauftag:c.kd.datum,t:x.t,liste:x.liste,entscheid:entscheid,grund:grund||null,zusatz:zusatz||null,buy_heute:x.buy===true,uebd_heute:x.uebd===true,
     zul_heute:c.unv?null:(x.zulOk===true),pruef:x.pruef,neu_pruef:entscheid==='halten'?nx:null,stand:new Date().toISOString()};
 }
 function mePruefHalten(t){
@@ -9794,7 +9907,7 @@ function meKandZeile(k,rolle){
 function meOhneDoppel(l){ var o=[],i; for(i=0;i<l.length;i++) if(o.indexOf(l[i])<0) o.push(l[i]); return o; }
 function meSchritt4(c){
   if(c.unv) return '<div style="font-size:11px;color:#ffab00">Zulassung unvollst&auml;ndig.</div>';
-  if(!c.kand.length) return '<div style="font-size:11px;color:#9fb0c0">Kein BUY-Titel ohne Depotposition.</div>';
+  if(!c.kand.length) return '<div style="font-size:11px;color:#9fb0c0">Kein BUY-Titel.</div>';  /* S645: Kandidaten inkl. gehaltener Titel */
   var h='<div class="dp-scroll"><table style="width:100%;border-collapse:collapse;font-size:10px;color:#cfe0f0"><tr><th style="background:#1a3a5c;padding:3px 5px;text-align:left">Rang</th><th style="background:#1a3a5c;padding:3px 5px;text-align:left">Titel</th><th style="background:#1a3a5c;padding:3px 5px;text-align:left">Zulassung</th><th style="background:#1a3a5c;padding:3px 5px;text-align:left">Grund</th></tr>',i,m=Math.min(5,c.kand.length),rest='';
   for(i=0;i<m;i++) h+=meKandZeile(c.kand[i]);
   for(i=m;i<c.kand.length;i++) rest+=meKandZeile(c.kand[i]);
@@ -9812,11 +9925,43 @@ function meErsatzInfo(t){
   if(!e) return '';
   return '<div class="me-ersatz" style="font-size:10px;color:#9fb0c0;line-height:1.5;margin-top:3px">Ersatzpapier: '+etfEsc(e.name)+' (WKN '+etfEsc(e.wkn)+', ISIN '+etfEsc(e.isin)+'), '+(e.verhaeltnis?'Verh&auml;ltnis '+e.verhaeltnis+' Aktien je '+etfEsc(e.art):'<b>Verh&auml;ltnis fehlt</b>')+(e.hinweis?'; '+etfEsc(e.hinweis):'')+'. Gebucht wird unter '+meWlLink(t)+'; Zweitnotiz, Spanne pr&uuml;fen, Limit-Order.</div>';
 }
+/* S645 (3.6.16 Anzeige, B-4): '<n> von 5 Raengen frei; gesperrt: <Titel -- Grund>' aus derselben Zulassung wie der Vorschlag */
+function meKurzGrund(k){
+  var z=k.zul,s=krStatus(k.t),g=[],i;
+  if(z.zone1==='gesperrt') g.push('Grenzen des Depots');
+  if(z.bremse==='gesperrt') g.push('Kaufbremse');
+  if(z.profil==='gesperrt') g.push('Anlageorientierung');
+  if(z.riskant==='gesperrt') g.push('riskanter Teil');
+  if(s&&(z.kaufregel==='gesperrt'||z.ueberdehnung==='gesperrt')) for(i=0;i<s.sperre.length;i++) g.push(s.sperre[i]);
+  if(z.kaufregel==='gesperrt'&&k.gehalten&&!(s&&s.sperre.length)) g.push('Deckel je Einzeltitel');
+  if(z.kgv_stern==='gesperrt') g.push('KGV*');
+  return meOhneDoppel(g).join(', ')||'gesperrt';
+}
+function meRangZeile(c){
+  var i,k,n=0,g=[];
+  for(i=0;i<c.kand.length;i++){
+    k=c.kand[i];
+    if(k.r>KR_RANG_MAX) continue;
+    if(k.zul&&k.zul.zone!=='gesperrt') n++; else g.push(meWlLink(k.t)+' &ndash; '+meKurzGrund(k));
+  }
+  return '<div class="me-raenge" data-frei="'+n+'" style="margin-top:6px;font-size:11px;color:#cfe0f0">'+n+' von '+KR_RANG_MAX+' R&auml;ngen frei'+(g.length?'; gesperrt: '+g.join('; '):'')+'</div>';
+}
+/* S645 (W-10): Restzeit bis zur Pruefung beim Nachkauf (Pruefdatum des Erstkaufs bleibt; dpZyklusKern). '' ohne Kaufdatum. */
+function meRestzeit(t){
+  var st=dpZyklusStarts(dpTxLoad()),r=dpRohTicker(t),k,s=null,nx,h=dpHeute(),m;
+  for(k in st) if(st.hasOwnProperty(k)&&(k===t||dpRohTicker(k)===r)&&st[k]) s=st[k];
+  if(!s) return '';
+  nx=dpPruefNaechst(s,h);
+  if(!nx) return '';
+  m=(parseInt(nx.substring(0,4),10)-parseInt(h.substring(0,4),10))*12+parseInt(nx.substring(5,7),10)-parseInt(h.substring(5,7),10)-(nx.substring(8,10)<h.substring(8,10)?1:0);
+  return '<div class="me-restzeit" style="font-size:10px;color:#9fb0c0">Nachkauf: Restzeit bis zur Pr&uuml;fung: '+Math.max(0,m)+' Monate (Pr&uuml;fdatum '+dpDatumTxt(nx)+' bleibt)</div>';
+}
 function meSchritt5(c){
   var h='',v=c.vs.v,i,x;
   if(c.unv) return '<div style="font-size:11px;color:#ffab00">Kein Vorschlag: Soll-Vergleich unvollst&auml;ndig.</div>'+meVergleichHtml(c.arme);
-  if(v) h+='<div id="me-vorschlag" data-t="'+etfEsc(v.t)+'" style="font-size:13px;font-weight:700;color:#00e57a">'+meWlLink(v.t)+' <span style="font-weight:400;font-size:11px;color:#dce8f5">'+etfEsc(v.name)+' (Rang '+v.r+' von '+v.n+') '+meZoneTxt(v.zul.zone)+'</span></div>'+(v.zul.h.length?'<div style="font-size:10px;color:#9fb0c0">'+v.zul.h.join('; ')+'</div>':'')+meWarnBlock(v.t)+meRisikoSig(v.t)+meKgvHinweis(v.t)+meStufenInfo(v.t,c)+meErsatzInfo(v.t);
+  if(v) h+='<div id="me-vorschlag" data-t="'+etfEsc(v.t)+'" data-nachkauf="'+(v.gehalten?'1':'0')+'" style="font-size:13px;font-weight:700;color:#00e57a">'+meWlLink(v.t)+' <span style="font-weight:400;font-size:11px;color:#dce8f5">'+etfEsc(v.name)+' (Rang '+v.r+' von '+v.n+') '+meZoneTxt(v.zul.zone)+'</span></div>'+(v.gehalten?meRestzeit(v.t):'')+(v.zul.h.length?'<div style="font-size:10px;color:#9fb0c0">'+v.zul.h.join('; ')+'</div>':'')+meWarnBlock(v.t)+meRisikoSig(v.t)+meKgvHinweis(v.t)+meStufenInfo(v.t,c)+meErsatzInfo(v.t);
   else h+='<div id="me-vorschlag" style="font-size:12px;color:#ffcf70">Kein zugelassener Titel: Schritt 3 (Kern).</div>';
+  h+=meRangZeile(c);  /* S645 B-4 */
   if(c.vs.ueb.length){
     h+='<div style="margin-top:6px;font-size:10px;color:#9fb0c0">&Uuml;bersprungen:</div>';
     for(i=0;i<c.vs.ueb.length;i++){
@@ -9969,7 +10114,7 @@ function meBuchen(){
   }
   var p=meLoad();
   if(pe.length){ if(!Array.isArray(p.pruefentscheide)) p.pruefentscheide=[]; for(i=0;i<pe.length;i++) p.pruefentscheide.push(pe[i]); }  /* S620 B-6 */
-  p.eintraege.push({datum:c.kd.datum,faellig:fl,verkauft:verk,platz:{ja:c.platz,q:c.LV.q,zone:c.pZone},vorschlag:c.vs.v?{t:c.vs.v.t,rang:c.vs.v.r}:null,uebersprungen:ub,champion_rang:c.champion?{t:c.champion.t,rang:c.champion.r}:null,champion_d1roh:meArmProt(c.arme,'d1roh'),champion_schnitt:meArmProt(c.arme,'schnitt'),schatten_sell_sofort:sch,gekauft:gek,abweichung_grund:grund||null,kern_zufluss:zufluss,klasse_schritt0:meS0Prot(c),riskant_teil:meRtProt(c),stufen_meta:meStufenMetaProt(c),kandidaten:meKandProt(c),stand:new Date().toISOString()});  /* S613 B-4 */
+  p.eintraege.push({datum:c.kd.datum,faellig:fl,verkauft:verk,platz:{ja:c.platz,q:c.LV.q,zone:c.pZone},vorschlag:c.vs.v?{t:c.vs.v.t,rang:c.vs.v.r}:null,uebersprungen:ub,champion_rang:c.champion?{t:c.champion.t,rang:c.champion.r}:null,champion_d1roh:meArmProt(c.arme,'d1roh'),champion_schnitt:meArmProt(c.arme,'schnitt'),schatten_sell_sofort:sch,gekauft:gek,abweichung_grund:grund||null,kern_zufluss:zufluss,klasse_schritt0:meS0Prot(c),riskant_teil:meRtProt(c),stufen_meta:meStufenMetaProt(c),kandidaten:meKandProt(c),kaufregel:meKaufregelProt(),stand:new Date().toISOString()});  /* S613 B-4 */
   var ok=meSave(p),nTx=neuD.length+neuE.length;
   ME_UI.verkauf={}; ME_UI.vgrund={}; ME_UI.kauf=null; ME_UI.form={}; ME_UI.formLeer=true; ME_UI.herkunft=null;  /* S606 T-10; S620 */
   ME_UI.quittung=nTx+' Transaktion'+(nTx===1?'':'en')+' gebucht ('+verk.length+' Verkauf, '+(gek?1:0)+' Kauf, '+(zufluss?1:0)+' Kern-Zufluss). Protokoll Kauftag '+dpDatumTxt(c.kd.datum)+(ok?' gespeichert.':' NICHT gespeichert.');
@@ -10418,7 +10563,7 @@ function rBondETF(){
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
       <div>
         <div style="font-size:16px;font-weight:800;color:#dce8f5">&#128203; Berichte</div>
-        <div style="font-family:monospace;font-size:10px;color:var(--mut)">StockIQ v6.6.61 &middot; Daten aus scores.json</div>
+        <div style="font-family:monospace;font-size:10px;color:var(--mut)">StockIQ v6.6.62 &middot; Daten aus scores.json</div>
       </div>
       <button id="rpt-close-btn" onclick="rptClose()" style="background:rgba(255,255,255,.1);border:none;color:#dce8f5;font-size:18px;padding:6px 12px;border-radius:8px;cursor:pointer">&#10005;</button>
     </div>

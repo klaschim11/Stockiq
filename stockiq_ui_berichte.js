@@ -127,9 +127,10 @@ function rptDqCalc(){
     if(filt.charAt(0) === 's' && filt.charAt(1) === ':'){
       return sig === filt.substring(2);
     }
-    if(filt === 'g:buy')      return lbl === 'BUY';
+    /* S645: 'BUY gesperrt' gehoert zur Gruppe BUY, 'gesperrt: Ueberdehnung' zur Gruppe WATCH (wie wlBucket) */
+    if(filt === 'g:buy')      return lbl === 'BUY' || lbl === 'BUY gesperrt';
     if(filt === 'g:abstieg')  return lbl === 'SELL Abstieg';
-    if(filt === 'g:watch')    return lbl === 'WATCH';
+    if(filt === 'g:watch')    return lbl === 'WATCH' || lbl === 'gesperrt: \u00dcberdehnung';
     return false;
   }
   var rows = [];
@@ -1140,7 +1141,10 @@ function rptSignalCalc(){
     var raw = sd.signal || '';
     var eff = mSig({t: sd.ticker});
     var sv = sigView(sd.ticker, eff);   /* S416: Block = Etikett der WL */
-    var block = sv.lbl;
+    /* S645: Block = Gruppe der WL (wlBucket, EINE Zuordnung): 'BUY gesperrt' im Block BUY, 'gesperrt: Ueberdehnung' im Block
+       WATCH; das Etikett selbst steht in sigText */
+    var _wb = wlBucket(eff, sd.ticker);
+    var block = (_wb === 'BUY') ? 'BUY' : ((_wb === 'ABSTIEG') ? 'SELL Abstieg' : 'WATCH');
     var dr = dqCheck(sd.ticker, eff, true);
     var missing = dr ? dr.fields : [];
     var fs = (sd.fund_score !== null && sd.fund_score !== undefined) ? sd.fund_score : null;
@@ -1393,8 +1397,14 @@ function rptRotCalc(){
     rec = arr[i];
     if(rec && typeof rec === 'object' && rec.ticker && buyRef12m(rec.ticker) === true) nRef++;
   }
+  /* S645 (N22 W-13): vor 12 Monaten BUY, heute oberstes Zehntel mit Sperre Ueberdehnung -- weder Bleibt BUY noch SELL Abstieg */
+  var nUebd = 0;
+  for(i=0; i<arr.length; i++){
+    rec = arr[i];
+    if(rec && typeof rec === 'object' && rec.ticker && buyRef12m(rec.ticker) === true && typeof krUebd === 'function' && krUebd(rec.ticker)) nUebd++;
+  }
   var weg = (mac.buy_ref12m_ind_weg && typeof mac.buy_ref12m_ind_weg.length === 'number') ? mac.buy_ref12m_ind_weg : null;
-  return {grp: grp, nKeineRef: nKeineRef, nRefHeute: nRef, weg: weg,
+  return {grp: grp, nKeineRef: nKeineRef, nRefHeute: nRef, nUebd: nUebd, weg: weg,
           aktiv: abstiegAktiv(), stand: mac.run_date || '',
           stichtag: mac.buy_ref12m_ind_stichtag || ''};
 }
@@ -1462,12 +1472,13 @@ function rptBuildRot(){
       'Alle BUY-Titel stehen deshalb unter Neu BUY mit dem Hinweis keine Referenz.</div>';
   } else {
     var nZ = (d.weg === null) ? null : d.nRefHeute + d.weg.length;
-    var okC = (nBl + nAb) === d.nRefHeute;
+    var nUe = d.nUebd || 0;  /* S645 */
+    var okC = (nBl + nAb + nUe) === d.nRefHeute;
     html += '<div id="rot-kontrolle" style="' + mut + '">BUY am ' + rptRotDatum(d.stichtag) + ': ' +
       (nZ === null ? '?' : nZ) + ' Titel' +
       (d.weg === null ? '' : (d.weg.length ? ', davon heute nicht mehr im Universum: ' + d.weg.length +
         ' (' + escapeHtml(d.weg.join(', ')) + ')' : ', alle heute im Universum')) +
-      ' &middot; Bleibt BUY + SELL Abstieg = ' + (nBl + nAb) + ' &mdash; <span style="color:' +
+      ' &middot; Bleibt BUY + SELL Abstieg' + (nUe ? ' + gesperrt: &Uuml;berdehnung' : '') + ' = ' + (nBl + nAb + nUe) + ' &mdash; <span style="color:' +
       (okC ? '#00e57a' : '#ff6666') + ';font-weight:700">' + (okC ? 'OK' : 'ABWEICHUNG') + '</span></div>';
   }
   html += '</div>';
