@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:,">
-<meta name="version" content="6.6.62">
+<meta name="version" content="6.6.63">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>StockIQ v6.6.62</title>
+<title>StockIQ v6.6.63</title>
 <style>
 :root{
   --f-sans:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
@@ -137,7 +137,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;padding:10px 16px 8px">
     <div>
       <div style="font-size:20px;font-weight:800">Stock<em style="color:#00c8f0;font-style:normal">IQ</em></div>
-      <div style="font-family:monospace;font-size:10px;color:var(--mut)">v6.6.62 &middot; <span id="hdr-cnt">--</span> Titel &middot; Datenstand <span id="hdr-date">--</span></div>
+      <div style="font-family:monospace;font-size:10px;color:var(--mut)">v6.6.63 &middot; <span id="hdr-cnt">--</span> Titel &middot; Datenstand <span id="hdr-date">--</span></div>
       <div id="hdr-rangbasis" style="font-family:monospace;font-size:10px;color:var(--mut)">Rangbasis D1-IND seit 03.11.2026; D1 als Schatten</div>
     </div>
     <div id="hdr-rechts" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 6px;margin-left:auto;font-family:monospace;font-size:11px;color:var(--mut)">
@@ -500,7 +500,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 
 <div class="page" id="p6">
   <div style="font-size:20px;font-weight:800;margin-bottom:4px">&#128218; Hilfe &amp; Bedienungsanleitung</div>
-  <div style="font-family:monospace;font-size:11px;color:var(--mut);margin-bottom:18px">StockIQ v6.6.62 &middot; Stand Juli 2026</div>
+  <div style="font-family:monospace;font-size:11px;color:var(--mut);margin-bottom:18px">StockIQ v6.6.63 &middot; Stand Juli 2026</div>
   <div style="background:#0c1420;border:2px solid #ff9f1c;border-radius:12px;padding:16px;margin-bottom:12px">
     <div style="font-size:15px;font-weight:700;margin-bottom:10px;color:#ff9f1c">&#128241; Lokal speichern &amp; als App nutzen</div>
     <div style="font-size:12px;color:var(--mut);line-height:1.9">
@@ -770,6 +770,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
         </tr>
       </thead>
       <tbody>
+<tr><td style="padding:5px 8px;color:#00e57a">v6.6.63</td><td style="padding:5px 8px;color:var(--mut)">Vorgezogene Pr&uuml;fung bei Raketen: eine Position aus &bdquo;Gekauft auf StockIQ-Empfehlung (BUY)&ldquo; mit best&auml;tigtem tieferem zweitem Hoch erscheint schon vor dem Pr&uuml;fdatum unter &bdquo;F&auml;llig: pr&uuml;fen&ldquo; (Halten bleibt Standard, das Pr&uuml;fdatum bleibt); Zeile &bdquo;Rakete mit zweitem Hoch&ldquo; im Verlaufsblatt; ein Kauf gegen die Sperre &Uuml;berdehnung z&auml;hlt als Kauf mit BUY.</td><td style="padding:5px 8px;color:var(--mut)">01.12.2026</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.62</td><td style="padding:5px 8px;color:var(--mut)">Kaufregel: Kaufvorschlag nur aus Rang 1 bis 5, ohne &Uuml;berdehnung, ohne Warnstufe hoch, &uuml;ber der 200-Tage-Linie; ein gehaltener Titel kann nachgekauft werden (bis zur Einzelposition). Etikett &bdquo;gesperrt: &Uuml;berdehnung&ldquo; (unter WATCH) und &bdquo;BUY gesperrt&ldquo; mit Grund; Kennzeichen &bdquo;Kaufkandidat&ldquo; statt &bdquo;Auswahl&ldquo;; Zeile &bdquo;n von 5 R&auml;ngen frei&ldquo; im Monatsentscheid.</td><td style="padding:5px 8px;color:var(--mut)">01.12.2026</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.61</td><td style="padding:5px 8px;color:var(--mut)">Buchung mit Herkunft: Pflichtfeld &bdquo;Herkunft der Entscheidung&ldquo; (Empfehlung des Systems oder Eigenes Urteil) bei Einzeltiteln, ETF und im Monatsentscheid; jede neue Buchung speichert den Stand des geladenen Laufs (Datum, Etikett, Rang, Warnstufe, Sperren); Hinweis, wenn Buchungsdatum und Lauf abweichen; Spalte Herkunft in der Historie.</td><td style="padding:5px 8px;color:var(--mut)">27.11.2026</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.60</td><td style="padding:5px 8px;color:var(--mut)">Verlauf je Einzeltitel: Aufklapper &bdquo;Verlauf (Beschreibung, keine Empfehlung)&ldquo; im Monatsentscheid und im Bestand &ndash; Linienbild, Tabelle je Quartalsende mit letztem Schluss, Kennwerte; Positionswerte nur auf diesem Ger&auml;t; geladen erst beim &Ouml;ffnen.</td><td style="padding:5px 8px;color:var(--mut)">27.11.2026</td></tr>
@@ -867,7 +868,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 <div id="p8" style="display:none;padding:14px">
   <div style="font-size:18px;font-weight:800;margin-bottom:4px">&#128200; Bestand</div>
   <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:14px">
-    Einzeltitel und ETF &middot; Wertentwicklung &middot; v6.6.62
+    Einzeltitel und ETF &middot; Wertentwicklung &middot; v6.6.63
   </div>
   <div id="dp-summary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:14px"></div>
   <div style="background:#0c1420;border:1px solid #1a2a3a;border-radius:12px;padding:14px;margin-bottom:14px">
@@ -1063,7 +1064,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   </details>
 </div><!-- Ende p8 Bestand -->
 
-<div style="font-family:monospace;font-size:10px;color:var(--mut);text-align:center;padding:8px">StockIQ v6.6.62 &middot; Claude (Anthropic) &middot; Juni 2026</div>
+<div style="font-family:monospace;font-size:10px;color:var(--mut);text-align:center;padding:8px">StockIQ v6.6.63 &middot; Claude (Anthropic) &middot; Juni 2026</div>
 
 <!-- ============================================================
      CORE DATA & SCORING
@@ -2810,7 +2811,7 @@ var ME_ANLEITUNG=[
   'So gehst du am Kauftag vor (einmal im Monat, Standard: letzter Handelstag).',
   'Vorher: Im Tab Bestand die Buchungen pr\u00fcfen; Cash und Werte au\u00dferhalb des Depots auf diesem Ger\u00e4t eintragen. Entscheide jeden Monat auf demselben Ger\u00e4t -- die Daten bleiben im Browser und werden nicht abgeglichen.',
   '0 Anlageklassen: Zuerst vergleicht die Seite jede Anlageklasse mit deinem Soll. Liegen Aktien \u00fcber ihrem Korridor, geht frisches Geld in die Klasse, die am weitesten unter ihrem Soll liegt -- in das Referenzpapier, das du f\u00fcr diese Klasse gew\u00e4hlt hast. Liegt der riskante Teil (Aktien, Gold, BTC, Rohstoffe) \u00fcber der Grenze deiner Anlageorientierung, geht frisches Geld nur in Anleihen oder Cash; ein Kauf bleibt m\u00f6glich, wenn ihn ein Verkauf aus Schritt 1 in derselben Anlageklasse bezahlt und das Gekaufte nicht riskanter ist als das Verkaufte (bei Aktien: Warnstufe gleich oder niedriger, ein ETF statt eines Einzeltitels ist erlaubt, umgekehrt nicht). Fehlen Cash oder Werte au\u00dferhalb, ist das Ergebnis nur ein Hinweis.',  /* S612 B-4: Zeile 0 nach Konzept 3.6.7 (N16); Zeile 4 folgt mit D-3b */
-  '1 F\u00e4llig: pr\u00fcfen: Die Seite zeigt Positionen, deren Pr\u00fcfdatum im Kaufmonat liegt oder fr\u00fcher, in zwei Listen. Gekauft auf StockIQ-Empfehlung (BUY): heute noch BUY und zul\u00e4ssig -- weitere 12 Monate; sonst entscheidest Du. Ein Titel mit Sperre \u00dcberdehnung gilt dabei nicht als BUY. Andere K\u00e4ufe (ohne BUY-Empfehlung): Du siehst Zul\u00e4ssigkeit und Verlauf, keine Verkaufsempfehlung. Halten ist der Normalfall: ohne Deinen Entscheid wird nichts verkauft, die Position wartet bis zum n\u00e4chsten Kauftag. Ein Verkauf tr\u00e4gt einen Grund (Verlauf, Risikobudget, Geldbedarf, Tausch). Verkauft wird St\u00fcck f\u00fcr St\u00fcck.',  /* S620 B-9: Textvorschlag HALT 1 */
+  '1 F\u00e4llig: pr\u00fcfen: Die Seite zeigt Positionen, deren Pr\u00fcfdatum im Kaufmonat liegt oder fr\u00fcher, in zwei Listen. Gekauft auf StockIQ-Empfehlung (BUY): heute noch BUY und zul\u00e4ssig -- weitere 12 Monate; sonst entscheidest Du. Ein Titel mit Sperre \u00dcberdehnung gilt dabei nicht als BUY. Andere K\u00e4ufe (ohne BUY-Empfehlung): Du siehst Zul\u00e4ssigkeit und Verlauf, keine Verkaufsempfehlung. Halten ist der Normalfall: ohne Deinen Entscheid wird nichts verkauft, die Position wartet bis zum n\u00e4chsten Kauftag. Ein Verkauf tr\u00e4gt einen Grund (Verlauf, Risikobudget, Geldbedarf, Tausch). Verkauft wird St\u00fcck f\u00fcr St\u00fcck. Eine Rakete aus der ersten Liste (Kurs in sechs Monaten mindestens verdreifacht, danach abgest\u00fcrzt) mit best\u00e4tigtem tieferem zweitem Hoch erscheint vorgezogen, auch vor ihrem Pr\u00fcfdatum; das Pr\u00fcfdatum bleibt. H\u00e4ltst Du sie, kommt sie erst bei einem weiteren, tieferen Hoch wieder.',  /* S620 B-9: Textvorschlag HALT 1; S646 B-7 */
   '2 Platz: Liegt der Einzeltitel-Teil nach den Verk\u00e4ufen unter dem Deckel? Gesperrt: kein Einzeltitel-Kauf, weiter mit 3.',
   '3 Kern: Liegt der Kern-ETF unter seinem Band, geht das Geld zuerst dorthin; kommt kein Kauf zustande, ebenfalls.',
   '4 Zulassung: F\u00fcr jeden BUY-Titel zeigt die Seite, was ein Kauf in Durchschnittsgr\u00f6\u00dfe mit Region, Sektor und Deckel macht: frei, Hinweis oder gesperrt. Kaufvorschlag wird nur ein Titel auf Rang 1 bis 5, der nicht \u00fcberdehnt ist, keine Warnstufe hoch tr\u00e4gt und \u00fcber der 200-Tage-Linie schlie\u00dft. Einen Titel, den Du schon h\u00e4ltst, kannst Du nachkaufen, solange die Position die Grenze f\u00fcr eine Einzelposition im Soll nicht \u00fcberschreitet; das Pr\u00fcfdatum bleibt das des Erstkaufs. Dazu pr\u00fcft sie die Kaufbremse, die Regel Deiner Anlageorientierung und die Bewertung: ein Titel im teuersten Drittel der Kandidaten nach KGV* ist gesperrt, wenn seine Qualit\u00e4t in der unteren H\u00e4lfte liegt oder sein Gewinn nicht w\u00e4chst. Ein Titel, dessen Kurs sich in wenigen Monaten mindestens verdreifacht hat, danach um 30 % oder mehr gefallen ist und sein altes Hoch nicht wieder erreicht hat, ist gesperrt, bis er das Hoch \u00fcberschreitet oder ein Jahr vergangen ist.',  /* S613 B-5: Zeile 4 nach Konzept 3.6.7 */
@@ -3804,7 +3805,7 @@ function loadScores() {
         }
         if ((mac.gold_eur || mac.silver_eur) && typeof rGSR === 'function') { rGSR(); }
       }
-      var PAGE_VERSION = 'v6.6.62';
+      var PAGE_VERSION = 'v6.6.63';
       window.SIQ_PAGE_VERSION = PAGE_VERSION;  /* S572 A-4: meta.page_version im Exportpaket */
       if (mac && mac.dashboard_version
           && mac.dashboard_version !== PAGE_VERSION
@@ -5775,7 +5776,9 @@ function dpAnker(start){
 
 /* S620 B-2: EINE Einordnung faelliger Einzeltitel (Monat und Bestand lesen sie ueber mePruefKern): 'a' = Kauf mit BUY, wenn das
    Etikett (Feld lbl) der Erstkauf-Buchung mit BUY beginnt; sonst 'b' = Altbestand ohne Regel. Fehlt das Etikett: 'b' (nie raten). Rein. */
-function dpListe(tx){ return (tx && typeof tx.lbl === 'string' && tx.lbl.indexOf('BUY') === 0) ? 'a' : 'b'; }
+/* S646 B-5 (Nachtrag N23, Konzept Depot-Soll 3.6.1 Liste (a)): auch ein Kauf gegen die Sperre Ueberdehnung ('gesperrt: Ueberdehnung',
+   Schreibweisen U-Umlaut, Ue, Entity) stammt aus dem obersten Zehntel -> Liste a. */
+function dpListe(tx){ return (tx && typeof tx.lbl === 'string' && (tx.lbl.indexOf('BUY') === 0 || /^gesperrt: (\u00dc|Ue|&Uuml;)berdehnung/.test(tx.lbl))) ? 'a' : 'b'; }
 /* S620 B-5: Platzhalterdatum migrierter Buchungen (Konzept 3.6.1: 'Kaufdatum unbekannt'); Pruefdatum und Liste aendert die Anzeige nicht. Rein. */
 function dpKaufUnbekannt(d){ return d === DP_ALTBESTAND_START; }
 /* R-3: juengstes Pruefdatum <= heute (letzt) und aeltestes > heute (naechst). */
@@ -5827,7 +5830,7 @@ function dpPruefZustand(start, kauftag, f, istEtf){
   if(istEtf && !f) return {code:'etf'};
   var anker = dpAnker(start), pd;
   if(!anker) return {code:'ohne'};
-  if(f) return {code:(f.quelle === 'kauftag' ? 'faellig' : 'wartet'), quelle:f.quelle, kauftag:kauftag,
+  if(f) return {code:(f.quelle === 'kauftag' ? 'faellig' : (f.quelle === 'vorgezogen' ? 'vorgezogen' : 'wartet')), quelle:f.quelle,  /* S646 B-4: vorgezogen 3.6.17 */ kauftag:kauftag,
                 naechst:f.pruef, letzt:dpPruefVor(anker, f.pruef), buy:f.buy};
   pd = dpPruefDaten(anker, meMonatsende(kauftag));
   return {code:(pd.letzt ? 'verl' : 'haelt'), letzt:pd.letzt, naechst:pd.naechst};
@@ -5906,6 +5909,11 @@ function dpPruefZelle(s, maTxt){
     txt = 'f&auml;llig am ' + dpDatumTxt(s.kauftag) + (vs ? ' <span class="dp-pv" style="display:block;font-weight:400">' + vs + '</span>' : '');
     col = '#ffab00';
     ttl = 'Pr&uuml;fdatum ' + dpDatumTxt(s.naechst) + '. Am Kauftag entscheidet der Tab Monat; die Klammer zeigt BUY und Zulassung von heute.';
+  }
+  else if(s.code === 'vorgezogen'){  /* S646 B-4 (Konzept 3.6.17): vor dem Pruefdatum zur Pruefung, Pruefdatum bleibt */
+    txt = 'vorgezogen';
+    col = '#ffab00';
+    ttl = 'Vorgezogen zur Pr&uuml;fung: Rakete, zweites Hoch tiefer. Das Pr&uuml;fdatum ' + dpDatumTxt(s.naechst) + ' bleibt. Am Kauftag ' + dpDatumTxt(s.kauftag) + ' entscheidest Du im Tab Monat; ohne Entscheid wird nichts verkauft.';
   }
   else {
     txt = 'f&auml;llig, wartet';
@@ -6396,7 +6404,7 @@ function dpRenderTable(){
   /* Legenden: S394 R-9 HOLD; Pruefung; S434 B.2 Zahlen der Zeile; S359 Warnung ohne EUR-Kurs (eine Quelle: dpCurrentPrice) */
   var box = 'margin-top:6px;padding:7px 10px;background:rgba(122,155,181,.07);border-left:3px solid #7a9bb5;border-radius:4px;font-family:monospace;font-size:10px;color:#7a9bb5';
   var lg = '<div style="'+box+'">HOLD bei einer gehaltenen Position heisst: innerhalb der Haltezeit, kein Verkaufshinweis.</div>';
-  lg += '<div class="dp-pruef-erl" style="'+box+'">Pr&uuml;fung: Jede Position wird zw&ouml;lf Monate ab Erstkauf gehalten. H&auml;lt: Frist l&auml;uft. F&auml;llig: Pr&uuml;fdatum im Monat des n&auml;chsten Kauftags oder fr&uuml;her. Am Kauftag pr&uuml;ft der Tab Monat: noch BUY und zul&auml;ssig &ndash; weitere 12 Monate; sonst entscheidest Du. Ohne Entscheid wird nichts verkauft. Positionen, die nicht &uuml;ber ein BUY gekauft wurden, stehen unter "Andere K&auml;ufe (ohne BUY-Empfehlung)" ohne Verkaufsregel. Verkauft wird St&uuml;ck f&uuml;r St&uuml;ck. Nachkauf und Teilverkauf verschieben das Pr&uuml;fdatum nicht. Bestand vom Jahresanfang 2026 hatte das gemeinsame Pr&uuml;fdatum 31.10.2026.</div>';
+  lg += '<div class="dp-pruef-erl" style="'+box+'">Pr&uuml;fung: Jede Position wird zw&ouml;lf Monate ab Erstkauf gehalten. H&auml;lt: Frist l&auml;uft. F&auml;llig: Pr&uuml;fdatum im Monat des n&auml;chsten Kauftags oder fr&uuml;her. Am Kauftag pr&uuml;ft der Tab Monat: noch BUY und zul&auml;ssig &ndash; weitere 12 Monate; sonst entscheidest Du. Ohne Entscheid wird nichts verkauft. Positionen, die nicht &uuml;ber ein BUY gekauft wurden, stehen unter "Andere K&auml;ufe (ohne BUY-Empfehlung)" ohne Verkaufsregel. Verkauft wird St&uuml;ck f&uuml;r St&uuml;ck. Nachkauf und Teilverkauf verschieben das Pr&uuml;fdatum nicht. Bestand vom Jahresanfang 2026 hatte das gemeinsame Pr&uuml;fdatum 31.10.2026. Eine Rakete mit tieferem zweitem Hoch erscheint vorgezogen zur Pr&uuml;fung.</div>';  /* S646 B-4 */
   lg += '<details id="dp-zahlen-erl" style="'+box+'"><summary style="cursor:pointer">Was die Zahlen der Zeile bedeuten</summary>';
   lg += '<div id="dp-zahlen-liste" style="margin-top:4px;line-height:1.5">'+kzAbschnitt(KZ_ZEILE_DP)+kzLang(KZ_ZEILE_DP)+'</div></details>';
   var noEurCount = 0;
@@ -8495,6 +8503,44 @@ function meUebdText(w){
   var k=meZahl(w.monate)?Math.max(1,Math.round(w.monate)):null;
   return 'Kurs in '+(k===null?'--':k)+' Monaten auf das '+w.faktor.toFixed(1).replace('.',',')+'-Fache gestiegen (Hoch '+meUebdHoch(w)+' am '+meDatumDe(w.hoch_datum)+'), danach bis zu '+Math.round(w.rueck*100)+' % gefallen, altes Hoch nicht wieder erreicht (heute '+Math.round(w.abstand*100)+' % darunter)';
 }
+/* S646 B-3/B-4 (Konzept Depot-Soll 3.6.17, Nachtrag N22): vorgezogene Verkaufspruefung bei Raketen im Bestand. Konstellation =
+   3.6.15 (a) bis (c) ueber meUebdWerte (Faktor, Rueckschlag, Kurs unter H -- dieselbe Funktion wie die Kaufsperre; der Soll-Schalter
+   ueberdehnung_sperre betrifft nur den Kauf) UND zweites, niedrigeres Hoch bestaetigt (ueb2_*, Producer fund_juno 7.9.66 / score.py
+   v1.4.39). Tagesweit nicht_bestimmbar, solange ueb_quelle_status oder ueb2_meta.status nicht 'ok' ist. Rein. */
+var ME_R2_GRUND='vorgezogen: Rakete, zweites Hoch tiefer';
+var ME_R2_RATE='Fr\u00fcher (17 F\u00e4lle seit 2002): in den 12 Monaten danach 8 mit weiteren 20 % Verlust oder mehr, 2 vervielfacht.';
+var ME_R2_ETIKETT='Pr\u00e4ferenz Kla; R\u00fcckblick S639, kein Test';
+function meR2Iso(d){ return typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d); }
+function meRakete2(r,mac){
+  var u,o;
+  if(!mac||mac.ueb_quelle_status!=='ok'||!mac.ueb2_meta||mac.ueb2_meta.status!=='ok'||!r||typeof r.ueb2_status!=='string') return {status:'nicht_bestimmbar'};
+  u=meUebdWerte(r,mac.run_date);
+  if(u.status==='nicht_bestimmbar'||r.ueb2_status==='nicht_bestimmbar') return {status:'nicht_bestimmbar'};
+  o={status:'frei',u:u,ueb2:r.ueb2_status,h2:meZahl(r.ueb2_hoch)?r.ueb2_hoch:null,h2_datum:meR2Iso(r.ueb2_hoch_datum)?r.ueb2_hoch_datum:null,
+    tief:meZahl(r.ueb2_tief)?r.ueb2_tief:null,tief_datum:meR2Iso(r.ueb2_tief_datum)?r.ueb2_tief_datum:null,best:meR2Iso(r.ueb2_best_datum)?r.ueb2_best_datum:null,
+    best20:meR2Iso(r.ueb2_best20_datum)?r.ueb2_best20_datum:null,abstand:meZahl(r.ueb2_abstand)?r.ueb2_abstand:null,nr:meZahl(r.ueb2_nr)?r.ueb2_nr:null};
+  if(u.status==='sperre_ueberdehnung'&&o.ueb2==='bestaetigt'&&o.h2!==null&&o.h2_datum&&o.best&&o.abstand!==null) o.status='konstellation';
+  return o;
+}
+/* Wortlaut 3.6.17 Anzeige (Zahlen wie 3.6.15 Nr. 5: k ganze Monate, f eine Nachkommastelle, Kurse zwei Nachkommastellen mit Waehrung, Prozent ganz) */
+function meRakete2Text(o){
+  var u=o.u,k=meZahl(u.monate)?Math.max(1,Math.round(u.monate)):null,p=(meZahl(u.hoch)&&u.hoch>0)?Math.round(o.h2/u.hoch*100):null,q=Math.round(o.abstand*100);
+  return 'Kurs in '+(k===null?'--':k)+' Monaten auf das '+u.faktor.toFixed(1).replace('.',',')+'-Fache gestiegen (Hoch '+meUebdHoch(u)+' am '+meDatumDe(u.hoch_datum)+'), danach bis zu '+Math.round(u.rueck*100)+' % gefallen; zweites Hoch '+meUebdHoch({hoch:o.h2,cur:u.cur})+' am '+meDatumDe(o.h2_datum)+' ('+(p===null?'--':p)+' % des ersten), seit '+meDatumDe(o.best)+' '+(q>=0?q+' % darunter.':(-q)+' % dar\u00fcber.');
+}
+function meRakete2Html(o){
+  return '<span class="me-r2-text">'+meRakete2Text(o)+'</span><div class="me-r2-rate" style="color:#9fb0c0">'+ME_R2_RATE+'</div><div class="me-r2-etikett" style="color:#6b7a8a">('+ME_R2_ETIKETT+')</div>';
+}
+/* HALT 0 S646 Frage 3 (Kla 01.12.2026): nach einem Entscheid zur Konstellation (Halten, nicht zurueckgenommen, oder Verkauf) erscheint die
+   Position erst wieder vorgezogen, wenn ein spaeter bestaetigtes Hoch UNTER dem beim Entscheid gemerkten H2 liegt. Merker = Feld rakete im
+   Pruefentscheid (Protokoll stockiq_monat_v1, kein zweiter Speicher). Rein. */
+function meR2Offen(prot,t,o){
+  var pe=(prot&&Array.isArray(prot.pruefentscheide))?prot.pruefentscheide:[],m=null,i,e;
+  for(i=0;i<pe.length;i++){ e=pe[i]; if(e&&e.t===t&&e.rakete&&meZahl(e.rakete.h2)&&meR2Iso(e.rakete.best)&&!(e.entscheid==='halten'&&e.zurueck)) m=e.rakete; }
+  if(!m) return true;
+  return o.best>m.best&&o.h2<m.h2;
+}
+/* Protokoll je Fall (3.6.17 Messung): Faktor, H, t_H, tiefster Rueckschlag, Tief vor dem zweiten Hoch, H2, Bestaetigungstag 15 % und 20 % (Schatten), Glied */
+function meR2Prot(o){ return (o&&o.status==='konstellation')?{faktor:o.u.faktor,h:o.u.hoch,t_h:o.u.hoch_datum,rueck:o.u.rueck,tief:o.tief,tief_datum:o.tief_datum,h2:o.h2,h2_datum:o.h2_datum,best:o.best,best20:o.best20,nr:o.nr}:null; }
 /* S645 (3.6.16 Regel, Nachkauf W-10; HALT 0 Frage 4: Grenze Einzelposition): Stufe Kaufregel -- (1) Rang 1 bis 5, (3) Warnstufe hoch,
    (4) unter der 200-Tage-Linie, dazu fuer einen gehaltenen Titel die Einzelposition aus dem Soll nach dem Nachkauf (ohne Band).
    (2) Ueberdehnung bleibt eigene Stufe (meStufeUebd). Werte aus krStatus (EIN PRAEDIKAT mit Etikett und Kennzeichen). */
@@ -9075,14 +9121,16 @@ function mePruefKern(){
     li=dpListe(starts.hasOwnProperty(p.t)?zk.tx[p.t]:null);  /* S620 B-2 */
     var ub=krUebd(p.t);  /* S645 W-14: Sperre Ueberdehnung gilt am Pruefdatum nicht als 'noch BUY' */
     f=meFaelligStatus(st,kd.datum,heute,rec,mac,buyIsD1(p.t)&&!ub,ent[p.t],li);
+    var r2=meRakete2(warnRec(p.t),meMacro()),an2;  /* S646 B-3 (3.6.17): Liste a vor dem Pruefdatum; Pruefdatum bleibt */
+    if(!f&&li==='a'&&r2.status==='konstellation'&&meR2Offen(prot,p.t,r2)){ an2=dpAnker(st); if(an2) f={pruef:dpPruefDaten(an2,meMonatsende(kd.datum)).naechst,buy:buyIsD1(p.t)&&!ub,quelle:'vorgezogen'}; }
     if(!f) continue;
     cp=dpCurrentPrice(p.t); w=cp===null?null:p.shares*cp; o=meOp(p.t,w===null?0:w);
     zul=meZul(L0,roh,soll,o,true);
     var g=rang12m(p.t),e=(w===null)?null:meEntlastung(L0,roh,soll,o,w);
     var x={t:p.t,name:p.name||p.t,pruef:f.pruef,quelle:f.quelle,buy:f.buy,zul:zul,zulOk:zul.zone!=='gesperrt',r:g?g.r:null,n:g?g.n:null,w:w,op:o,ent:e,
       anteil:(w!==null&&roh.E>0)?w/roh.E*100:null,gewinn:cp===null?null:(cp-p.buyPrice)*p.shares,shares:p.shares,cp:cp,
-      liste:li,start:st,real:(typeof p.realized==='number'&&isFinite(p.realized))?p.realized:0,nm:meAnzName(p),uebd:ub};  /* S620 B-2/B-4; S645 uebd */
-    x.status=(li==='a')?((f.buy&&x.zulOk)?'halten':'kandidat'):'altbestand';  /* S620: Liste b ohne Verkaufsaussage */
+      liste:li,start:st,real:(typeof p.realized==='number'&&isFinite(p.realized))?p.realized:0,nm:meAnzName(p),uebd:ub,r2:r2,vorgezogen:f.quelle==='vorgezogen'};  /* S646 */  /* S620 B-2/B-4; S645 uebd */
+    x.status=(li==='a')?((f.buy&&x.zulOk&&!x.vorgezogen)?'halten':'kandidat'):'altbestand';  /* S646: vorgezogen nie 'haelt (Regel)' */  /* S620: Liste b ohne Verkaufsaussage */
     faellig.push(x);
     if(x.status==='halten') halten.push(x); else if(x.status==='kandidat') kandV.push(x);
   }
@@ -9563,7 +9611,7 @@ function meKopfTxt(c){
   var pl=c.unv?'--':(c.platz?'ja':'nein'),q=c.LV.q===null?'--':dpSgPct(c.LV.q),f=c.faellig.length;
   return 'Platz: '+pl+' (Einzeltitel '+q+') - F&auml;llig: '+f+' - Vorschlag: '+(c.vs.v?etfEsc(c.vs.v.t)+' (Rang '+c.vs.v.r+')':'kein')+' - &uuml;bersprungen: '+c.vs.ueb.length;
 }
-function meVerkaufToggle(t,el){ if(el.checked) ME_UI.verkauf[t]=true; else delete ME_UI.verkauf[t]; ME_UI.kauf=null; meRender(); }
+function meVerkaufToggle(t,el){ var i,c=ME_CALC; if(el.checked){ ME_UI.verkauf[t]=true; for(i=0;c&&i<c.faellig.length;i++) if(c.faellig[i].t===t&&c.faellig[i].vorgezogen&&!ME_UI.vgrund[t]) ME_UI.vgrund[t]={g:'Verlauf',z:''}; } else delete ME_UI.verkauf[t]; ME_UI.kauf=null; meRender(); }  /* S646 B-3: vorgezogen -> Grund 'Verlauf' vorbelegt */
 /* S606 HALT 1 Nr. 3 (T-13 a, Kla 21.11.2026): Paar mit Verkauf, dessen Kauf in Schritt 4 gesperrt ist */
 function mePaarZusatz(kand,x){
   var i;
@@ -9624,10 +9672,10 @@ function meS1Zeile(c,x,k,s,nc){
   h='<tr class="me-vk" data-t="'+etfEsc(x.t)+'" data-liste="'+k+'" data-status="'+x.status+'" style="border-top:1px solid #1f2933">'
     +'<td style="'+s+';font-weight:700;color:#00c8f0">'+meWlLink(x.t)+'<div class="me-vk-name" style="font-weight:400;color:#9fb0c0">'+etfEsc(x.nm||x.name||x.t)+'</div></td>'
     +ent
-    +'<td style="'+s+'">'+dpDatumTxt(x.pruef)+(x.quelle==='nb'?' (Pr&uuml;fstand nicht bewertbar)':'')+'</td>'
+    +'<td style="'+s+'">'+dpDatumTxt(x.pruef)+(x.quelle==='nb'?' (Pr&uuml;fstand nicht bewertbar)':'')+(x.vorgezogen?' (bleibt)':'')+'</td>'
     +'<td style="'+s+'">'+meJN(x.buy)+'</td>'
     +'<td style="'+s+'" title="'+etfEsc(warnPlain(x.zul.g.concat(x.zul.h).join('; ')))+'">'+(c.unv?'--':meJN(x.zulOk))+'</td>'
-    +(k==='a'?'<td class="me-pruefung" style="'+s+'">'+(x.status==='halten'?'weitere 12 Monate':'Kandidat: Dein Entscheid'+(x.uebd?' (Grund: &Uuml;berdehnung)':''))+'</td>':'')  /* S645 W-14 */
+    +(k==='a'?'<td class="me-pruefung" style="'+s+'">'+(x.status==='halten'?'weitere 12 Monate':(x.vorgezogen?ME_R2_GRUND+' &ndash; Dein Entscheid':'Kandidat: Dein Entscheid'+(x.uebd?' (Grund: &Uuml;berdehnung)':'')))+'</td>':'')  /* S645 W-14 */
     +'<td style="'+s+'">'+(x.r===null?'--':x.r)+'</td>'
     +'<td style="'+s+'">'+(x.ent?mePp(x.ent.sum)+' ('+mePp(x.ent.reg)+'/'+mePp(x.ent.sek)+'/'+mePp(x.ent.pos)+')':'--')+'</td>'
     +'<td style="'+s+'">'+(x.anteil===null?'--':dpSgPct(x.anteil))+'</td></tr>';
@@ -9651,6 +9699,8 @@ function meVerlaufHtml(c,x,ohneEingabe){  /* S621: ohneEingabe = Tab Bestand (Ka
   z.push(['Abstand zum Hoch (12 Monate)',  /* S621 HALT 0 Chat-Befund (3): Fenster in der Beschriftung */(r&&meZahl(r.ueb_abstand))?((r.ueb_abstand<=0?'am Hoch':meVbPct(-100*r.ueb_abstand))+((typeof r.ueb_hoch_datum==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.ueb_hoch_datum))?' (Hoch am '+dpDatumTxt(r.ueb_hoch_datum)+')':'')):'--']);
   z.push(['Lage zur 200-Tage-Linie',(r&&r.above200===true)?'dar&uuml;ber':((r&&r.above200===false)?'darunter':'--')]);
   z.push(['&Uuml;berdehnungsfaktor',(r&&meZahl(r.ueb_faktor))?r.ueb_faktor.toFixed(2).replace('.',','):'--']);
+  var r2=meRakete2(r,meMacro());  /* S646 B-4 (3.6.17): beide Listen, Tab Monat und Bestand; Liste b nur Information */
+  z.push(['Rakete mit zweitem Hoch',r2.status==='konstellation'?meRakete2Html(r2):(r2.status==='frei'?'nein':'--')]);
   h='<div class="me-vb-blatt" style="font-size:10px;color:#cfe0f0;line-height:1.6;margin:3px 0 2px 8px">';
   for(i=0;i<z.length;i++) h+='<div class="me-vb-z" data-i="'+i+'"><span style="color:#9fb0c0">'+z[i][0]+':</span> '+z[i][1]+'</div>';
   if(unb&&!ohneEingabe) h+='<div class="me-vb-kd" style="margin-top:3px;color:#9fb0c0">Echtes Kaufdatum <input type="date" id="me-kd-'+etfEsc(x.t)+'" value="'+(ech||'')+'" style="background:#0a1628;border:1px solid #1a3050;color:#dce8f5;font-size:10px;border-radius:4px"> <button type="button" onclick="meKaufEchtSetzen(\''+x.t+'\')" style="font-size:10px;padding:1px 8px;background:transparent;border:1px solid #1a3050;color:#00c8f0;border-radius:4px;cursor:pointer">Speichern</button> (nur Anzeige, auf diesem Ger&auml;t; Pr&uuml;fdatum und Liste &auml;ndert es nicht)</div>';
@@ -9851,7 +9901,8 @@ function meSchreiben(p){ var j=JSON.stringify(p); try{ localStorage.setItem(ME_K
 function mePruefEintrag(c,x,entscheid,grund,zusatz){
   var a=dpAnker(x.start),nx=(a&&x.pruef)?dpPruefDaten(a,x.pruef).naechst:null;
   return {kauftag:c.kd.datum,t:x.t,liste:x.liste,entscheid:entscheid,grund:grund||null,zusatz:zusatz||null,buy_heute:x.buy===true,uebd_heute:x.uebd===true,
-    zul_heute:c.unv?null:(x.zulOk===true),pruef:x.pruef,neu_pruef:entscheid==='halten'?nx:null,stand:new Date().toISOString()};
+    zul_heute:c.unv?null:(x.zulOk===true),pruef:x.vorgezogen?null:x.pruef,neu_pruef:(entscheid==='halten'&&!x.vorgezogen)?nx:null,
+    vorgezogen:x.vorgezogen===true,pruef_bleibt:x.vorgezogen?x.pruef:null,rakete:meR2Prot(x.r2),stand:new Date().toISOString()};  /* S646 B-6: vorgezogen laesst das Pruefdatum stehen */
 }
 function mePruefHalten(t){
   var c=ME_CALC,x=null,i,p,e,ok;
@@ -9862,7 +9913,7 @@ function mePruefHalten(t){
   e=mePruefEintrag(c,x,'halten',null,null); p.pruefentscheide.push(e);
   ok=meSchreiben(p);
   delete ME_UI.verkauf[t]; delete ME_UI.vgrund[t];
-  ME_UI.quittung='Halten '+etfEsc(t)+' protokolliert'+(e.neu_pruef?'; n&auml;chstes Pr&uuml;fdatum '+dpDatumTxt(e.neu_pruef):'')+(ok?'.':' -- NICHT gespeichert.');
+  ME_UI.quittung='Halten '+etfEsc(t)+' protokolliert'+(e.neu_pruef?'; n&auml;chstes Pr&uuml;fdatum '+dpDatumTxt(e.neu_pruef):'')+(e.vorgezogen?'; Pr&uuml;fdatum '+dpDatumTxt(e.pruef_bleibt)+' bleibt':'')+(ok?'.':' -- NICHT gespeichert.');
   meRender();
   return ok;
 }
@@ -9876,7 +9927,7 @@ function mePruefZurueck(i){
 }
 function meHeuteHalten(c){
   var pe=(c.prot&&Array.isArray(c.prot.pruefentscheide))?c.prot.pruefentscheide:[],l=[],i,e;
-  for(i=0;i<pe.length;i++){ e=pe[i]; if(e&&e.entscheid==='halten'&&!e.zurueck&&e.kauftag===c.kd.datum) l.push(meWlLink(e.t)+' (n&auml;chstes Pr&uuml;fdatum '+(e.neu_pruef?dpDatumTxt(e.neu_pruef):'--')+', <a href="#" class="me-zurueck" onclick="mePruefZurueck('+i+');return false" style="color:#00c8f0">zur&uuml;cknehmen</a>)'); }
+  for(i=0;i<pe.length;i++){ e=pe[i]; if(e&&e.entscheid==='halten'&&!e.zurueck&&e.kauftag===c.kd.datum) l.push(meWlLink(e.t)+' ('+(e.vorgezogen?'vorgezogen, Pr&uuml;fdatum '+dpDatumTxt(e.pruef_bleibt)+' bleibt':'n&auml;chstes Pr&uuml;fdatum '+(e.neu_pruef?dpDatumTxt(e.neu_pruef):'--'))+', <a href="#" class="me-zurueck" onclick="mePruefZurueck('+i+');return false" style="color:#00c8f0">zur&uuml;cknehmen</a>)'); }
   return l.length?'<div class="me-heute-halten" style="font-size:11px;color:#cfe0f0;margin-bottom:5px">Heute als Halten entschieden: '+l.join(', ')+'</div>':'';
 }
 function meVkGrund(t,f,el){ if(!ME_UI.vgrund[t]) ME_UI.vgrund[t]={g:'',z:''}; ME_UI.vgrund[t][f]=el?String(el.value||''):''; }
@@ -10096,7 +10147,7 @@ function meBuchen(){
   for(i=0;i<neuD.length;i++) buchFelder(neuD[i],neuD[i].t,neuD[i].typ,'einzeltitel',ME_UI.herkunft,c);  /* S624 W-3 */
   for(i=0;i<neuE.length;i++) buchFelder(neuE[i],neuE[i].t,neuE[i].typ,'etf',ME_UI.herkunft,c);
   var fl=[],ub=[],sch=[];
-  for(i=0;i<c.faellig.length;i++){ fl.push({t:c.faellig[i].t,pruef:c.faellig[i].pruef,status:c.faellig[i].status,liste:c.faellig[i].liste}); if(!c.faellig[i].buy) sch.push(c.faellig[i].t); }
+  for(i=0;i<c.faellig.length;i++){ fl.push({t:c.faellig[i].t,pruef:c.faellig[i].pruef,status:c.faellig[i].status,liste:c.faellig[i].liste,vorgezogen:c.faellig[i].vorgezogen===true}); if(!c.faellig[i].buy) sch.push(c.faellig[i].t); }
 
   for(i=0;i<c.vs.ueb.length;i++) ub.push({ticker:c.vs.ueb[i].t,rang:c.vs.ueb[i].r,grund:warnPlain(meGrund(c.vs.ueb[i].zul))});
   /* Schreiben: erst TX-Logs (mit Rueckleseprobe), dann Protokoll */
@@ -10563,7 +10614,7 @@ function rBondETF(){
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
       <div>
         <div style="font-size:16px;font-weight:800;color:#dce8f5">&#128203; Berichte</div>
-        <div style="font-family:monospace;font-size:10px;color:var(--mut)">StockIQ v6.6.62 &middot; Daten aus scores.json</div>
+        <div style="font-family:monospace;font-size:10px;color:var(--mut)">StockIQ v6.6.63 &middot; Daten aus scores.json</div>
       </div>
       <button id="rpt-close-btn" onclick="rptClose()" style="background:rgba(255,255,255,.1);border:none;color:#dce8f5;font-size:18px;padding:6px 12px;border-radius:8px;cursor:pointer">&#10005;</button>
     </div>
