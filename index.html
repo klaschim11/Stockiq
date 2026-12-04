@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:,">
-<meta name="version" content="6.6.67">
+<meta name="version" content="6.6.68">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>StockIQ v6.6.67</title>
+<title>StockIQ v6.6.68</title>
 <style>
 :root{
   --f-sans:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
@@ -137,7 +137,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;padding:10px 16px 8px">
     <div>
       <div style="font-size:20px;font-weight:800">Stock<em style="color:#00c8f0;font-style:normal">IQ</em></div>
-      <div style="font-family:monospace;font-size:10px;color:var(--mut)">v6.6.67 &middot; <span id="hdr-cnt">--</span> Titel &middot; Datenstand <span id="hdr-date">--</span></div>
+      <div style="font-family:monospace;font-size:10px;color:var(--mut)">v6.6.68 &middot; <span id="hdr-cnt">--</span> Titel &middot; Datenstand <span id="hdr-date">--</span></div>
       <div id="hdr-rangbasis" style="font-family:monospace;font-size:10px;color:var(--mut)">Rangbasis D1-IND seit 03.11.2026; D1 als Schatten</div>
     </div>
     <div id="hdr-rechts" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 6px;margin-left:auto;font-family:monospace;font-size:11px;color:var(--mut)">
@@ -218,7 +218,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   </div>
   <div style="background:rgba(122,155,181,.07);border-left:3px solid #7a9bb5;border-radius:6px;padding:8px 12px;margin-bottom:8px;font-size:11px;color:var(--mut);line-height:1.5"><strong style="color:#7a9bb5">BUY</strong> (Stand 11/2026): BUY zeigt die Titel mit der st&auml;rksten Zw&ouml;lf-Monats-Entwicklung im Vergleich zur eigenen Branche (oberstes Zehntel). Die R&uuml;ckrechnung hat diese Gruppe als Ganzes best&auml;tigt; die H&ouml;he ist &uuml;berzeichnet, weil nur heute noch gehandelte Titel z&auml;hlen. Getestet als Korb mit zw&ouml;lf Monaten Haltedauer, nicht als Einzeltitel-Tipp.</div>
   <div id="wl-kennz-erl" style="background:rgba(122,155,181,.07);border-left:3px solid #7a9bb5;border-radius:6px;padding:8px 12px;margin-bottom:8px;font-size:11px;color:var(--mut);line-height:1.6">
-    <div style="margin-bottom:3px"><strong style="color:#7a9bb5">Kaufkandidat</strong>: Rang 1 bis 5, nicht &uuml;berdehnt, ohne Warnstufe hoch, &uuml;ber der 200-Tage-Linie, nicht im teuersten Drittel ohne Gewinnwachstum (KGV*). Pr&auml;ferenz, ungetestet. <strong style="color:#7a9bb5">BUY gesperrt</strong>: oberstes Zehntel, aber Warnstufe hoch, unter der 200-Tage-Linie oder KGV*-Sperre (Grund in der Zeile). <strong style="color:#7a9bb5">gesperrt: &Uuml;berdehnung</strong>: Kurs in wenigen Monaten mindestens verdreifacht, danach um 30 % oder mehr gefallen, altes Hoch nicht zur&uuml;ckerobert; kein BUY, steht unter WATCH.</div>
+    <div style="margin-bottom:3px"><strong style="color:#7a9bb5">Kaufkandidat</strong>: Rang 1 bis 5, nicht &uuml;berdehnt, ohne Warnstufe hoch, &uuml;ber der 200-Tage-Linie, nicht im teuersten Drittel ohne Gewinnwachstum (KGV*). Pr&auml;ferenz, ungetestet. <strong style="color:#7a9bb5">BUY gesperrt</strong>: oberstes Zehntel, aber Warnstufe hoch, unter der 200-Tage-Linie oder KGV*-Sperre (Grund in der Zeile). <strong style="color:#7a9bb5">gesperrt: &Uuml;berdehnung</strong>: Kurs in wenigen Monaten mindestens verdreifacht, danach um 30 % oder mehr gefallen, altes Hoch nicht zur&uuml;ckerobert; kein BUY, steht unter WATCH. <strong style="color:#7a9bb5">Risiko Q</strong>: Kaufkandidat im teuersten Drittel mit Qualit&auml;t in der unteren H&auml;lfte; Hinweis, keine Sperre.</div>
     <div style="margin-bottom:3px"><strong style="color:#7a9bb5">Trend</strong>: das fr&uuml;here Kaufsignal. Es hat im Test keinen eigenen Vorteil gezeigt und dient nur der Information.</div>
     <div style="margin-bottom:3px"><strong style="color:#7a9bb5">U200</strong>: Kurs unter der 200-Tage-Linie. Ein Kennzeichen, kein Verkaufssignal.</div>
     <div style="margin-bottom:3px"><strong style="color:#7a9bb5">Schnitt</strong>: Titel, die nach beiden Rangbasen (Branchenvergleich und rohe Zw&ouml;lf-Monats-Entwicklung) im obersten Zehntel stehen. Hypothesenkandidat, ungetestet; kein Kaufhinweis.</div>
@@ -500,7 +500,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 
 <div class="page" id="p6">
   <div style="font-size:20px;font-weight:800;margin-bottom:4px">&#128218; Hilfe &amp; Bedienungsanleitung</div>
-  <div style="font-family:monospace;font-size:11px;color:var(--mut);margin-bottom:18px">StockIQ v6.6.67 &middot; Stand Juli 2026</div>
+  <div style="font-family:monospace;font-size:11px;color:var(--mut);margin-bottom:18px">StockIQ v6.6.68 &middot; Stand Dezember 2026</div>
   <div style="background:#0c1420;border:2px solid #ff9f1c;border-radius:12px;padding:16px;margin-bottom:12px">
     <div style="font-size:15px;font-weight:700;margin-bottom:10px;color:#ff9f1c">&#128241; Lokal speichern &amp; als App nutzen</div>
     <div style="font-size:12px;color:var(--mut);line-height:1.9">
@@ -639,7 +639,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
     <div style="font-size:15px;font-weight:700;margin-bottom:10px;color:#7a9bb5">&#128202; BUY, Kaufkandidat und Trend</div>
     <div style="font-size:12px;color:var(--mut);line-height:1.7"><b>BUY</b> kennzeichnet die Titel im obersten Zehntel der Zw&ouml;lf-Monats-Entwicklung im Vergleich zur eigenen Branche. Diese Gruppe hat in der R&uuml;ckrechnung &uuml;ber 25 Jahre den Korb nach Kosten geschlagen; die H&ouml;he des Vorsprungs ist &uuml;berzeichnet, weil nur heute noch gehandelte Titel in der Rechnung stehen. <b>Kaufkandidat</b> markiert die Titel auf Rang 1 bis 5, die weder &uuml;berdehnt sind noch Warnstufe hoch tragen, &uuml;ber der 200-Tage-Linie schlie&szlig;en und nicht im teuersten Drittel ohne Gewinnwachstum (KGV*) liegen; nur aus ihnen kommt der Kaufvorschlag (Pr&auml;ferenz, ungetestet). Ein BUY-Titel mit Warnstufe hoch, unter der 200-Tage-Linie oder mit KGV*-Sperre hei&szlig;t <b>BUY gesperrt</b>; ein &uuml;berdehnter Titel hei&szlig;t <b>gesperrt: &Uuml;berdehnung</b> und z&auml;hlt nicht als BUY. <b>Trend</b> ist das fr&uuml;here Kaufsignal; es bleibt als Zusatzinformation sichtbar und hat in der R&uuml;ckrechnung keinen Vorteil gezeigt. So war es getestet: kaufen und zw&ouml;lf Monate halten. Der Kaufmonat spielte in der R&uuml;ckrechnung keine Rolle. Warten auf einen R&uuml;cksetzer und ein fester Verlust-Stopp haben das Ergebnis verschlechtert. Die BUY-Liste wird t&auml;glich neu gebildet; an der Grenze wechseln einzelne Titel von Tag zu Tag. Verl&auml;sst ein Titel die Liste, ist das kein Verkaufssignal. Ein BUY-Titel kann zugleich ein Warnzeichen tragen (zum Beispiel U200: Kurs unter der 200-Tage-Linie); beide Aussagen stehen dann nebeneinander.</div>
   <div id="hilfe-kennz-erl" style="margin-top:10px;font-size:12px;color:var(--mut);line-height:1.7">
-    <div style="margin-bottom:3px"><strong style="color:#7a9bb5">Kaufkandidat</strong>: Rang 1 bis 5, nicht &uuml;berdehnt, ohne Warnstufe hoch, &uuml;ber der 200-Tage-Linie, nicht im teuersten Drittel ohne Gewinnwachstum (KGV*). Pr&auml;ferenz, ungetestet. <strong style="color:#7a9bb5">BUY gesperrt</strong>: oberstes Zehntel, aber Warnstufe hoch, unter der 200-Tage-Linie oder KGV*-Sperre (Grund in der Zeile). <strong style="color:#7a9bb5">gesperrt: &Uuml;berdehnung</strong>: Kurs in wenigen Monaten mindestens verdreifacht, danach um 30 % oder mehr gefallen, altes Hoch nicht zur&uuml;ckerobert; kein BUY, steht unter WATCH.</div>
+    <div style="margin-bottom:3px"><strong style="color:#7a9bb5">Kaufkandidat</strong>: Rang 1 bis 5, nicht &uuml;berdehnt, ohne Warnstufe hoch, &uuml;ber der 200-Tage-Linie, nicht im teuersten Drittel ohne Gewinnwachstum (KGV*). Pr&auml;ferenz, ungetestet. <strong style="color:#7a9bb5">BUY gesperrt</strong>: oberstes Zehntel, aber Warnstufe hoch, unter der 200-Tage-Linie oder KGV*-Sperre (Grund in der Zeile). <strong style="color:#7a9bb5">gesperrt: &Uuml;berdehnung</strong>: Kurs in wenigen Monaten mindestens verdreifacht, danach um 30 % oder mehr gefallen, altes Hoch nicht zur&uuml;ckerobert; kein BUY, steht unter WATCH. <strong style="color:#7a9bb5">Risiko Q</strong>: Kaufkandidat im teuersten Drittel mit Qualit&auml;t in der unteren H&auml;lfte; Hinweis, keine Sperre.</div>
     <div style="margin-bottom:3px"><strong style="color:#7a9bb5">Trend</strong>: das fr&uuml;here Kaufsignal. Es hat im Test keinen eigenen Vorteil gezeigt und dient nur der Information.</div>
     <div style="margin-bottom:3px"><strong style="color:#7a9bb5">U200</strong>: Kurs unter der 200-Tage-Linie. Ein Kennzeichen, kein Verkaufssignal.</div>
     <div style="margin-bottom:3px"><strong style="color:#7a9bb5">Schnitt</strong>: Titel, die nach beiden Rangbasen (Branchenvergleich und rohe Zw&ouml;lf-Monats-Entwicklung) im obersten Zehntel stehen. Hypothesenkandidat, ungetestet; kein Kaufhinweis.</div>
@@ -770,7 +770,8 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
         </tr>
       </thead>
       <tbody>
-<tr><td style="padding:5px 8px;color:#00e57a">v6.6.67</td><td style="padding:5px 8px;color:var(--mut)">Region ist keine Kaufsperre mehr: Liegt eine Region nach einem Kauf &uuml;ber ihrem Korridor, steht am Kandidaten nur der Hinweis &bdquo;Region &hellip; &uuml;ber dem Korridor&ldquo;; China-Deckel und Hinweis &bdquo;Region h&ouml;chstens 50 %&ldquo; entfallen, beide Felder nicht mehr im Soll-Formular (gespeicherte Werte bleiben); Paare nach Sektorgrenzen und Deckel; Tab Bestand zeigt Regionen im, unter oder &uuml;ber dem Korridor ohne Sperre (Nachtrag N26, S663).</td></tr>
+<tr><td style="padding:5px 8px;color:#00e57a">v6.6.68</td><td style="padding:5px 8px;color:var(--mut)">Hilfetexte nachgezogen: Kaufbremse, Legende Risiko Q, Erl&auml;uterung Soll.</td><td style="padding:5px 8px;color:var(--mut)">04.12.2026</td></tr>
+<tr><td style="padding:5px 8px;color:#00e57a">v6.6.67</td><td style="padding:5px 8px;color:var(--mut)">Region ist keine Kaufsperre mehr: Liegt eine Region nach einem Kauf &uuml;ber ihrem Korridor, steht am Kandidaten nur der Hinweis &bdquo;Region &hellip; &uuml;ber dem Korridor&ldquo;; China-Deckel und Hinweis &bdquo;Region h&ouml;chstens 50 %&ldquo; entfallen, beide Felder nicht mehr im Soll-Formular (gespeicherte Werte bleiben); Paare nach Sektorgrenzen und Deckel; Tab Bestand zeigt Regionen im, unter oder &uuml;ber dem Korridor ohne Sperre.</td><td style="padding:5px 8px;color:var(--mut)">03.12.2026</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.66</td><td style="padding:5px 8px;color:var(--mut)">Tab Bestand: Wertverlauf ohne Tagesst&auml;nde in Landesw&auml;hrung (vor 23.07.2026) und ohne unplausible Kurse, Drawdown aus gepr&uuml;ften Punkten mit Stand-Tag; Speicher entlastet (Archiv t&auml;glich 30 Tage, dann w&ouml;chentlich; alte Tagesst&auml;nde nur Buchungstitel; Sicherung 30 Tage); Speicherfehler Archiv sichtbar; Tageskurs vor altem Fundamentaldaten-Upload; Kacheln und Kopfzeile nennen K&uuml;rzel ohne Kurs; Knopf &bdquo;Verworfene Alttage l&ouml;schen&ldquo;.</td><td style="padding:5px 8px;color:var(--mut)">02.12.2026</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.65</td><td style="padding:5px 8px;color:var(--mut)">Kaufkandidat: Qualit&auml;t der KGV*-Stufe sperrt nicht mehr &ndash; ein teurer Titel mit Qualit&auml;t in der unteren H&auml;lfte bleibt Kaufkandidat mit Hinweis &bdquo;Risiko: teuerstes Drittel, Qualit&auml;t untere H&auml;lfte&ldquo;; gesperrt bleiben Verlust, kein Gewinn je Aktie und teuer ohne Gewinnwachstum.</td><td style="padding:5px 8px;color:var(--mut)">02.12.2026</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.64</td><td style="padding:5px 8px;color:var(--mut)">Kaufkandidat: f&uuml;nfte Bedingung KGV* &ndash; ein BUY-Titel im teuersten Drittel mit schwacher Qualit&auml;t oder ohne Gewinnwachstum zeigt &bdquo;BUY gesperrt&ldquo; mit Grund; Watchlist und Tab Monat lesen denselben KGV*-Status.</td><td style="padding:5px 8px;color:var(--mut)">01.12.2026</td></tr>
@@ -872,7 +873,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 <div id="p8" style="display:none;padding:14px">
   <div style="font-size:18px;font-weight:800;margin-bottom:4px">&#128200; Bestand</div>
   <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:14px">
-    Einzeltitel und ETF &middot; Wertentwicklung &middot; v6.6.67
+    Einzeltitel und ETF &middot; Wertentwicklung &middot; v6.6.68
   </div>
   <div id="dp-summary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:14px"></div>
   <div style="background:#0c1420;border:1px solid #1a2a3a;border-radius:12px;padding:14px;margin-bottom:14px">
@@ -1069,7 +1070,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   </details>
 </div><!-- Ende p8 Bestand -->
 
-<div style="font-family:monospace;font-size:10px;color:var(--mut);text-align:center;padding:8px">StockIQ v6.6.67 &middot; Claude (Anthropic) &middot; Juni 2026</div>
+<div style="font-family:monospace;font-size:10px;color:var(--mut);text-align:center;padding:8px">StockIQ v6.6.68 &middot; Claude (Anthropic) &middot; Dezember 2026</div>
 
 <!-- ============================================================
      CORE DATA & SCORING
@@ -2834,7 +2835,7 @@ function kzZus(id){ return KZ_ZUSATZ[id]?('<span class="kz-zus" data-kz="'+id+'"
 function kzZeileTxt(id,name){ return name+': '+KZ_ROLLE[id]+(KZ_ZUSATZ[id]?(', '+KZ_ZUSATZ_TXT):''); }
 var KZ_ZEILE_WL=[['K02','Rang'],['K35','12M'],['K85','Q'],['K27','KGV'],['K31','Div']];  /* S459: Zeile Rang-12M-Q-KGV-Div */
 /* S459n (Kla 19.10.2026 09:27): Langtext je Kennzahl fuer i-Box und Hilfe-Glossar -- EINE Quelle; KZ_ROLLE bleibt das kurze Etikett. */
-var KZ_LANG={K85:'Q: Qualit&auml;t der Ertragskraft &uuml;ber mehrere Jahresabschl&uuml;sse (Niveau und Stabilit&auml;t), als Perzentil im Universum des Tages: Q 33 bedeutet, 67 % der Titel haben eine h&ouml;here Qualit&auml;t. Schatten: wird t&auml;glich mitgerechnet, hat keinen Einfluss auf BUY, Rang oder Auswahl; Test FH-14 (30.11.2026). Finanztitel &uuml;ber eigenen Pfad; -- = nicht bewertbar (zu wenige Abschl&uuml;sse).',K87:'Pr&auml;ferenz des Anlegers (Nutzerparameter, ungetestet). Verbindlich f&uuml;r den Kaufvorschlag im Monatsentscheid; erzwingt keinen Verkauf.'};
+var KZ_LANG={K85:'Q: Qualit&auml;t der Ertragskraft &uuml;ber mehrere Jahresabschl&uuml;sse (Niveau und Stabilit&auml;t), als Perzentil im Universum des Tages: Q 33 bedeutet, 67 % der Titel haben eine h&ouml;here Qualit&auml;t. Schatten: wird t&auml;glich mitgerechnet, hat keinen Einfluss auf BUY, Rang oder Auswahl; Test FH-14 (30.11.2026). Finanztitel &uuml;ber eigenen Pfad; -- = nicht bewertbar (zu wenige Abschl&uuml;sse).',K87:'Pr&auml;ferenz des Anlegers (Nutzerparameter, ungetestet). Verbindlich f&uuml;r den Kaufvorschlag im Monatsentscheid, au&szlig;er der Region (nur Hinweis); erzwingt keinen Verkauf.'};
 function kzLang(liste){ var h='',i; for(i=0;i<liste.length;i++) if(KZ_LANG[liste[i][0]]) h+='<div class="kz-lang" data-kz="'+liste[i][0]+'" style="margin-top:4px">'+KZ_LANG[liste[i][0]]+'</div>'; return h; }
 /* S572 A-1 (Konzept Depot-Soll 3.6.7, Nachtrag N5): Anleitung Tab Monat -- EINE Quelle fuer den Knopf i am
    Panel-Titel und den Hilfe-Abschnitt "Tab Monat" (Muster KZ_LANG; keine Kennzahl, keine K-ID). Wortlaut 3.6.7. */
@@ -3866,7 +3867,7 @@ function loadScores() {
         }
         if ((mac.gold_eur || mac.silver_eur) && typeof rGSR === 'function') { rGSR(); }
       }
-      var PAGE_VERSION = 'v6.6.67';
+      var PAGE_VERSION = 'v6.6.68';
       window.SIQ_PAGE_VERSION = PAGE_VERSION;  /* S572 A-4: meta.page_version im Exportpaket */
       if (mac && mac.dashboard_version
           && mac.dashboard_version !== PAGE_VERSION
@@ -8332,7 +8333,7 @@ function dpTxStorno(idx, el){
    ============================================================ */
 var ME_KEY='stockiq_monat_v1', ER_KEY='stockiq_ersatzpapier_v1';
 var ME_WARN_AB='09.11.2026';
-var ME_BREMSE_TXT='Kaufbremse: Ein Titel mit Warnstufe hoch wird nicht vorgeschlagen, wenn im Bestand schon so viele Positionen desselben Sektors mit Warnstufe hoch liegen, wie im Soll erlaubt (Start: eine). Pr\u00e4ferenz, verbindlich f\u00fcr den Kaufvorschlag; ungetestet. Du kannst sie in Schritt 6 \u00fcberstimmen, der Grund kommt ins Protokoll. Sie verkauft nichts und \u00e4ndert weder Rang noch BUY.';  /* S591 A-4: Hilfetext Kaufbremse (Brief S591, Konzept 3.6.11); eine Konstante */  /* Null-Regel Warnetikett: erster Tageslauf mit den Feldern (S536/S557) */
+var ME_BREMSE_TXT='Kaufbremse: Der Monatsentscheid schl\u00e4gt keinen Titel mit Warnstufe hoch vor (Kaufregel, Schritt 4). Die Kaufbremse je Sektor aus dem Soll sperrt deshalb derzeit nichts zus\u00e4tzlich. Pr\u00e4ferenz, ungetestet. Weichst du in Schritt 6 vom Vorschlag ab, kommt der Grund ins Protokoll. Verkauft wird dadurch nichts.';  /* S591 A-4: Hilfetext Kaufbremse (Brief S591, Konzept 3.6.11); eine Konstante */  /* Null-Regel Warnetikett: erster Tageslauf mit den Feldern (S536/S557) */
 /* S593 (Konzept Depot-Soll 3.6.12 mit N9, 2.0b): Texte im Wortlaut des Briefs S593 (Regex aus der Brief-Datei, Umlaute als Escape). */
 var ME_RISIKO_TXT='Warnstufe hoch: 21,0 % der vergleichbaren K\u00e4ufe lagen nach 24 Monaten mindestens 25 % im Minus (ohne Etikett 7,6 %; R\u00fcckblick, Belegstufe 2).';  /* S593 A-3: Risikosignal bei Rendite-max; eine Konstante */
 var ME_PROFIL_TXT={rendite:'Anlageorientierung: Rendite-max. Sie wirkt im Monatsentscheid auf Titel mit Warnstufe hoch (h\u00f6chstens <h> je Sektor) und zeigt die Obergrenze des riskanten Teils. Liegt der riskante Teil \u00fcber der Obergrenze, sperrt sie K\u00e4ufe im riskanten Teil (Tausch bleibt m\u00f6glich); Schritt 0 vergleicht die Anlageklassen mit deinem Soll.',
@@ -8599,7 +8600,7 @@ function meZulassung(t,x){
    Ende: Kurs ueber oder gleich H (Abstand <= 0) oder t_H aelter als 12 Monate (gegen run_date). Null-Regeln: ueb_quelle_status nicht 'ok'
    -> nicht_bestimmbar fuer den Tag (sperrt nichts); Messwert fehlt je Titel -> nicht_bestimmbar; Soll ueberdehnung_sperre false -> stufe_aus. */
 var ME_UEBD_FAKTOR=3.0,ME_UEBD_RUECK=0.30,ME_UEBD_MONATE=12;  /* Konzept 3.6.15, Aenderung nur ueber Form 1 */
-var ME_UEBD_ETIKETT='Pr\u00e4ferenz Kla; Fallsammlung S614, kein Test';
+var ME_UEBD_ETIKETT='Pr\u00e4ferenz; Fallsammlung, kein Test';
 var ME_UEBD_RATE='Fr\u00fcher endeten 42 % solcher K\u00e4ufe nach 24 Monaten mit 25 % Verlust oder mehr, bei den \u00fcbrigen BUY desselben Monats 14 %.';
 var ME_KGV_ETIKETT='Pr\u00e4ferenz, keine Regel';
 var ME_KGV_LAGE={teuer:'teuerstes Drittel',mittel:'mittleres',guenstig:'g\u00fcnstigstes'};
@@ -8650,7 +8651,7 @@ function meUebdText(w){
    v1.4.39). Tagesweit nicht_bestimmbar, solange ueb_quelle_status oder ueb2_meta.status nicht 'ok' ist. Rein. */
 var ME_R2_GRUND='vorgezogen: Rakete, zweites Hoch tiefer';
 var ME_R2_RATE='Fr\u00fcher (17 F\u00e4lle seit 2002): in den 12 Monaten danach 8 mit weiteren 20 % Verlust oder mehr, 2 vervielfacht.';
-var ME_R2_ETIKETT='Pr\u00e4ferenz Kla; R\u00fcckblick S639, kein Test';
+var ME_R2_ETIKETT='Pr\u00e4ferenz; R\u00fcckblick, kein Test';
 function meR2Iso(d){ return typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d); }
 function meRakete2(r,mac){
   var u,o;
@@ -10770,7 +10771,7 @@ function rBondETF(){
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
       <div>
         <div style="font-size:16px;font-weight:800;color:#dce8f5">&#128203; Berichte</div>
-        <div style="font-family:monospace;font-size:10px;color:var(--mut)">StockIQ v6.6.67 &middot; Daten aus scores.json</div>
+        <div style="font-family:monospace;font-size:10px;color:var(--mut)">StockIQ v6.6.68 &middot; Daten aus scores.json</div>
       </div>
       <button id="rpt-close-btn" onclick="rptClose()" style="background:rgba(255,255,255,.1);border:none;color:#dce8f5;font-size:18px;padding:6px 12px;border-radius:8px;cursor:pointer">&#10005;</button>
     </div>
