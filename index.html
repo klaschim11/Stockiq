@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:,">
-<meta name="version" content="6.6.69">
+<meta name="version" content="6.6.70">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>StockIQ v6.6.69</title>
+<title>StockIQ v6.6.70</title>
 <style>
 :root{
   --f-sans:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
@@ -137,7 +137,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;padding:10px 16px 8px">
     <div>
       <div style="font-size:20px;font-weight:800">Stock<em style="color:#00c8f0;font-style:normal">IQ</em></div>
-      <div style="font-family:monospace;font-size:10px;color:var(--mut)">v6.6.69 &middot; <span id="hdr-cnt">--</span> Titel &middot; Datenstand <span id="hdr-date">--</span></div>
+      <div style="font-family:monospace;font-size:10px;color:var(--mut)">v6.6.70 &middot; <span id="hdr-cnt">--</span> Titel &middot; Datenstand <span id="hdr-date">--</span></div>
       <div id="hdr-rangbasis" style="font-family:monospace;font-size:10px;color:var(--mut)">Rangbasis D1-IND seit 03.11.2026; D1 als Schatten</div>
     </div>
     <div id="hdr-rechts" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 6px;margin-left:auto;font-family:monospace;font-size:11px;color:var(--mut)">
@@ -308,6 +308,9 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 
 <!-- TAB 5: ALLOKATION -->
 <div class="page" id="p5">
+<style>#p5[data-ans="einfach"]>*:not(#me-ans-leiste):not(#me-einfach){display:none!important}#p5[data-ans="details"]>#me-einfach{display:none}</style>
+<div id="me-ans-leiste"></div>
+<div id="me-einfach"></div>  <!-- S686 (N29): Ansicht Dein Monat; Details = Seite nach N28 -->
 <!-- ============================================================
      ALLOKATIONS-TAB v5.9.20
      Ziel-Allokation: 60% Aktien / 20% Anleihen / 15% Gold / 5% Cash
@@ -500,7 +503,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 
 <div class="page" id="p6">
   <div style="font-size:20px;font-weight:800;margin-bottom:4px">&#128218; Hilfe &amp; Bedienungsanleitung</div>
-  <div style="font-family:monospace;font-size:11px;color:var(--mut);margin-bottom:18px">StockIQ v6.6.69 &middot; Stand Dezember 2026</div>
+  <div style="font-family:monospace;font-size:11px;color:var(--mut);margin-bottom:18px">StockIQ v6.6.70 &middot; Stand Dezember 2026</div>
   <div style="background:#0c1420;border:2px solid #ff9f1c;border-radius:12px;padding:16px;margin-bottom:12px">
     <div style="font-size:15px;font-weight:700;margin-bottom:10px;color:#ff9f1c">&#128241; Lokal speichern &amp; als App nutzen</div>
     <div style="font-size:12px;color:var(--mut);line-height:1.9">
@@ -770,6 +773,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
         </tr>
       </thead>
       <tbody>
+<tr><td style="padding:5px 8px;color:#00e57a">v6.6.70</td><td style="padding:5px 8px;color:var(--mut)">Tab Monat: neue Startansicht &bdquo;Dein Monat&ldquo; mit drei Fragen (Verkaufen? Kaufen? Erledigt?) und Check-in in f&uuml;nf Schritten, auch ohne Bestand; die bisherige Seite steht unver&auml;ndert unter &bdquo;Details&ldquo;.</td><td style="padding:5px 8px;color:var(--mut)">07.12.2026</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.69</td><td style="padding:5px 8px;color:var(--mut)">Tab Monat: vier Fragen (Darf ich kaufen? Muss ich entscheiden? Welcher Titel? Buchen) mit der Antwort oben; die Schritte 0 bis 6 stehen eingeklappt bei ihrer Frage. Feld Kauftag im Kopf.</td><td style="padding:5px 8px;color:var(--mut)">05.12.2026</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.68</td><td style="padding:5px 8px;color:var(--mut)">Hilfetexte nachgezogen: Kaufbremse, Legende Risiko Q, Erl&auml;uterung Soll.</td><td style="padding:5px 8px;color:var(--mut)">04.12.2026</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.67</td><td style="padding:5px 8px;color:var(--mut)">Region ist keine Kaufsperre mehr: Liegt eine Region nach einem Kauf &uuml;ber ihrem Korridor, steht am Kandidaten nur der Hinweis &bdquo;Region &hellip; &uuml;ber dem Korridor&ldquo;; China-Deckel und Hinweis &bdquo;Region h&ouml;chstens 50 %&ldquo; entfallen, beide Felder nicht mehr im Soll-Formular (gespeicherte Werte bleiben); Paare nach Sektorgrenzen und Deckel; Tab Bestand zeigt Regionen im, unter oder &uuml;ber dem Korridor ohne Sperre.</td><td style="padding:5px 8px;color:var(--mut)">03.12.2026</td></tr>
@@ -874,7 +878,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 <div id="p8" style="display:none;padding:14px">
   <div style="font-size:18px;font-weight:800;margin-bottom:4px">&#128200; Bestand</div>
   <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:14px">
-    Einzeltitel und ETF &middot; Wertentwicklung &middot; v6.6.69
+    Einzeltitel und ETF &middot; Wertentwicklung &middot; v6.6.70
   </div>
   <div id="dp-summary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:14px"></div>
   <div style="background:#0c1420;border:1px solid #1a2a3a;border-radius:12px;padding:14px;margin-bottom:14px">
@@ -1071,7 +1075,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   </details>
 </div><!-- Ende p8 Bestand -->
 
-<div style="font-family:monospace;font-size:10px;color:var(--mut);text-align:center;padding:8px">StockIQ v6.6.69 &middot; Claude (Anthropic) &middot; Dezember 2026</div>
+<div style="font-family:monospace;font-size:10px;color:var(--mut);text-align:center;padding:8px">StockIQ v6.6.70 &middot; Claude (Anthropic) &middot; Dezember 2026</div>
 
 <!-- ============================================================
      CORE DATA & SCORING
@@ -3868,7 +3872,7 @@ function loadScores() {
         }
         if ((mac.gold_eur || mac.silver_eur) && typeof rGSR === 'function') { rGSR(); }
       }
-      var PAGE_VERSION = 'v6.6.69';
+      var PAGE_VERSION = 'v6.6.70';
       window.SIQ_PAGE_VERSION = PAGE_VERSION;  /* S572 A-4: meta.page_version im Exportpaket */
       if (mac && mac.dashboard_version
           && mac.dashboard_version !== PAGE_VERSION
@@ -4882,6 +4886,7 @@ function rAlloc(){
 var DEPOT_KEY = 'stockiq_depot_v1';
 var DEPOT_POSITIONS = [];  /* [{t, name, shares, buyPrice, buyDate, currency}] */
 
+var RP_START_ANL={rendite:'EUNA.DE',ausgewogen:'DBXP.DE',kapital:null},RP_START_CASH='EXVM.DE',RP_START_BTC='BTCE.DE';  /* S686 (N29, D-11, HALT 0 Kla 07.12.2026): Startwerte Referenzpapier Cash, BTC und Anleihen je Anlageorientierung (feste Zuordnung); vor dem ETF-Bereich (S490-a) */
 var RP_START_GOLD='4GLD.DE';  /* S606 T-5 (N11 W-3): Startwert Referenzpapier Gold = Zielprodukt (Konzept 2.3); steht vor dem ETF-Bereich (S490-a) */
 /* ==== ETF-Datenschicht (S119 E2) ==== */
 var ETF_TX_KEY = 'stockiq_etf_tx_v1';
@@ -4905,7 +4910,7 @@ var DEPOT_SOLL_STD = {kern_pct:40, kern_min:30, kern_max:50, einzel_max:60, sekt
      Referenzpapier je Klasse (Startwert nur Gold 4GLD.DE); Laufzeitgrenze Anleihen je Orientierung. Fehlt ein Feld = Startwert.
      Reihenfolge nach region_soll wie dpSollSave (Roundtrip byte-gleich, UI 73.17/74.21). */
   klassen_soll:{AKTIEN:80, ANLEIHEN:5, GOLD:8, BTC:2, ROHSTOFFE:0, CASH:5}, btc_max:5,
-  referenz_papier:{CASH:null, ANLEIHEN:null, GOLD:(typeof RP_START_GOLD==='string')?RP_START_GOLD:null, BTC:null},  /* Startwert Gold vor dem ETF-Bereich (S490-a/-b) */
+  referenz_papier:{CASH:(typeof RP_START_CASH==='string')?RP_START_CASH:null, ANLEIHEN:null, GOLD:(typeof RP_START_GOLD==='string')?RP_START_GOLD:null, BTC:(typeof RP_START_BTC==='string')?RP_START_BTC:null},  /* Startwerte vor dem ETF-Bereich (S490-a/-b); S686 (N29, D-11): Cash, BTC; Anleihen je Orientierung (RP_START_ANL, dpRefStartAnl) */
   laufzeit_max:{KAPITALERHALT:'0', AUSGEWOGEN:'1-3', RENDITE_MAX:null},
   ueberdehnung_sperre:true, kgv_stern_sperre:true};  /* S613 B-1/B-2 (Konzept Depot-Soll 3.6.15 Nr. 4, 3.3 N13/N14): Kandidaten-Stufen, Standard an; false = stufe_aus */
 /* S612 B-6/B-7 (Konzept Depot-Soll 2.0 Startwerte je Anlageorientierung, 2.0a Regel Vorbelegung, 2.0b Obergrenze riskanter Teil).
@@ -7687,7 +7692,7 @@ function dpSollLoad(){
   o.kgv_stern_sperre=(r&&typeof r.kgv_stern_sperre==='boolean')?r.kgv_stern_sperre:DEPOT_SOLL_STD.kgv_stern_sperre;
   o.klassen_soll=(r&&r.klassen_soll&&typeof r.klassen_soll==='object'&&!Array.isArray(r.klassen_soll))?dpSollObjLoad(r,'klassen_soll',function(v){ return dpSollZahl(v); }):((typeof klStartProfil==='function')?klStartProfil():dpSollObjLoad(null,'klassen_soll',dpSollZahl));  /* S606 T-5; S612 B-7: ohne gespeichertes Klassen-Soll gilt die Vorbelegung des Profils (2.0a), nichts wird geschrieben */
   o.btc_max=(r&&dpSollZahl(r.btc_max))?r.btc_max:DEPOT_SOLL_STD.btc_max;
-  o.referenz_papier=dpSollObjLoad(r,'referenz_papier',dpRefOk);
+  o.referenz_papier=dpRefStartAnl(dpSollObjLoad(r,'referenz_papier',dpRefOk),r);  /* S686 (D-11): Startwert Anleihen je Orientierung; gespeicherter Wert (auch null) gewinnt */
   o.laufzeit_max=dpSollObjLoad(r,'laufzeit_max',dpLzOk);
   o.region_soll=dpSollRegionLoad(r);
   o.stand=(r&&typeof r.stand==='string')?r.stand:null;
@@ -7754,6 +7759,13 @@ var LZ_REIHE=['0','0-1','1-3','3-7','7+'];
 var LZ_LBL={'0':'0 (keine Anleihen)','0-1':'0-1 J.','1-3':'1-3 J.','3-7':'3-7 J.','7+':'7+ J.'};
 var LZ_ORIENT={KAPITALERHALT:'kapital',AUSGEWOGEN:'ausgewogen',RENDITE_MAX:'rendite'};
 /* Objektfeld je Schluessel aus dem Speicher, sonst Startwert (je Schluessel, kein Umschreiben) */
+function dpRefStartAnl(o,r){
+  var q=(r&&r.referenz_papier&&typeof r.referenz_papier==='object'&&!Array.isArray(r.referenz_papier))?r.referenz_papier:null,p=null;
+  if(q&&q.hasOwnProperty('ANLEIHEN')&&dpRefOk(q.ANLEIHEN,'ANLEIHEN')) return o;
+  try{ p=JSON.parse(localStorage.getItem('stockiq_profile')); }catch(e){ p=null; }
+  o.ANLEIHEN=(p&&typeof p==='object'&&typeof RP_START_ANL!=='undefined'&&RP_START_ANL.hasOwnProperty(p.orientierung))?RP_START_ANL[p.orientierung]:null;
+  return o;
+}
 function dpSollObjLoad(r,f,ok){
   var o={},k,st=DEPOT_SOLL_STD[f],q=(r&&r[f]&&typeof r[f]==='object'&&!Array.isArray(r[f]))?r[f]:null;
   for(k in st) if(st.hasOwnProperty(k)) o[k]=(q&&q.hasOwnProperty(k)&&ok(q[k],k))?q[k]:st[k];
@@ -9296,7 +9308,7 @@ function meBerechne(){
   var k=mePruefKern(),soll=k.soll,heute=k.heute,prot=k.prot,kd=k.kd,ohne=k.ohne,nAus=k.nAus,gv=k.gv,r=k.r,roh=k.roh,faellig=k.faellig,halten=k.halten,kandV=k.kandV,i;
   var ops=[],erl=0;
   for(i=0;i<faellig.length;i++) if(ME_UI.verkauf[faellig[i].t]&&faellig[i].w!==null){ ops.push({w:-faellig[i].w,reg:faellig[i].op.reg,sek:faellig[i].op.sek,cn:faellig[i].op.cn}); erl+=faellig[i].w; }  /* S620: Verkauf aus beiden Listen */
-  var avg=roh.avg,LV=meLage(roh,ops),LP=meLage(roh,ops.concat([{w:avg,reg:'SONSTIGE',sek:'sonstige',cn:false}]));
+  var avg=meStartGroesse(roh),LV=meLage(roh,ops),LP=meLage(roh,ops.concat([{w:avg,reg:'SONSTIGE',sek:'sonstige',cn:false}]));
   var pZone=LP.q===null?null:dpSgZone(LP.q,soll.einzel_max,soll.band_pp);
   var unv=ohne>0||!r.stamm;
   var platz=(pZone!==null&&pZone!=='gesperrt'&&!unv);
@@ -10473,10 +10485,389 @@ function meRender(){
     root.innerHTML=h;
     meRenderForm();
     meKlassenRender();
+    try{ meEinfachRender(c); }catch(exE){ meEinFehler(exE); }  /* S686 (N29): Ansicht Dein Monat aus demselben ME_CALC */
   }catch(ex){
     root.innerHTML='<div style="font-size:11px;color:#ff8a80">Monatsentscheid konnte nicht gerechnet werden: '+etfEsc(ex&&ex.message)+'</div>';
+    meEinFehler(ex);
   }
 }
+/* ==== S686 (Konzept Depot-Soll 3.6.18, Nachtrag N29; Wortlaut-Liste v299 D-1 bis D-15, HALT 0 Kla 07.12.2026): Ansicht
+   'Dein Monat' fuer Dritte. Die Ansicht rechnet nichts selbst: sie liest ME_CALC (meBerechne) und die Antworten der vier
+   Fragen nach N28 (meF1, meF2, meBuchungTag) und uebersetzt sie. 'Details' zeigt die Seite nach N28 unveraendert (CSS am
+   Attribut data-ans von #p5, kein Eingriff in #me-root). Texte, Marken (D-3) und Uebersetzung (D-9) je EINE Konstante. ==== */
+var ME_ANS_KEY='stockiq_monat_ansicht_v1';  /* je Geraet, nicht im Exportpaket; 'einfach' | 'details'; fehlt = einfach (E-1) */
+var ME_GRUNDRATE={stand:'2026-10-07',freeze:'kursbasis_tr_20261007',gruppen:{R5:{S:{kaeufe:915,anteil_v25:15.74,median_24m:40.43},P:{kaeufe:525,anteil_v25:12.19,median_24m:73.77}},ALLE:{S:{kaeufe:46766,anteil_v25:13.32,median_24m:24.29},P:{kaeufe:31072,anteil_v25:7.78,median_24m:28.3}}}};  /* GRUNDRATE-PROJEKTION (D-13, ADR): Erzeuger Berichte\stockiq_grundrate_projektion.py, Quelle TBL_GRUNDRATE (basis V3, fenster 60, horizont 24; nur SELECT); nicht von Hand aendern */
+var ME_MONATE=['Januar','Februar','M\u00e4rz','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+var ME_MARKE={g:{l:'gepr\u00fcft',t:'An langen Kursreihen getestet, als Korb vieler Titel. F\u00fcr den einzelnen Titel ist das kein Versprechen.'},
+  b:{l:'Beobachtung',t:'Im R\u00fcckblick gez\u00e4hlt, nicht als Regel getestet.'},
+  v:{l:'Vorsichtsregel',t:'Eine Vorgabe aus Deiner Anlageorientierung oder aus Vorsicht, ungetestet. In den Details kannst Du sie mit Grund \u00fcberstimmen.'}};  /* D-3 */
+var ME_D9={rang:'Platz {r} von {n} Titeln nach Kursanstieg der letzten 12 Monate',buy:'geh\u00f6rt zu den st\u00e4rksten 10 %',faellig:'12 Monate gehalten, jetzt wird gepr\u00fcft',
+  haelt:'l\u00e4uft weiter',kern:'Dein Welt-ETF',riskant:'der schwankende Teil Deines Verm\u00f6gens (Aktien, Gold, Bitcoin)',ref:'das Papier, das f\u00fcr diese Anlageklasse gew\u00e4hlt ist',
+  s_depot:'Dein Depot h\u00e4tte danach zu viel von einer Branche',s_deckel:'die Position w\u00e4re gr\u00f6\u00dfer, als Dein Soll f\u00fcr eine einzelne Aktie erlaubt',
+  s_bremse:'in dieser Branche h\u00e4ltst Du schon steil gestiegene Titel',s_profil:'zu steil gestiegen f\u00fcr Deine Anlageorientierung',s_riskant:'der schwankende Teil Deines Verm\u00f6gens ist voll',
+  s_hoch:'sehr steil gestiegen',s_uebd:'sehr schnell gestiegen und schon eingebrochen',s_200:'der Kurs liegt unter seinem Durchschnitt der letzten 200 Tage',
+  s_kgv:'teuer im Verh\u00e4ltnis zum Gewinn, und der Gewinn w\u00e4chst nicht',h_rq:'teuer im Verh\u00e4ltnis zum Gewinn, bei schw\u00e4cheren Gesch\u00e4ftszahlen',
+  h_region:'Dein Depot hat schon viel {r}',w_mittel:'steil gestiegen'};  /* D-9: nur in der einfachen Ansicht; die Details behalten ihre Woerter */
+var ME_EIN={kopf:'Dein Monat \u2013 {m}',kopfKauftag:'Dein Kauftag:',einfach:'Einfach',details:'Details',
+  fV:'Verkaufen?',fK:'Kaufen?',fE:'Erledigt?',
+  va:'Nein. Keine Deiner Aktien steht zur Pr\u00fcfung an.',
+  vb:'Nein. {m} Aktie(n) wurden nach 12 Monaten gepr\u00fcft und laufen weiter: Sie geh\u00f6ren weiter zu den st\u00e4rksten Titeln.',
+  vb0:'Nein. Keine Deiner Aktien mit StockIQ-Empfehlung steht zur Pr\u00fcfung an.',
+  vj:'{j} \u00e4ltere K\u00e4ufe ohne StockIQ-Empfehlung sind \u00fcber 12 Monate alt. F\u00fcr sie gibt es keine Regel; Du findest sie in den Details.',
+  vcA:'Dein Entscheid: {f} ({t})',vSeit:'Seit dem Kauf: {p} ({b} EUR).',
+  vi:'Geh\u00f6rt nicht mehr zu den st\u00e4rksten 10 % (Platz {r} von {n}).',vi0:'Geh\u00f6rt nicht mehr zu den st\u00e4rksten 10 %.',
+  vii:'Geh\u00f6rt weiter zu den st\u00e4rksten Titeln, \u00fcberschreitet aber eine Grenze Deines Depots: {g}.',
+  viii:'Der Kurs ist sehr schnell gestiegen und danach eingebrochen; so lange z\u00e4hlt der Titel nicht als stark.',
+  vR1:'Was die Regel t\u00e4te: verkaufen und durch den Kaufvorschlag ersetzen. Im R\u00fcckblick war Ersetzen im Mittel besser als Halten; gesichert ist das nicht.',
+  vR2:'Was die Regel t\u00e4te: verkaufen. Die Grenze ist eine Vorgabe, kein Testergebnis.',
+  vHalten:'Halten \u2013 12 Monate weiter',vVerk:'Verkaufen',vOhne:'Ohne Deinen Entscheid wird nichts verkauft. Die Aktie kommt am n\u00e4chsten Kauftag wieder.',
+  vdA:'Vorgezogene Pr\u00fcfung: {f} ({t})',vd2:'Der Kurs hatte sich in wenigen Monaten vervielfacht, ist eingebrochen und hat ein zweites, tieferes Hoch gebildet.',
+  vd3:'Was die Regel t\u00e4te: nichts. Daf\u00fcr gibt es keine getestete Verkaufsregel; die Seite zeigt Dir den Fall fr\u00fch, damit Du ihn ansiehst.',
+  vdHalten:'Halten',vdBleibt:'Das Pr\u00fcfdatum bleibt.',
+  ka:'Ja: {f} ({t}), rund {b} EUR.',kWarumZusatz:', verglichen mit der eigenen Branche.',kBesteht:'Besteht alle Vorsichtsregeln.',
+  kErtrag:'Ertrag: Ein solcher Kauf brachte nach 2 Jahren in der Mitte {x} %; bei irgendeiner Aktie waren es {a} %. R\u00fcckblick mit den Titeln von heute, deshalb gesch\u00f6nt.',
+  kRisiko:'Von 100 solchen K\u00e4ufen lagen nach 2 Jahren {x} um ein Viertel oder mehr im Minus. R\u00fcckblick mit den Titeln von heute, deshalb gesch\u00f6nt.',
+  kRisikoNull:'Risikozahl nicht geladen.',
+  kDanach:'Halten. N\u00e4chste Pr\u00fcfung in 12 Monaten ({d}). Bis dahin verkauft die Regel nicht, auch wenn der Kurs schwankt.',
+  kNachkauf:'Du h\u00e4ltst den Titel schon; das w\u00e4re ein Nachkauf. Die Pr\u00fcfung bleibt im {d}.',kAchtung:'Achtung: {h}.',kErsatz:'An deutschen B\u00f6rsen kaufbar als {p}.',
+  kDazuKern:'Dazu: rund {b} EUR in Deinen Welt-ETF {t}.',kVerteilt:'Dein Geld ist noch nicht verteilt; das geschieht Monat f\u00fcr Monat.',
+  kKeinEtf:'Dein Welt-ETF: noch keiner. Diese Seite lenkt Dein Geld derzeit nur in Einzelaktien; wie viel in den Welt-ETF geh\u00f6rt, regelt eine sp\u00e4tere Fassung.',
+  kb:'Ja, aber nur mit Geld aus einem Verkauf: {f} ({t}).',kbAkt:'Dein Aktienanteil liegt \u00fcber Deinem Soll.',
+  kbRisk:'Der schwankende Teil Deines Verm\u00f6gens liegt \u00fcber der Grenze Deiner Anlageorientierung.',
+  kbFrischP:'Rund {b} EUR in {p} ({k}).',kbFrischK:'Rund {b} EUR auf dem Konto lassen.',
+  kKeineKlasse:'Dein Geld bleibt diesen Monat auf dem Konto: Jede passende Anlageklasse l\u00e4ge nach dem Kauf \u00fcber Deinem Soll.',
+  kc:'Nein, diesen Monat keine Einzelaktie.',kc1:'Dein Anteil an Einzelaktien ist voll ({q} %, Deine Grenze {d} %).',
+  kc2:'Keiner der f\u00fcnf st\u00e4rksten Titel besteht alle Vorsichtsregeln. Welche Regel welchen Titel sperrt, steht in den Details.',
+  kcP:'Dein Geld geht in {p} ({k}), rund {b} EUR.',kcKern:'Dein Geld geht in Deinen Welt-ETF {t}.',kcKonto:'Dein Geld bleibt auf dem Konto.',
+  kd:'Noch nicht bestimmbar.',kd1:'Der Check-in ist noch nicht abgeschlossen: {s}.',kd1K:'Weiter im Check-in',
+  kd2:'{n} Position(en) haben keinen Kurs.',kd2K:'Im Bestand ansehen',kd3:'Die Stammdaten sind nicht geladen.',kd3K:'Seite neu laden',
+  kd4:'F\u00fcr {k} ist kein Papier gew\u00e4hlt.',kd4K:'Jetzt w\u00e4hlen',
+  eOffen:'Erst bei Deiner Bank kaufen, dann hier eintragen. StockIQ gibt keine Order auf.',eKauf:'Kauf eintragen',eVerkKauf:'Verkauf und Kauf eintragen',
+  eGebucht:'Erledigt am {d}. N\u00e4chster Kauftag: {n}.',eNichts:'Diesen Monat nichts tun',eGrund:'Grund',
+  bZeile:'Dein Bestand: {a} \u2013 {c} \u2013 {w}.',bBuchung:'letzte Buchung am {d}',bBuchungUnb:'letzte Buchung unbekannt',
+  bCash:'Cash vom {d}',bCashNein:'Cash nicht erfasst',bAus:'Werte au\u00dferhalb vom {d}',bAusNein:'Werte au\u00dferhalb nicht erfasst',bAusKeine:'Werte au\u00dferhalb: keine eingetragen',
+  bPruefen:'Bestand pr\u00fcfen',bEinr:'Einrichtung \u00e4ndern',bJetzt:'Jetzt eintragen',bHinweis:'Ohne diese Angabe ist der Vorschlag nur ein Hinweis.',
+  fuss:'Vorschlag einer Regel, kein Rat. Du entscheidest.',fussK:'Wie die Regel arbeitet',zurueck:'Zur\u00fcck zu Deinem Monat',
+  ciKopf:'Schritt {i} von 5',ciUeb:'So \u00fcbernehmen',ciAend:'\u00c4ndern',ciWeiter:'Weiter',
+  ci1T:'Deine Anlageorientierung',ci1:'F\u00fcnf Fragen. Sie legen fest, wie viel Deines Geldes schwanken darf.',ci1K:'Fragen beantworten',
+  ci2T:'Dein Soll',ci2:'Aus Deinen Antworten folgt dieser Vorschlag. Von 100 EUR liegen: {a} in Aktien, {b} in Anleihen, {c} in Gold, {d} in Bitcoin, {e} in Cash und Geldmarkt.',
+  ci2r:'Dazu {r} in Rohstoffe.',ci2b:'H\u00f6chstens {f} von 100 EUR in einzelnen Aktien, der Rest der Aktien im Welt-ETF.',
+  ci2c:'Das ist Deine Vorgabe, kein Testergebnis. Du kannst sie jederzeit \u00e4ndern.',
+  ci3T:'Deine Papiere',ci3:'F\u00fcr jede Anlageklasse ein Papier, in das Dein Geld geht:',ci3z:'{k}: {p} \u2013 vorausgew\u00e4hlt, \u00e4nderbar',ci3zEigen:'{k}: {p}',ci3w:'Welt-ETF: {p}',ci3Konto:'Konto',
+  ci4T:'Dein Geld',ci4a:'Wie viel Geld soll StockIQ einplanen?',ci4ah:'Geld, das Du anlegen willst und das noch nicht angelegt ist. Es bleibt in Deinem Browser.',
+  ci4b:'Wie viel kaufst Du im Monat?',ci4bh:'So gro\u00df ist ein Kauf, solange Du noch keine Aktien h\u00e4ltst.',
+  ci5T:'Dein Bestand',ci5:'Hast Du schon Wertpapiere?',ci5ja:'Ja: eintragen oder Datei importieren',ci5nein:'Nein: ich starte ohne Bestand',
+  ciFertig:'Fertig. Dein erster Vorschlag steht.',ciZu:'Zu Deinem Monat'};  /* Wortlaut D-2 bis D-10, D-15 und HALT 0 S686 */
+var ME_CI_KLASSEN=['ANLEIHEN','GOLD','BTC','CASH'];  /* Schritt 3: Klassen mit Referenzpapier (Reihenfolge wie das Klassen-Soll) */
+
+/* ---- reine Helfer ---- */
+function meEf(s,o){ return String(s).replace(/\{(\w+)\}/g,function(m,k){ return (o&&o.hasOwnProperty(k))?String(o[k]):m; }); }
+function meEinZahl(v){ return (typeof v==='number'&&isFinite(v))?v.toLocaleString('de-DE',{maximumFractionDigits:0}):'--'; }
+function meSpanne(a,b){ var x=Math.round(a),y=Math.round(b),lo=Math.min(x,y),hi=Math.max(x,y); return lo===hi?String(lo):lo+' bis '+hi; }
+function meMonatTxt(s){ var m=parseInt(String(s).substring(5,7),10); return (m>=1&&m<=12)?ME_MONATE[m-1]+' '+String(s).substring(0,4):''; }
+function meMonatPlus12(s){ return (parseInt(String(s).substring(0,4),10)+1)+String(s).substring(4,7); }
+function meProfilRoh(){ var p=null; try{ p=JSON.parse(localStorage.getItem('stockiq_profile')); }catch(e){ p=null; } return (p&&typeof p==='object'&&!Array.isArray(p))?p:null; }
+/* D-15 (2) Monatsbetrag aus dem Check-in (Profilfeld monatsbetrag); 0 oder fehlend = fehlt (HALT 0) */
+function meMonatsbetrag(){ var p=meProfilRoh(); return (p&&typeof p.monatsbetrag==='number'&&isFinite(p.monatsbetrag)&&p.monatsbetrag>0)?p.monatsbetrag:null; }
+/* D-15 (2) Regel Start ohne Bestand (Nutzerparameter, ungetestet): ohne gehaltenen Einzeltitel ist die Kaufgroesse der
+   Monatsbetrag; mit Einzeltiteln wie bisher die Durchschnittsgroesse (roh.avg, byte-gleich). Fehlt der Monatsbetrag: roh.avg. */
+function meStartGroesse(roh){ var mb; if(!roh||roh.n!==0) return roh?roh.avg:0; mb=meMonatsbetrag(); return mb!==null?mb:roh.avg; }
+/* D-15 (1)/(5): Anlagebetrag = Cash (stockiq_cash_v1, 0 = fehlt) und Monatsbetrag vorhanden */
+function meEinGeldOk(){ var q=gvQuelle(); return typeof q.cash==='number'&&q.cash>0&&meMonatsbetrag()!==null; }
+/* D-11 Startwert Referenzpapier Anleihen je Anlageorientierung (feste Zuordnung, HALT 0 Kla 07.12.2026) */
+function meRefStart(k){
+  var p;
+  if(k!=='ANLEIHEN') return (DEPOT_SOLL_STD.referenz_papier&&DEPOT_SOLL_STD.referenz_papier.hasOwnProperty(k))?DEPOT_SOLL_STD.referenz_papier[k]:null;
+  p=meProfilRoh();
+  return (p&&typeof RP_START_ANL!=='undefined'&&RP_START_ANL.hasOwnProperty(p.orientierung))?RP_START_ANL[p.orientierung]:null;
+}
+/* D-8 letzte Buchung: groesstes Feld d beider Logs ohne den Platzhalter migrierter Positionen; null = unbekannt */
+function meEinLetzteBuchung(){
+  var l=[],i,d,m=null;
+  try{ l=dpTxLoad().concat(etfTxLoad()); }catch(e){ l=[]; }
+  for(i=0;i<l.length;i++){ d=(l[i]&&typeof l[i].d==='string')?l[i].d.substring(0,10):''; if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&d!==DP_ALTBESTAND_START&&(m===null||d>m)) m=d; }
+  return m;
+}
+function meEinNaechsterKauftag(c){
+  var y=parseInt(c.kd.ym.substring(0,4),10),m=parseInt(c.kd.ym.substring(5,7),10),ym,map=(c.prot&&c.prot.param)?c.prot.param.kauftag:null;
+  if(m>11){ m=0; y++; }
+  ym=y+'-'+(m<9?'0':'')+(m+1);
+  return (map&&typeof map[ym]==='string')?map[ym]:meLetzterHandelstag(y,m);
+}
+function meEinPruefDatum(t){
+  var st=dpZyklusStarts(dpTxLoad()),r=dpRohTicker(t),k,s=null;
+  for(k in st) if(st.hasOwnProperty(k)&&(k===t||dpRohTicker(k)===r)&&st[k]) s=st[k];
+  return s?dpPruefNaechst(s,dpHeute()):'';
+}
+
+/* ---- Ansicht und Schalter (D-2, C-1) ---- */
+function meAnsicht(){ var v=null; if(ME_UI.ansTemp) return ME_UI.ansTemp; try{ v=localStorage.getItem(ME_ANS_KEY); }catch(e){ v=null; } return v==='details'?'details':'einfach'; }
+function meAnsSetzen(v){ ME_UI.ansTemp=null; try{ localStorage.setItem(ME_ANS_KEY,v==='details'?'details':'einfach'); }catch(e){} meAnsAnwenden(); }
+function meAnsKnopf(v,lbl,a){ return '<button type="button" id="me-ans-'+v+'" aria-pressed="'+(a===v?'true':'false')+'" onclick="meAnsSetzen(\''+v+'\')" style="font-size:11px;padding:2px 8px;background:transparent;border:1px solid '+(a===v?'#00c8f0':'#1a3050')+';color:'+(a===v?'#00c8f0':'var(--mut)')+';border-radius:4px;cursor:pointer">'+lbl+'</button>'; }
+function meAnsAnwenden(){
+  var p=document.getElementById('p5'),l=document.getElementById('me-ans-leiste'),a=meAnsicht(),c=ME_CALC;
+  if(p) p.setAttribute('data-ans',a);
+  if(l) l.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><div class="me-ein-titel" style="font-family:monospace;font-size:14px;font-weight:700;color:#00c8f0">'
+    +((a==='einfach'&&c&&c.kd)?meEf(ME_EIN.kopf,{m:meMonatTxt(c.kd.ym)}):'')+'</div><div class="me-ans-schalter" style="white-space:nowrap;font-size:11px;color:var(--mut)">'+meAnsKnopf('einfach',ME_EIN.einfach,a)+' | '+meAnsKnopf('details',ME_EIN.details,a)+'</div></div>';
+}
+
+/* ---- Bausteine ---- */
+function meMk(k){ var m=ME_MARKE[k]; return m?' <span class="me-mk" data-mk="'+k+'" onclick="meMkZeigen(this)" style="font-size:9px;color:#7a9bb5;cursor:pointer;white-space:nowrap">['+m.l+']</span><span class="me-mk-txt" style="display:none;font-size:10px;color:#9fb0c0"> '+m.t+'</span>':''; }
+function meMkZeigen(el){ var n=el?el.nextSibling:null; if(n&&n.style) n.style.display=(n.style.display==='none')?'inline':'none'; }
+function meEz(t,mk,cls){ return '<div class="me-ein-z'+(cls?' '+cls:'')+'" style="font-size:12px;color:'+((cls&&cls.indexOf('me-ein-antwort')>=0)?'#dce8f5;font-weight:700':'#cfe0f0')+';line-height:1.5;margin-top:3px">'+t+(mk?meMk(mk):'')+'</div>'; }
+function meEk(lbl,fn,cls,an){ return '<button type="button" class="me-ein-k'+(cls?' '+cls:'')+'"'+(an?' aria-pressed="true"':'')+' onclick="'+fn+'" style="font-size:11px;padding:3px 10px;margin:5px 6px 0 0;background:transparent;border:1px solid '+(an?'#00e57a':'#1a3050')+';color:'+(an?'#00e57a':'#00c8f0')+';border-radius:4px;cursor:pointer">'+lbl+'</button>'; }
+function meEinBlock(id,frage,fall,inhalt,attr){ return '<div id="'+id+'" class="me-ein-block" data-fall="'+fall+'"'+(attr||'')+' style="background:#0c1420;border:1px solid #1a2a3a;border-radius:10px;padding:8px 12px;margin-bottom:8px">'+(frage?'<div class="me-ein-frage" style="font-size:13px;font-weight:700;color:#00c8f0;margin-bottom:4px">'+frage+'</div>':'')+inhalt+'</div>'; }
+function meJs(s){ return etfEsc(String(s)).replace(/'/g,'&#39;'); }
+
+/* ---- Block 1 Verkaufen? (D-4; Zuordnung A-12, Lage nach Messauftrag 6) ---- */
+function meEinKarte(x){
+  var vd=x.vorgezogen===true,an=!!ME_UI.verkauf[x.t],lage,z2,z3,mk3,h='',kost,pct;
+  lage=vd?'d':(x.uebd===true?'iii':((x.buy&&!x.zulOk)?'ii':'i'));
+  h+=meEz(meEf(vd?ME_EIN.vdA:ME_EIN.vcA,{f:etfEsc(x.nm||x.name||x.t),t:etfEsc(x.t)}),null,'me-ein-antwort');
+  if(typeof x.gewinn==='number'&&typeof x.w==='number'){ kost=x.w-x.gewinn; if(kost>0){ pct=x.gewinn/kost*100; h+=meEz(meEf(ME_EIN.vSeit,{p:(pct<0?'-':'+')+dpSgPct(Math.abs(pct)),b:(x.gewinn<0?'-':'+')+meEinZahl(Math.abs(x.gewinn))}),null,'me-ein-seit'); } }
+  if(vd){ z2=ME_EIN.vd2; z3=ME_EIN.vd3; mk3='v'; }
+  else if(lage==='iii'){ z2=ME_EIN.viii; z3=ME_EIN.vR2; mk3='v'; }
+  else if(lage==='ii'){ z2=meEf(ME_EIN.vii,{g:ME_D9.s_depot}); z3=ME_EIN.vR2; mk3='v'; }
+  else { z2=(typeof x.r==='number'&&typeof x.n==='number')?meEf(ME_EIN.vi,{r:x.r,n:x.n}):ME_EIN.vi0; z3=ME_EIN.vR1; mk3='b'; }
+  h+=meEz(z2,null,'me-ein-lage')+meEz(z3,mk3,'me-ein-regel');
+  h+=meEk(vd?ME_EIN.vdHalten:ME_EIN.vHalten,'mePruefHalten(\''+meJs(x.t)+'\')','me-ein-halten')+meEk(ME_EIN.vVerk,'meEinVerkauf(\''+meJs(x.t)+'\')','me-ein-verkaufen',an);
+  h+=meEz(vd?ME_EIN.vdBleibt:ME_EIN.vOhne,null,'me-ein-klein');
+  return '<div class="me-ein-karte" data-t="'+etfEsc(x.t)+'" data-fall="'+(vd?'V-d':'V-c')+'" data-lage="'+lage+'" style="background:#0a1628;border:1px solid #1a3050;border-radius:8px;padding:7px 10px;margin:6px 0">'+h+'</div>';
+}
+function meEinVerkaufBlock(c){
+  var f=meF2(c),h='',fall,i,x;
+  fall=!f.n?'V-a':(f.k?'V-c':(f.m?'V-b':'V-b0'));
+  if(fall==='V-a') h+=meEz(ME_EIN.va,null,'me-ein-antwort');
+  else if(fall==='V-b') h+=meEz(meEf(ME_EIN.vb,{m:f.m}),'g','me-ein-antwort');
+  else if(fall==='V-b0') h+=meEz(ME_EIN.vb0,null,'me-ein-antwort');
+  else for(i=0;i<c.faellig.length;i++){ x=c.faellig[i]; if(x.liste==='a'&&x.status!=='halten') h+=meEinKarte(x); }  /* faellig ist alphabetisch (S620 B-3) */
+  if(f.j) h+=meEz(meEf(ME_EIN.vj,{j:f.j}),null,'me-ein-vj');
+  return meEinBlock('me-ein-v',ME_EIN.fV,fall,h,' data-n="'+f.n+'" data-k="'+f.k+'" data-m="'+f.m+'" data-j="'+f.j+'"');
+}
+function meEinVerkauf(t){
+  var i,c=ME_CALC,da=false;
+  for(i=0;c&&i<c.faellig.length;i++) if(c.faellig[i].t===t) da=true;
+  if(!da) return false;
+  if(ME_UI.verkauf[t]) delete ME_UI.verkauf[t];
+  else { ME_UI.verkauf[t]=true; if(!ME_UI.vgrund[t]) ME_UI.vgrund[t]={g:'Verlauf',z:''}; }  /* D-4: Grund 'Verlauf' vorbelegt, in den Details aenderbar */
+  ME_UI.kauf=null;
+  meRender();
+  return true;
+}
+
+/* ---- Block 2 Kaufen? (D-5, D-6, D-15; Fallmatrix A-12) ---- */
+function meGrundZeilen(){
+  var g=(typeof ME_GRUNDRATE!=='undefined')?ME_GRUNDRATE:null,r,a,ok=function(z){ return z&&typeof z.anteil_v25==='number'&&typeof z.median_24m==='number'; };
+  r=(g&&g.gruppen)?g.gruppen.R5:null; a=(g&&g.gruppen)?g.gruppen.ALLE:null;
+  if(!r||!a||!ok(r.S)||!ok(r.P)||!ok(a.S)||!ok(a.P)) return meEz(ME_EIN.kRisikoNull,null,'me-ein-risiko');  /* AP-3: kein Ersatzwert */
+  return meEz(meEf(ME_EIN.kErtrag,{x:meSpanne(r.S.median_24m,r.P.median_24m),a:meSpanne(a.S.median_24m,a.P.median_24m)}),'b','me-ein-ertrag')
+    +meEz(meEf(ME_EIN.kRisiko,{x:meSpanne(r.S.anteil_v25,r.P.anteil_v25)}),'b','me-ein-risiko');
+}
+function meEinWarum(v){ return meEz(meEf(ME_D9.rang,{r:v.r,n:v.n})+ME_EIN.kWarumZusatz,'g','me-ein-warum')+meEz(ME_EIN.kBesteht,'v','me-ein-besteht'); }
+function meEinDanach(c){ return meEz(meEf(ME_EIN.kDanach,{d:meMonatTxt(meMonatPlus12(c.kd.datum))}),null,'me-ein-danach'); }
+function meEinHinweise(v,c){
+  var h='',w=warnStufe(warnRec(v.t)),k=(c.stufen&&c.stufen.kgv&&c.stufen.kgv.titel)?c.stufen.kgv.titel[v.t]:null,rg=v.region;
+  if(w==='erhoeht') h+=meEz(meEf(ME_EIN.kAchtung,{h:ME_D9.w_mittel}),null,'me-ein-achtung');
+  if(w==='hoch') h+=meEz(meEf(ME_EIN.kAchtung,{h:ME_D9.s_hoch}),null,'me-ein-achtung');
+  if(k&&k.risiko_q===true) h+=meEz(meEf(ME_EIN.kAchtung,{h:ME_D9.h_rq}),null,'me-ein-achtung');
+  if(rg&&rg.zone==='ueber'&&rg.region&&c.roh&&c.roh.n>0) h+=meEz(meEf(ME_EIN.kAchtung,{h:meEf(ME_D9.h_region,{r:DP_REGION_LBL[rg.region]||rg.region})}),null,'me-ein-achtung');
+  return h;
+}
+function meEinFrischGruende(c){
+  var h='';
+  if(c.s0&&c.s0.vollstaendig&&c.s0.fall==='a') h+=meEz(ME_EIN.kbAkt,'v','me-ein-grund');
+  if(c.rt&&c.rt.zustand==='gesperrt') h+=meEz(ME_EIN.kbRisk,'v','me-ein-grund');
+  return h;
+}
+/* Ziel fuer frisches Geld bei gesperrtem frischem Geld (meS0Vorschlag); form 'b' = K-b, 'c' = K-c; d4 = Papier fehlt */
+function meEinFrischZiel(c,form){
+  var z=c.s0?c.s0.ziel:null,b=meEinZahl(c.s0?c.s0.avg:null);
+  if(!z) return meEz(ME_EIN.kKeineKlasse,'v','me-ein-ziel');
+  if(z.papier===null||z.papier===undefined) return '<div class="me-ein-d4" data-k="'+etfEsc(z.k)+'">'+meEz(meEf(ME_EIN.kd4,{k:etfEsc(z.lbl)}),null,'me-ein-ziel')+meEk(ME_EIN.kd4K,'meCiZuSoll(\''+meJs(z.k)+'\')','me-ein-d4k')+'</div>';
+  if(z.k==='CASH'&&z.papier==='KONTO') return meEz(form==='b'?meEf(ME_EIN.kbFrischK,{b:b}):ME_EIN.kcKonto,null,'me-ein-ziel');
+  return meEz(meEf(form==='b'?ME_EIN.kbFrischP:ME_EIN.kcP,{b:b,p:etfEsc(z.papier),k:etfEsc(z.lbl)}),null,'me-ein-ziel');
+}
+function meEinVorschlagZusatz(c,v){
+  var h='',d,e,k=c.kern||{};
+  if(v.gehalten){ d=meEinPruefDatum(v.t); if(d) h+=meEz(meEf(ME_EIN.kNachkauf,{d:meMonatTxt(d)}),null,'me-ein-nachkauf'); }
+  h+=meEinHinweise(v,c);
+  e=(typeof erFuer==='function')?erFuer(v.t):null;
+  if(e&&e.name) h+=meEz(meEf(ME_EIN.kErsatz,{p:etfEsc(e.name)+(e.wkn?' (WKN '+etfEsc(e.wkn)+')':'')}),null,'me-ein-ersatz');
+  if(typeof k.bedarf==='number'&&k.bedarf>0&&k.sym) h+=meEz(meEf(ME_EIN.kDazuKern,{b:meEinZahl(k.bedarf),t:etfEsc(k.sym)}),null,'me-ein-kern');
+  return h;
+}
+function meEinOhneEtf(c){ var k=c.kern||{},leer=!!(c.roh&&c.roh.n===0),h=''; if(leer) h+=meEz(ME_EIN.kVerteilt,null,'me-ein-verteilt'); if(leer||!k.kd||k.kd.q===null) h+=meEz(ME_EIN.kKeinEtf,'v','me-ein-keinetf'); return h; }
+function meEinKaufBlock(c,st){
+  var f1=meF1(c),v=c.vs.v,h='',fall,leer=!!(c.roh&&c.roh.n===0),k=c.kern||{},s;
+  if(c.unv) fall=(c.r&&c.r.stamm)?'K-d2':'K-d3';  /* HALT 0: d3 vor d2 */
+  else if(c.LV.q===null||(leer&&!meEinGeldOk())) fall='K-d1';  /* D-15 (5); Anlagebetrag 0 gilt als fehlt */
+  else if(f1.a==='ja') fall=v?'K-a':'K-c2';
+  else if(f1.a==='nur') fall=v?'K-b':'K-c3';
+  else fall='K-c1';
+  if(fall==='K-a'){
+    h+=meEz(meEf(ME_EIN.ka,{f:etfEsc(v.name||v.t),t:etfEsc(v.t),b:meEinZahl(c.avg)}),null,'me-ein-antwort');
+    h+=meEinWarum(v)+meGrundZeilen()+meEinDanach(c)+meEinVorschlagZusatz(c,v)+meEinOhneEtf(c);
+  } else if(fall==='K-b'){
+    h+=meEz(meEf(ME_EIN.kb,{f:etfEsc(v.name||v.t),t:etfEsc(v.t)}),null,'me-ein-antwort');
+    h+=meEinFrischGruende(c)+meEinFrischZiel(c,'b')+meEinWarum(v)+meGrundZeilen()+meEinDanach(c)+meEinOhneEtf(c);
+  } else if(fall==='K-c1'||fall==='K-c2'||fall==='K-c3'){
+    h+=meEz(ME_EIN.kc,null,'me-ein-antwort');
+    if(fall==='K-c1') h+=meEz(meEf(ME_EIN.kc1,{q:(c.LP&&c.LP.q!==null)?dpSgPct(c.LP.q).replace(' %',''):'--',d:c.soll.einzel_max}),'v','me-ein-grund');
+    if(fall==='K-c3') h+=meEinFrischGruende(c);
+    if(fall!=='K-c1') h+=meEz(ME_EIN.kc2,'v','me-ein-grund');
+    if(c.frisch&&c.frisch.gesperrt) h+=meEinFrischZiel(c,'c');
+    else if(k.sym) h+=meEz(meEf(ME_EIN.kcKern,{t:etfEsc(k.sym)}),null,'me-ein-ziel');  /* HALT 0: ohne Zusatz 'danach Gold, BTC, Faktor' */
+  } else {
+    h+=meEz(ME_EIN.kd,null,'me-ein-antwort');
+    if(fall==='K-d3') h+=meEz(ME_EIN.kd3,null,'me-ein-dz')+meEk(ME_EIN.kd3K,'location.reload()');
+    else if(fall==='K-d2') h+=meEz(meEf(ME_EIN.kd2,{n:c.ohne}),null,'me-ein-dz')+meEk(ME_EIN.kd2K,'meEinZuBestand(0)');
+    else { s=st.offen||4; h+=meEz(meEf(ME_EIN.kd1,{s:ME_EIN['ci'+s+'T']}),null,'me-ein-dz')+meEk(ME_EIN.kd1K,'meCiGehe('+s+')'); }
+  }
+  return meEinBlock('me-ein-k',ME_EIN.fK,fall,h,(v&&(fall==='K-a'||fall==='K-b'))?' data-t="'+etfEsc(v.t)+'"':'');
+}
+
+/* ---- Block 3 Erledigt? (D-7; Knopf 'Diesen Monat nichts tun' nach Messauftrag 4, Grund Pflicht, nicht vorbelegt) ---- */
+function meEinErledigtBlock(c){
+  var b=meBuchungTag(c),h='';
+  if(b) h+=meEz(meEf(ME_EIN.eGebucht,{d:b,n:dpDatumTxt(meEinNaechsterKauftag(c))}),null,'me-ein-antwort');
+  else {
+    h+=meEz(ME_EIN.eOffen,null,'me-ein-eoffen')+meEk(meVkGewaehlt()?ME_EIN.eVerkKauf:ME_EIN.eKauf,'meEinBuchung()','me-ein-buchen');
+    h+='<div class="me-ein-nichts" style="font-size:11px;color:#9fb0c0;margin-top:6px"><label>'+ME_EIN.eGrund+' <input type="text" id="me-ein-nichts-grund" oninput="meEinNichtsPruef()" style="background:#0a1628;border:1px solid #1a3050;color:#dce8f5;font-size:11px;border-radius:4px;padding:2px 4px;width:220px;max-width:60%"></label> '
+      +'<button type="button" id="me-ein-nichts-k" disabled onclick="meEinNichts()" style="font-size:11px;padding:3px 10px;background:transparent;border:1px solid #1a3050;color:#00c8f0;border-radius:4px;cursor:pointer">'+ME_EIN.eNichts+'</button></div>';
+    h+='<div id="me-ein-msg" style="font-size:11px;color:#ffab00;margin-top:4px"></div>';
+  }
+  return meEinBlock('me-ein-e',ME_EIN.fE,b?'gebucht':'offen',h);
+}
+function meEinBuchung(){ var f; ME_UI.ansTemp='details'; meAnsAnwenden(); f=document.getElementById('me-f4'); if(f){ try{ f.scrollIntoView(); }catch(e){} } return true; }
+function meEinNichtsPruef(){ var g=document.getElementById('me-ein-nichts-grund'),k=document.getElementById('me-ein-nichts-k'); if(k) k.disabled=!(g&&String(g.value||'').replace(/^\s+|\s+$/g,'')); }
+function meEinNichts(){
+  var g=document.getElementById('me-ein-nichts-grund'),gr=g?String(g.value||'').replace(/^\s+|\s+$/g,''):'',el,ok,m;
+  if(!gr||!ME_CALC) return false;
+  ME_UI.verkauf={}; ME_UI.vgrund={}; ME_UI.kauf=''; ME_UI.form={}; ME_UI.formLeer=true; ME_UI.herkunft=null;
+  meRender();
+  el=document.getElementById('me-grund'); if(el) el.value=gr;
+  el=document.getElementById('me-z-n'); if(el) el.value='';
+  el=document.getElementById('me-z-px'); if(el) el.value='';
+  ok=meBuchen();
+  if(!ok){ m=document.getElementById('me-msg'); el=document.getElementById('me-ein-msg'); if(el) el.textContent=m?m.textContent:''; }
+  return ok;
+}
+
+/* ---- Bestandszeile und Fusszeile (D-8), immer sichtbar ---- */
+function meEinBestand(){
+  var q=gvQuelle(),lb=meEinLetzteBuchung(),cOk=(q.cash!==null&&q.cashStand),ausDa=(q.quelle==='alt'||!!gvLs(AUS_KEY)),aOk=(ausDa&&q.da&&q.stand),h,fehlt=!cOk||(ausDa&&!aOk);  /* HALT 1 zu 11: ohne gespeicherte Werte ausserhalb kein Datum, kein Hinweissatz */
+  h=meEf(ME_EIN.bZeile,{a:lb?meEf(ME_EIN.bBuchung,{d:dpDatumTxt(lb)}):ME_EIN.bBuchungUnb,c:cOk?meEf(ME_EIN.bCash,{d:dpDatumTxt(String(q.cashStand).substring(0,10))}):ME_EIN.bCashNein,
+    w:!ausDa?ME_EIN.bAusKeine:aOk?meEf(ME_EIN.bAus,{d:dpDatumTxt(String(q.stand).substring(0,10))}):ME_EIN.bAusNein});
+  return '<div id="me-ein-bestand" data-luecke="'+(fehlt?'1':'0')+'" style="font-size:11px;color:#9fb0c0;line-height:1.5;margin:6px 0">'+h
+    +(fehlt?' '+meEk(ME_EIN.bJetzt,'meEinZuBestand(1)','me-ein-jetzt')+'<div class="me-ein-hinweis" style="color:#ffcf70">'+ME_EIN.bHinweis+'</div>':'')
+    +'<div>'+meEk(ME_EIN.bPruefen,'meEinZuBestand(0)','me-ein-pruefen')+meEk(ME_EIN.bEinr,'meCiGehe(1)','me-ein-einr')+'</div></div>';
+}
+function meEinFuss(){ return '<div id="me-ein-fuss" style="font-size:11px;color:#6b7a8a;margin:8px 0">'+ME_EIN.fuss+' '+meEk(ME_EIN.fussK,'meEinAnl()','me-ein-anl-k')+'<div id="me-ein-anl" style="display:none;margin-top:6px"></div></div>'; }
+function meEinAnl(){ var b=document.getElementById('me-ein-anl'),auf; if(!b) return; auf=(b.style.display==='none'); b.style.display=auf?'block':'none'; if(auf) b.innerHTML=meAnleitungHtml(); }
+
+/* ---- Wege in den Tab Bestand und zurueck (Messauftrag 7) ---- */
+function meZurueckLeiste(){
+  var b=document.getElementById('me-zurueck');
+  if(!b){ b=document.createElement('div'); b.id='me-zurueck'; b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:900;background:#0c1420;border-top:1px solid #1a3050;padding:8px;text-align:center'; document.body.appendChild(b); }
+  b.innerHTML=meEk(ME_EIN.zurueck,'meZurueck()','me-zurueck-k');
+  b.style.display='block';
+}
+function meZurueck(){ var b=document.getElementById('me-zurueck'); if(b) b.style.display='none'; goTab(3,document.getElementById('tb3')); }
+function meEinZuBestand(aus){ if(aus) meAltZuBestand(); else goTab(2,document.getElementById('tb2')); meZurueckLeiste(); }
+function meCiZuSoll(k){
+  var f,e;
+  DP_SOLL_AUF=true;
+  goTab(2,document.getElementById('tb2'));
+  f=document.getElementById('dp-soll-form'); if(f) f.open=true;
+  e=document.getElementById(k?'dp-soll-rp-'+k:'dp-soll-form'); if(e){ try{ e.scrollIntoView(); if(k) e.focus(); }catch(x){} }
+  meZurueckLeiste();
+}
+
+/* ---- Check-in 'Erste Schritte' (D-10): fuenf Schritte; Profil-Overlay, Soll-Formular und Cash werden aufgerufen, nicht
+   nachgebaut. Regel (a): ein Schritt mit vorhandenen Daten gilt als erledigt; von selbst erscheint der Check-in nur ohne
+   Profil oder ohne Bestand (und ohne Marke start_ohne_bestand). Regel (b): Startwerte schreibt nur 'So uebernehmen'. ---- */
+function meCiStand(){
+  var p=meProfilRoh(),r=dpSollRoh(),q=gvQuelle(),nD=DEPOT_POSITIONS.length,nE=ETF_POSITIONS.length,o={},i;
+  o[1]=!!(p&&(p.orientierung==='kapital'||p.orientierung==='ausgewogen'||p.orientierung==='rendite'));
+  o[2]=!!(r&&r.klassen_soll&&typeof r.klassen_soll==='object'&&!Array.isArray(r.klassen_soll));
+  o[3]=!!(r&&r.referenz_papier&&typeof r.referenz_papier==='object'&&!Array.isArray(r.referenz_papier));
+  o[4]=typeof q.cash==='number'&&q.cash>0&&(nD>0||meMonatsbetrag()!==null);
+  o[5]=(nD+nE>0)||!!(p&&typeof p.start_ohne_bestand==='string');
+  o.offen=0; for(i=1;i<=5;i++) if(!o[i]){ o.offen=i; break; }
+  o.auto=!o[1]||!o[5];
+  return o;
+}
+function meCiSchritt(st){ if(ME_UI.ci) return ME_UI.ci; return st.auto?(st.offen||6):0; }
+function meCiGehe(s){ ME_UI.ci=(s>=1&&s<=6)?s:null; meRender(); return true; }
+function meCiFragen(){ ME_UI.ci=2; showOnboarding(); return true; }
+function meCiSoll(){
+  var r=dpSollRoh(),o;
+  if(!(r&&r.klassen_soll&&typeof r.klassen_soll==='object'&&!Array.isArray(r.klassen_soll))){
+    o=dpSollLoad();
+    if(!(r&&r.referenz_papier&&typeof r.referenz_papier==='object')) delete o.referenz_papier;  /* Papiere erst in Schritt 3 */
+    if(!dpSollSave(o)) return false;
+  }
+  return meCiGehe(3);
+}
+function meCiPapiere(){
+  var r=dpSollRoh();
+  if(!(r&&r.referenz_papier&&typeof r.referenz_papier==='object'&&!Array.isArray(r.referenz_papier))){ if(!dpSollSave(dpSollLoad())) return false; }
+  return meCiGehe(4);
+}
+function meCiGeld(){
+  var a=parseFloat(meVal('me-ci-anl')),m=parseFloat(meVal('me-ci-mb')),p=meProfilRoh(),q=gvQuelle();
+  if(!(a>=0)||!(m>=0)) return false;
+  if(q.quelle==='alt'){ meEinZuBestand(1); return false; }  /* alter Eingabeblock: Uebernahme im Tab Bestand, kein stiller Schreibweg */
+  if(!gvSchreiben(CASH_KEY,{betrag:a,stand:dpHeute()})) return false;
+  if(p){ p.monatsbetrag=m; if(!gvSchreiben('stockiq_profile',p)) return false; }
+  return meCiGehe(5);
+}
+function meCiOhneBestand(){ var p=meProfilRoh(); if(!p) return meCiGehe(1); p.start_ohne_bestand=dpHeute(); if(!gvSchreiben('stockiq_profile',p)) return false; return meCiGehe(6); }
+function meCiHtml(s,st,c){
+  var h='',o,ks,rp,i,k,v,q,mb,inp='background:#0a1628;border:1px solid #1a3050;color:#dce8f5;font-size:12px;border-radius:4px;padding:3px 5px;width:120px';
+  if(s<=5) h+='<div class="me-ci-kopf" style="font-size:10px;color:#9fb0c0">'+meEf(ME_EIN.ciKopf,{i:s})+'</div><div class="me-ci-titel" style="font-size:13px;font-weight:700;color:#00c8f0;margin:2px 0 6px">'+ME_EIN['ci'+s+'T']+'</div>';
+  if(s===1) h+=meEz(ME_EIN.ci1)+meEk(ME_EIN.ci1K,'meCiFragen()','me-ci-fragen')+(st[1]?meEk(ME_EIN.ciWeiter,'meCiGehe(2)','me-ci-weiter'):'');
+  else if(s===2){
+    o=dpSollLoad(); ks=o.klassen_soll;
+    h+=meEz(meEf(ME_EIN.ci2,{a:ks.AKTIEN,b:ks.ANLEIHEN,c:ks.GOLD,d:ks.BTC,e:ks.CASH}),null,'me-ci-soll')+(ks.ROHSTOFFE>0?meEz(meEf(ME_EIN.ci2r,{r:ks.ROHSTOFFE})):'')
+      +meEz(meEf(ME_EIN.ci2b,{f:o.einzel_max}),null,'me-ci-deckel')+meEk(ME_EIN.ciUeb,'meCiSoll()','me-ci-ueb')+meEk(ME_EIN.ciAend,'meCiZuSoll(null)','me-ci-aend')+meEz(ME_EIN.ci2c,'v');
+  } else if(s===3){
+    o=dpSollLoad(); rp=o.referenz_papier; h+=meEz(ME_EIN.ci3);
+    for(i=0;i<ME_CI_KLASSEN.length;i++){
+      k=ME_CI_KLASSEN[i]; if(!rp.hasOwnProperty(k)||!(o.klassen_soll[k]>0)) continue;
+      v=rp[k];
+      if(v===null) h+='<div class="me-ein-d4" data-k="'+k+'">'+meEz(meEf(ME_EIN.kd4,{k:KL_LBL[k]}),null,'me-ci-papier')+'</div>';
+      else h+=meEz(meEf(v===meRefStart(k)?ME_EIN.ci3z:ME_EIN.ci3zEigen,{k:KL_LBL[k],p:v==='KONTO'?ME_EIN.ci3Konto:etfEsc(v)}),null,'me-ci-papier');
+    }
+    if(c&&c.kern&&c.kern.sym) h+=meEz(meEf(ME_EIN.ci3w,{p:etfEsc(c.kern.sym)}),null,'me-ci-papier');
+    h+=meEk(ME_EIN.ciUeb,'meCiPapiere()','me-ci-ueb')+meEk(ME_EIN.ciAend,'meCiZuSoll(\'ANLEIHEN\')','me-ci-aend');
+  } else if(s===4){
+    q=gvQuelle(); mb=meMonatsbetrag();
+    h+=meEz(ME_EIN.ci4a)+'<div style="font-size:12px;color:#dce8f5"><input type="number" id="me-ci-anl" min="0" step="100" value="'+(typeof q.cash==='number'?q.cash:'')+'" style="'+inp+'"> EUR</div><div style="font-size:10px;color:#9fb0c0">'+ME_EIN.ci4ah+'</div>';
+    h+=meEz(ME_EIN.ci4b)+'<div style="font-size:12px;color:#dce8f5"><input type="number" id="me-ci-mb" min="0" step="50" value="'+(mb!==null?mb:'')+'" style="'+inp+'"> EUR</div><div style="font-size:10px;color:#9fb0c0">'+ME_EIN.ci4bh+'</div>';
+    h+=meEk(ME_EIN.ciUeb,'meCiGeld()','me-ci-ueb');
+  } else if(s===5) h+=meEz(ME_EIN.ci5)+meEk(ME_EIN.ci5ja,'meEinZuBestand(0)','me-ci-ja')+meEk(ME_EIN.ci5nein,'meCiOhneBestand()','me-ci-nein')+(st[5]?meEk(ME_EIN.ciWeiter,'meCiGehe(6)','me-ci-weiter'):'');
+  else h+=meEz(ME_EIN.ciFertig,null,'me-ein-antwort')+meEk(ME_EIN.ciZu,'meCiGehe(0)','me-ci-zu');
+  return meEinBlock('me-ci','',s<=5?'ci'+s:'ci-fertig',h,' data-s="'+s+'"');
+}
+
+/* ---- Aufbau: von meRender nach den Details gerufen (dasselbe ME_CALC) ---- */
+function meEinfachRender(c){
+  var el=document.getElementById('me-einfach'),st,s,h='',p5=document.getElementById('p5'),zb;
+  meAnsAnwenden();
+  if(!el||!c) return;
+  st=meCiStand(); s=meCiSchritt(st);
+  h+='<div class="me-ein-kauftag" style="font-size:11px;color:#9fb0c0;margin-bottom:6px">'+ME_EIN.kopfKauftag+' <input type="date" id="me-ein-kauftag" value="'+c.kd.datum+'" onchange="meKauftagSetzen(this)" style="background:#0a1628;border:1px solid #1a3050;color:#dce8f5;font-size:11px;border-radius:4px;padding:1px 3px"></div>';
+  if(ME_UI.quittung) h+='<div id="me-ein-quittung" style="font-size:11px;color:#00e57a;margin-bottom:8px">'+ME_UI.quittung+'</div>';
+  if(s) h+=meCiHtml(s,st,c);
+  else h+=meEinVerkaufBlock(c)+meEinKaufBlock(c,st)+meEinErledigtBlock(c);
+  h+=meEinBestand()+meEinFuss();
+  el.innerHTML=h;
+  zb=document.getElementById('me-zurueck');
+  if(zb&&p5&&p5.style.display==='block') zb.style.display='none';
+}
+function meEinFehler(ex){ var el=document.getElementById('me-einfach'); meAnsAnwenden(); if(el) el.innerHTML='<div style="font-size:11px;color:#ff8a80">Monatsentscheid konnte nicht gerechnet werden: '+etfEsc(ex&&ex.message)+'</div>'; }
+
 /* S537 Matrix Profil x Phase: Kontext, keine Anweisung */
 function meMatrixRender(){
   var el=document.getElementById('me-matrix'),h='',pr=[['kapital','Kapitalerhalt'],['ausgewogen','Ausgewogen'],['rendite','Rendite-Max']],ph=[['early','Early'],['mid','Mid'],['late','Late'],['recession','Rezession']],sp=['stocks','etfs','bonds','gold','commod','cash'],i,j,k,c;
@@ -10867,7 +11258,7 @@ function rBondETF(){
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
       <div>
         <div style="font-size:16px;font-weight:800;color:#dce8f5">&#128203; Berichte</div>
-        <div style="font-family:monospace;font-size:10px;color:var(--mut)">StockIQ v6.6.69 &middot; Daten aus scores.json</div>
+        <div style="font-family:monospace;font-size:10px;color:var(--mut)">StockIQ v6.6.70 &middot; Daten aus scores.json</div>
       </div>
       <button id="rpt-close-btn" onclick="rptClose()" style="background:rgba(255,255,255,.1);border:none;color:#dce8f5;font-size:18px;padding:6px 12px;border-radius:8px;cursor:pointer">&#10005;</button>
     </div>
