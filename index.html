@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:,">
-<meta name="version" content="6.6.73">
+<meta name="version" content="6.6.74">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>StockIQ v6.6.73</title>
+<title>StockIQ v6.6.74</title>
 <style>
 :root{
   --f-sans:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
@@ -137,7 +137,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;padding:10px 16px 8px">
     <div>
       <div style="font-size:20px;font-weight:800">Stock<em style="color:#00c8f0;font-style:normal">IQ</em></div>
-      <div style="font-family:monospace;font-size:10px;color:var(--mut)">v6.6.73 &middot; <span id="hdr-cnt">--</span> Titel &middot; Datenstand <span id="hdr-date">--</span></div>
+      <div style="font-family:monospace;font-size:10px;color:var(--mut)">v6.6.74 &middot; <span id="hdr-cnt">--</span> Titel &middot; Datenstand <span id="hdr-date">--</span></div>
       <div id="hdr-rangbasis" style="font-family:monospace;font-size:10px;color:var(--mut)">Rangbasis Rang_C seit 09.12.2026; Rang_B als Challenger, Rang_A als Schatten</div>
     </div>
     <div id="hdr-rechts" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 6px;margin-left:auto;font-family:monospace;font-size:11px;color:var(--mut)">
@@ -503,7 +503,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 
 <div class="page" id="p6">
   <div style="font-size:20px;font-weight:800;margin-bottom:4px">&#128218; Hilfe &amp; Bedienungsanleitung</div>
-  <div style="font-family:monospace;font-size:11px;color:var(--mut);margin-bottom:18px">StockIQ v6.6.73 &middot; Stand Dezember 2026</div>
+  <div style="font-family:monospace;font-size:11px;color:var(--mut);margin-bottom:18px">StockIQ v6.6.74 &middot; Stand Dezember 2026</div>
   <div style="background:#0c1420;border:2px solid #ff9f1c;border-radius:12px;padding:16px;margin-bottom:12px">
     <div style="font-size:15px;font-weight:700;margin-bottom:10px;color:#ff9f1c">&#128241; Lokal speichern &amp; als App nutzen</div>
     <div style="font-size:12px;color:var(--mut);line-height:1.9">
@@ -773,6 +773,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
         </tr>
       </thead>
       <tbody>
+<tr><td style="padding:5px 8px;color:#00e57a">v6.6.74</td><td style="padding:5px 8px;color:var(--mut)">Monatsentscheid: Vorschlag im Kasten 5 auch dann genannt, wenn er nur mit Geld aus einem Verkauf m&ouml;glich ist; Begr&uuml;ndung der Zielklasse klarer; ein gespeicherter Kauftag gilt nur im Monat seines Datums.</td><td style="padding:5px 8px;color:var(--mut)">13.12.2026</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.73</td><td style="padding:5px 8px;color:var(--mut)">Monatsentscheid: K&auml;ufe ohne BUY-Empfehlung sind jederzeit tauschbar (&bdquo;Tausch m&ouml;glich&ldquo;); Kauftag startet auf heute, nie am 31.12., mit Warnung bei mehr als einem Monat Abstand; Deine Entscheide der letzten 3 Monate mit Zur&uuml;cknehmen; Nachtrag einer Kaufbuchung ins Protokoll; Einfach-Sicht zeigt gew&auml;hlten Verkauf, Erl&ouml;s und Rest.</td><td style="padding:5px 8px;color:var(--mut)">12.12.2026</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.72</td><td style="padding:5px 8px;color:var(--mut)">Rangbasis Rang_C seit 09.12.2026; Rang_B als Challenger, Rang_A als Schatten. Kaufkandidat: Kaufrang 1 bis 5 je Anlageorientierung (Platz nach dem Rang unter den BUY-Titeln ohne Sperre).</td><td style="padding:5px 8px;color:var(--mut)">09.12.2026</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.71</td><td style="padding:5px 8px;color:var(--mut)">Kaufregel je Anlageorientierung: Warnstufe hoch sperrt den Kaufvorschlag bei Kapitalerhalt, Ausgewogen und ohne erfasste Anlageorientierung; bei Rendite-max bleibt ein solcher Titel Kaufkandidat mit Kennzeichen &bdquo;Risiko W&ldquo; und dem Risikosatz (gesperrt bei Frage 5 &bdquo;nein&ldquo;). Die Kaufbremse je Sektor sperrt nicht mehr; bei Rendite-max steht sie als Hinweis in Schritt 4.</td><td style="padding:5px 8px;color:var(--mut)">08.12.2026</td></tr>
@@ -881,7 +882,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 <div id="p8" style="display:none;padding:14px">
   <div style="font-size:18px;font-weight:800;margin-bottom:4px">&#128200; Bestand</div>
   <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:14px">
-    Einzeltitel und ETF &middot; Wertentwicklung &middot; v6.6.73
+    Einzeltitel und ETF &middot; Wertentwicklung &middot; v6.6.74
   </div>
   <div id="dp-summary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:14px"></div>
   <div style="background:#0c1420;border:1px solid #1a2a3a;border-radius:12px;padding:14px;margin-bottom:14px">
@@ -1078,7 +1079,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   </details>
 </div><!-- Ende p8 Bestand -->
 
-<div style="font-family:monospace;font-size:10px;color:var(--mut);text-align:center;padding:8px">StockIQ v6.6.73 &middot; Claude (Anthropic) &middot; Dezember 2026</div>
+<div style="font-family:monospace;font-size:10px;color:var(--mut);text-align:center;padding:8px">StockIQ v6.6.74 &middot; Claude (Anthropic) &middot; Dezember 2026</div>
 
 <!-- ============================================================
      CORE DATA & SCORING
@@ -3945,7 +3946,7 @@ function loadScores() {
         }
         if ((mac.gold_eur || mac.silver_eur) && typeof rGSR === 'function') { rGSR(); }
       }
-      var PAGE_VERSION = 'v6.6.73';
+      var PAGE_VERSION = 'v6.6.74';
       window.SIQ_PAGE_VERSION = PAGE_VERSION;  /* S572 A-4: meta.page_version im Exportpaket */
       if (mac && mac.dashboard_version
           && mac.dashboard_version !== PAGE_VERSION
@@ -8479,7 +8480,8 @@ function meMonatsende(iso){
   return meIso(new Date(Date.UTC(parseInt(iso.substring(0,4),10),parseInt(iso.substring(5,7),10),0)));
 }
 /* S702 (N33 W-3; M-1, M-2): Kauftag = eigenes Datum des laufenden Monats, sonst heute; nie der 31.12. (dann der Handelstag davor).
-   map = {'JJJJ-MM':'JJJJ-MM-TT'}, Schluessel = Monat von heute. weit = Kauftag mehr als einen Monat von heute (Pruefentscheide erst
+   map = {'JJJJ-MM':'JJJJ-MM-TT'}; S706 (S-3): ein Eintrag zaehlt nur, wenn sein Datum im Monat seines Schluessels liegt.
+   sitz = {ym,d}: in dieser Sitzung eingegebenes Datum eines anderen Monats (nicht ueber das Neuladen hinaus). weit = Kauftag mehr als einen Monat von heute (Pruefentscheide erst
    nach Bestaetigung, meKtSperre). */
 function meKtStd(iso){
   var d;
@@ -8488,9 +8490,10 @@ function meKtStd(iso){
   while(d.getUTCDay()===0||d.getUTCDay()===6) d.setUTCDate(d.getUTCDate()-1);
   return meIso(d);
 }
-function meKauftag(heute,map){
-  var ym=heute.substring(0,7),eigen=!!(map&&typeof map[ym]==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(map[ym])),k,d,y=+heute.substring(0,4),m=+heute.substring(5,7),lo,hi;
-  if(eigen) k=map[ym];
+function meKtEintrag(map,ym){ var v=map?map[ym]:null; return (typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&v.substring(0,7)===ym)?v:null; }
+function meKauftag(heute,map,sitz){
+  var ym=heute.substring(0,7),sv=(sitz&&sitz.ym===ym)?sitz.d:null,ev=sv||meKtEintrag(map,ym),eigen=!!ev,k,d,y=+heute.substring(0,4),m=+heute.substring(5,7),lo,hi;
+  if(eigen) k=ev;
   else { k=heute; if(heute.substring(5,10)==='12-31'){ d=new Date(Date.UTC(y,11,30)); while(d.getUTCDay()===0||d.getUTCDay()===6) d.setUTCDate(d.getUTCDate()-1); k=meIso(d); } }  /* wie meKtStd, hier eingebaut (rein) */
   lo=(m===1?(y-1)+'-12':y+'-'+(m<11?'0':'')+(m-1))+heute.substring(7,10); hi=(m===12?(y+1)+'-01':y+'-'+(m<9?'0':'')+(m+1))+heute.substring(7,10);
   return {datum:k,ym:ym,eigen:eigen,weit:(k>hi||k<lo)};
@@ -9119,21 +9122,36 @@ function meEntschieden(prot){
   }
   return m;
 }
+/* S706: ein in dieser Sitzung unter einem anderen Monat gespeichertes Datum (ME_UI.ktGesp) wird bei Korrektur oder 'heute' wieder entfernt */
+function meKtSitzWeg(p){ var d=ME_UI.ktGesp; if(d&&p.param.kauftag[d.substring(0,7)]===d) delete p.param.kauftag[d.substring(0,7)]; ME_UI.ktGesp=null; ME_UI.ktSitz=null; }
 function meKauftagSetzen(el){
   var p=meLoad(),kd=ME_CALC?ME_CALC.kd:null,v=el?String(el.value||''):'';
   if(!kd) return;
   if(v&&!/^(19|20)\d{2}-\d{2}-\d{2}$/.test(v)) return;  /* S702 B-1 (M-8): Zwischenstand beim Tippen des Jahres (0002, 0020, 0202) nicht uebernehmen */
   if(v&&v===kd.datum) return;
-  if(v) p.param.kauftag[kd.ym]=v; else delete p.param.kauftag[kd.ym];
+  if(v&&meKauftag(dpHeute(),null,{ym:kd.ym,d:v}).weit){ ME_UI.ktSitz={ym:kd.ym,d:v}; ME_UI.ktOk=null; meRender(); return; }  /* S706: erst nach Haken speichern */
+  meKtSitzWeg(p);
+  if(v) p.param.kauftag[v.substring(0,7)]=v;  /* S706 (S-3): Schluessel = Monat des eingegebenen Datums */
+  if(!v||v.substring(0,7)!==kd.ym) delete p.param.kauftag[kd.ym];
+  if(v&&v.substring(0,7)!==kd.ym){ ME_UI.ktSitz={ym:kd.ym,d:v}; ME_UI.ktGesp=v; }
   ME_UI.ktOk=null;
   try{ localStorage.setItem(ME_KEY,JSON.stringify(p)); }catch(e){}
   meRender();
 }
-function meKauftagStd(){ var p=meLoad(); if(ME_CALC) delete p.param.kauftag[ME_CALC.kd.ym]; ME_UI.ktOk=null; try{ localStorage.setItem(ME_KEY,JSON.stringify(p)); }catch(e){} meRender(); }  /* S702: zugleich Knopf 'heute' */
+function meKauftagStd(){ var p=meLoad(); meKtSitzWeg(p); if(ME_CALC) delete p.param.kauftag[ME_CALC.kd.ym]; ME_UI.ktOk=null; try{ localStorage.setItem(ME_KEY,JSON.stringify(p)); }catch(e){} meRender(); }  /* S702: zugleich Knopf 'heute' */
 /* S702 (T-11): Warnzeile und Bestaetigung bei einem Kauftag mehr als einen Monat von heute; bis dahin keine Pruefentscheide */
 function meKtSperre(c){ return !!(c&&c.kd&&c.kd.weit&&ME_UI.ktOk!==c.kd.datum); }
 function meKtWarnTxt(c){ return 'Der Kauftag '+dpDatumTxt(c.kd.datum)+' liegt mehr als einen Monat von heute entfernt. Halten und Verkaufen werden erst gespeichert, wenn Du das Datum best\u00e4tigst.'; }
-function meKtBestaetigen(el){ ME_UI.ktOk=(el&&el.checked&&ME_CALC)?ME_CALC.kd.datum:null; meRender(); }
+function meKtBestaetigen(el){
+  var an=!!(el&&el.checked&&ME_CALC),z=ME_UI.ktSitz,p;
+  ME_UI.ktOk=an?ME_CALC.kd.datum:null;
+  if(ME_CALC&&z&&z.d===ME_CALC.kd.datum){  /* S706: mit Haken speichern, ohne Haken wieder entfernen */
+    p=meLoad(); meKtSitzWeg(p); ME_UI.ktSitz=z;
+    if(an){ p.param.kauftag[z.d.substring(0,7)]=z.d; delete p.param.kauftag[ME_CALC.kd.ym]; ME_UI.ktGesp=z.d; }
+    try{ localStorage.setItem(ME_KEY,JSON.stringify(p)); }catch(e){}
+  }
+  meRender();
+}
 function meKtWarn(c){
   if(!c||!c.kd||!c.kd.weit) return '';
   return '<div class="me-kt-warn" style="font-size:11px;color:#ffab00;margin:3px 0 5px">'+meKtWarnTxt(c)+' <label style="white-space:nowrap"><input type="checkbox" class="me-kt-ok"'+(ME_UI.ktOk===c.kd.datum?' checked':'')+' onchange="meKtBestaetigen(this)"> Datum stimmt</label></div>';
@@ -9419,7 +9437,7 @@ function meNameCmp(a,b){
 }
 function mePruefKern(){
   krBuild();  /* S645 */
-  var soll=dpSollLoad(),dp=[],etf=[],ohne=0,nAus=0,i,p,cp,heute=dpHeute(),prot=meLoad(),kd=meKauftag(heute,prot.param.kauftag),r,roh;
+  var soll=dpSollLoad(),dp=[],etf=[],ohne=0,nAus=0,i,p,cp,heute=dpHeute(),prot=meLoad(),kd=meKauftag(heute,prot.param.kauftag,(typeof ME_UI!=='undefined'&&ME_UI)?ME_UI.ktSitz:null),r,roh;
   for(i=0;i<DEPOT_POSITIONS.length;i++){ p=DEPOT_POSITIONS[i]; cp=dpCurrentPrice(p.t); if(cp===null) ohne++; else dp.push({t:p.t,w:p.shares*cp}); }
   for(i=0;i<ETF_POSITIONS.length;i++){
     p=ETF_POSITIONS[i]; cp=etfCurrentPrice(p.t);
@@ -10451,11 +10469,18 @@ function meRestzeit(t){
   m=(parseInt(nx.substring(0,4),10)-parseInt(h.substring(0,4),10))*12+parseInt(nx.substring(5,7),10)-parseInt(h.substring(5,7),10)-(nx.substring(8,10)<h.substring(8,10)?1:0);
   return '<div class="me-restzeit" style="font-size:10px;color:#9fb0c0">Nachkauf: Restzeit bis zur Pr&uuml;fung: '+Math.max(0,m)+' Monate (Pr&uuml;fdatum '+dpDatumTxt(nx)+' bleibt)</div>';
 }
+/* S706 (S-2): Kasten 5 ohne Vorschlag; bei reiner Klassensperre dasselbe Praedikat wie Kopf und Frage 3 (meTauschVs) */
+function meS5Keiner(c){
+  var tv=meTauschVs(c),k;
+  if(!tv) return 'Kein zugelassener Titel: Schritt 3 (Kern).';
+  k=meKaufrangTxt(tv.t).replace(/, $/,'');
+  return 'Vorschlag: '+meWlLink(tv.t)+(k?' ('+k+')':'')+' &ndash; nur mit Geld aus einem Verkauf.';
+}
 function meSchritt5(c){
   var h='',v=c.vs.v,i,x;
   if(c.unv) return '<div style="font-size:11px;color:#ffab00">Kein Vorschlag: Soll-Vergleich unvollst&auml;ndig.</div>'+meAuf('me-s5-mehr','Weitere Angaben zum Vorschlag',meVergleichHtml(c.arme));  /* S680 B-4 */
   if(v) h+='<div id="me-vorschlag" data-t="'+etfEsc(v.t)+'" data-nachkauf="'+(v.gehalten?'1':'0')+'" style="font-size:13px;font-weight:700;color:#00e57a">'+meWlLink(v.t)+' <span style="font-weight:400;font-size:11px;color:#dce8f5">'+etfEsc(v.name)+' ('+meKaufrangTxt(v.t)+'Rang '+v.r+' von '+v.n+meIndTxt(v.t)+') '+meZoneTxt(v.zul.zone)+'</span></div>'+(v.gehalten?meRestzeit(v.t):'')+(v.zul.h.length?'<div style="font-size:10px;color:#9fb0c0">'+v.zul.h.join('; ')+'</div>':'')+meWarnBlock(v.t)+meRisikoSig(v.t)+meKgvHinweis(v.t)+meStufenInfo(v.t,c)+meKgvRqZeile(v.t,c)+meErsatzInfo(v.t);
-  else h+='<div id="me-vorschlag" style="font-size:12px;color:#ffcf70">Kein zugelassener Titel: Schritt 3 (Kern).</div>';
+  else h+='<div id="me-vorschlag" style="font-size:12px;color:#ffcf70">'+meS5Keiner(c)+'</div>';
   h+=meRangZeile(c);  /* S645 B-4 */
   var hv=h,vk=meVkGewaehlt(),hm,hp;  /* S680 B-4: hv sichtbar, hm eingeklappt, hp Paare */
   h='';
@@ -10732,7 +10757,7 @@ var ME_EIN={kopf:'Dein Monat \u2013 {m}',kopfKauftag:'Dein Kauftag:',einfach:'Ei
   kb:'Ja, aber nur mit Geld aus einem Verkauf: {f} ({t}).',kbAkt:'Dein Aktienanteil liegt \u00fcber Deinem Soll.',
   kbRisk:'Der schwankende Teil Deines Verm\u00f6gens liegt \u00fcber der Grenze Deiner Anlageorientierung.',
   kbFrischP:'Rund {b} EUR in {p} ({k}).',
-  kbWarum:'Das ist so viel wie ein durchschnittlicher Kauf einer Einzelaktie in Deinem Depot. {k} liegt von Anleihen und Cash am weitesten unter Deinem Soll.',
+  kbWarum:'Das ist so viel wie ein durchschnittlicher Kauf einer Einzelaktie in Deinem Depot. Am weitesten unter Deinem Soll liegt: {k}.',
   kbWarum1:'Das ist so viel wie ein durchschnittlicher Kauf einer Einzelaktie in Deinem Depot.',
   kT1a:'Die Kaufkandidaten bestehen die Vorsichtsregeln. Begrenzt ist nur Dein Aktienanteil: Kaufen geht mit Geld aus einem Verkauf.',
   kTvA:'Bezahlt aus dem Verkauf: rund {e} EUR; aus Cash dazu: rund {r} EUR.',kTvB:'Bezahlt aus dem Verkauf: rund {k} EUR; bleibt als Cash: rund {r} EUR.',kbFrischK:'Rund {b} EUR auf dem Konto lassen.',
@@ -10793,7 +10818,7 @@ function meEinNaechsterKauftag(c){
   var y=parseInt(c.kd.ym.substring(0,4),10),m=parseInt(c.kd.ym.substring(5,7),10),ym,map=(c.prot&&c.prot.param)?c.prot.param.kauftag:null;
   if(m>11){ m=0; y++; }
   ym=y+'-'+(m<9?'0':'')+(m+1);
-  return (map&&typeof map[ym]==='string')?map[ym]:meKtStd(meLetzterHandelstag(y,m));  /* S702 (M-1): nie der 31.12. */
+  return meKtEintrag(map,ym)||meKtStd(meLetzterHandelstag(y,m));  /* S702 (M-1): nie der 31.12. */
 }
 function meEinPruefDatum(t){
   var st=dpZyklusStarts(dpTxLoad()),r=dpRohTicker(t),k,s=null;
@@ -11475,7 +11500,7 @@ function rBondETF(){
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
       <div>
         <div style="font-size:16px;font-weight:800;color:#dce8f5">&#128203; Berichte</div>
-        <div style="font-family:monospace;font-size:10px;color:var(--mut)">StockIQ v6.6.73 &middot; Daten aus scores.json</div>
+        <div style="font-family:monospace;font-size:10px;color:var(--mut)">StockIQ v6.6.74 &middot; Daten aus scores.json</div>
       </div>
       <button id="rpt-close-btn" onclick="rptClose()" style="background:rgba(255,255,255,.1);border:none;color:#dce8f5;font-size:18px;padding:6px 12px;border-radius:8px;cursor:pointer">&#10005;</button>
     </div>
