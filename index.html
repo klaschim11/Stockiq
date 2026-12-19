@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:,">
-<meta name="version" content="6.6.74">
+<meta name="version" content="6.6.75">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>StockIQ v6.6.74</title>
+<title>StockIQ v6.6.75</title>
 <style>
 :root{
   --f-sans:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
@@ -137,7 +137,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;padding:10px 16px 8px">
     <div>
       <div style="font-size:20px;font-weight:800">Stock<em style="color:#00c8f0;font-style:normal">IQ</em></div>
-      <div style="font-family:monospace;font-size:10px;color:var(--mut)">v6.6.74 &middot; <span id="hdr-cnt">--</span> Titel &middot; Datenstand <span id="hdr-date">--</span></div>
+      <div style="font-family:monospace;font-size:10px;color:var(--mut)">v6.6.75 &middot; <span id="hdr-cnt">--</span> Titel &middot; Datenstand <span id="hdr-date">--</span></div>
       <div id="hdr-rangbasis" style="font-family:monospace;font-size:10px;color:var(--mut)">Rangbasis Rang_C seit 09.12.2026; Rang_B als Challenger, Rang_A als Schatten</div>
     </div>
     <div id="hdr-rechts" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 6px;margin-left:auto;font-family:monospace;font-size:11px;color:var(--mut)">
@@ -186,13 +186,13 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   </div>
   <!-- S417 W-3: Filterzeile 2 (Kennzeichen), i-Punkt am Ende -->
   <div id="wl-f2" class="wl-frow" style="margin-bottom:8px">
-    <button id="wl-aw-btn" class="wf" onclick="toggleAwFilter()">Kaufkandidat (--)</button>
-    <button id="wl-tr-btn" class="wf" onclick="toggleTrFilter()">Trend (--)</button>
-    <button id="wl-u2-btn" class="wf" onclick="toggleU2Filter()">U200 (--)</button>
-    <button id="wl-hi-btn" class="wf" onclick="toggleHiFilter()">HIST (--)</button>
-    <button id="wl-bb-btn" class="wf" onclick="toggleBbFilter()">Bleibt BUY (--)</button>
-    <button id="wl-sn-btn" class="wf" onclick="toggleSnFilter()" title="Schnitt: in BUY nach Rang_C und nach Rang_A. Kandidat C-BUY-SCHNITT, ungetestet &ndash; Anzeige, keine Regel.">Schnitt (--)</button>
-    <button id="wl-mo-btn" class="wf" onclick="toggleMoFilter()" title="Kaufkandidaten aus Schritt 4 des Monatsentscheids">Monat (--)</button>
+    <button id="wl-aw-btn" class="wf" onclick="toggleAwFilter()" title="Kaufkandidat: Kaufrang 1 bis 5 nach den Bedingungen der Kaufregel. Pr&auml;ferenz, ungetestet; Erkl&auml;rung unter i.">Kaufkandidat (--)</button>
+    <button id="wl-tr-btn" class="wf" onclick="toggleTrFilter()" title="Trend: fr&uuml;heres Kaufsignal, im Test ohne eigenen Vorteil &ndash; nur Information.">Trend (--)</button>
+    <button id="wl-u2-btn" class="wf" onclick="toggleU2Filter()" title="U200: Kurs unter der 200-Tage-Linie &ndash; Lage, kein Verkaufssignal.">U200 (--)</button>
+    <button id="wl-hi-btn" class="wf" onclick="toggleHiFilter()" title="HIST: fr&uuml;heres Verkaufssignal aus dem MACD-Histogramm, im Test ohne Vorhersagekraft &ndash; nur Information.">HIST (--)</button>
+    <button id="wl-bb-btn" class="wf" onclick="toggleBbFilter()" title="Bleibt BUY: heute BUY und schon vor zw&ouml;lf Monaten BUY &ndash; Beobachtung.">Bleibt BUY (--)</button>
+    <button id="wl-sn-btn" class="wf" onclick="toggleSnFilter()" title="Schnitt: BUY nach Rang_C und zugleich unter den besten 10 % nach 12-Monats-Rendite allein (Rang_A). Beobachtung, ungetestet &ndash; Anzeige, keine Regel.">Schnitt (--)</button>
+    <button id="wl-mo-btn" class="wf" onclick="toggleMoFilter()" title="Monatsliste: alle Titel aus Schritt 4 des Tabs Monat, vor der Pr&uuml;fung der Zulassung. Nicht dasselbe wie Kaufkandidat.">Monatsliste (--)</button>
     <button id="wl-erl-btn" class="wf" onclick="wlErlToggle()" title="Erl&auml;uterungen ein- und ausblenden" aria-label="Erl&auml;uterungen" style="font-weight:700;padding:5px 11px">i</button>
   </div>
   <!-- S459 W3: Legendenzeile, Text zur Laufzeit aus KZ_ZEILE_WL/KZ_ROLLE (wlLegende) -->
@@ -221,8 +221,9 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
     <div style="margin-bottom:3px"><strong style="color:#7a9bb5">Kaufkandidat</strong>: Kaufrang 1 bis 5 (Platz nach dem Rang unter den BUY-Titeln ohne Sperre), nicht &uuml;berdehnt, &uuml;ber der 200-Tage-Linie, nicht im teuersten Drittel ohne Gewinnwachstum (KGV*); ohne Warnstufe hoch, au&szlig;er bei Rendite-max. Pr&auml;ferenz, ungetestet. <strong style="color:#7a9bb5">BUY gesperrt</strong>: oberstes Zehntel, aber unter der 200-Tage-Linie, mit KGV*-Sperre oder mit Warnstufe hoch (au&szlig;er bei Rendite-max); Grund in der Zeile. <strong style="color:#7a9bb5">gesperrt: &Uuml;berdehnung</strong>: Kurs in wenigen Monaten mindestens verdreifacht, danach um 30 % oder mehr gefallen, altes Hoch nicht zur&uuml;ckerobert; kein BUY, steht unter WATCH. <strong style="color:#7a9bb5">Risiko Q</strong>: Kaufkandidat im teuersten Drittel mit Qualit&auml;t in der unteren H&auml;lfte; Hinweis, keine Sperre. <strong style="color:#7a9bb5">Risiko W</strong>: Kaufkandidat mit Warnstufe hoch bei Rendite-max; Hinweis auf das h&ouml;here Verlustrisiko, keine Sperre.</div>
     <div style="margin-bottom:3px"><strong style="color:#7a9bb5">Trend</strong>: das fr&uuml;here Kaufsignal. Es hat im Test keinen eigenen Vorteil gezeigt und dient nur der Information.</div>
     <div style="margin-bottom:3px"><strong style="color:#7a9bb5">U200</strong>: Kurs unter der 200-Tage-Linie. Ein Kennzeichen, kein Verkaufssignal.</div>
-    <div style="margin-bottom:3px"><strong style="color:#7a9bb5">Schnitt</strong>: Titel, die nach beiden Rangbasen (Rang_C und Rang_A) im obersten Zehntel stehen. Hypothesenkandidat, ungetestet; kein Kaufhinweis.</div>
-    <div><strong style="color:#7a9bb5">Monat</strong>: zeigt die Kaufkandidaten aus Schritt 4 des Tabs Monat. Ob ein Titel zugelassen ist und warum nicht, steht nur im Tab Monat.</div>
+    <div style="margin-bottom:3px"><strong style="color:#7a9bb5">Schnitt</strong>: Titel, die BUY nach Rang_C sind und zugleich zu den besten 10 % aller Titel nach 12-Monats-Rendite allein geh&ouml;ren (Rang_A, Regel bis 02.11.2026). Beobachtung seit 30.11.2026, ungetestet; kein Kaufhinweis. Oft nach steilem Anstieg: Warn-Dreieck beachten.</div>
+    <div style="margin-bottom:3px"><strong style="color:#7a9bb5">Monatsliste</strong>: zeigt alle Titel aus Schritt 4 des Tabs Monat, auch gesperrte. Ob ein Titel zugelassen ist und warum nicht, steht nur im Tab Monat. Das Kennzeichen Kaufkandidat ist eine eigene Menge mit eigenen Bedingungen.</div>
+    <div><strong style="color:#7a9bb5">Zahl am Knopf</strong>: gilt zusammen mit allen anderen aktiven Filtern. Ist &bdquo;Schnitt&ldquo; an, z&auml;hlt &bdquo;Kaufkandidat (n)&ldquo; nur die Kaufkandidaten im Schnitt.</div>
   </div>
   <!-- S572 A-3: S und R, Text aus WL_ARM_TXT (wlErlToggle); eigener Block, #wl-kennz-erl bleibt wortgleich mit der Hilfe -->
   <div id="wl-arm-erl" class="wl-erl-blk"></div>
@@ -503,7 +504,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 
 <div class="page" id="p6">
   <div style="font-size:20px;font-weight:800;margin-bottom:4px">&#128218; Hilfe &amp; Bedienungsanleitung</div>
-  <div style="font-family:monospace;font-size:11px;color:var(--mut);margin-bottom:18px">StockIQ v6.6.74 &middot; Stand Dezember 2026</div>
+  <div style="font-family:monospace;font-size:11px;color:var(--mut);margin-bottom:18px">StockIQ v6.6.75 &middot; Stand Dezember 2026</div>
   <div style="background:#0c1420;border:2px solid #ff9f1c;border-radius:12px;padding:16px;margin-bottom:12px">
     <div style="font-size:15px;font-weight:700;margin-bottom:10px;color:#ff9f1c">&#128241; Lokal speichern &amp; als App nutzen</div>
     <div style="font-size:12px;color:var(--mut);line-height:1.9">
@@ -645,15 +646,16 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
     <div style="margin-bottom:3px"><strong style="color:#7a9bb5">Kaufkandidat</strong>: Kaufrang 1 bis 5 (Platz nach dem Rang unter den BUY-Titeln ohne Sperre), nicht &uuml;berdehnt, &uuml;ber der 200-Tage-Linie, nicht im teuersten Drittel ohne Gewinnwachstum (KGV*); ohne Warnstufe hoch, au&szlig;er bei Rendite-max. Pr&auml;ferenz, ungetestet. <strong style="color:#7a9bb5">BUY gesperrt</strong>: oberstes Zehntel, aber unter der 200-Tage-Linie, mit KGV*-Sperre oder mit Warnstufe hoch (au&szlig;er bei Rendite-max); Grund in der Zeile. <strong style="color:#7a9bb5">gesperrt: &Uuml;berdehnung</strong>: Kurs in wenigen Monaten mindestens verdreifacht, danach um 30 % oder mehr gefallen, altes Hoch nicht zur&uuml;ckerobert; kein BUY, steht unter WATCH. <strong style="color:#7a9bb5">Risiko Q</strong>: Kaufkandidat im teuersten Drittel mit Qualit&auml;t in der unteren H&auml;lfte; Hinweis, keine Sperre. <strong style="color:#7a9bb5">Risiko W</strong>: Kaufkandidat mit Warnstufe hoch bei Rendite-max; Hinweis auf das h&ouml;here Verlustrisiko, keine Sperre.</div>
     <div style="margin-bottom:3px"><strong style="color:#7a9bb5">Trend</strong>: das fr&uuml;here Kaufsignal. Es hat im Test keinen eigenen Vorteil gezeigt und dient nur der Information.</div>
     <div style="margin-bottom:3px"><strong style="color:#7a9bb5">U200</strong>: Kurs unter der 200-Tage-Linie. Ein Kennzeichen, kein Verkaufssignal.</div>
-    <div style="margin-bottom:3px"><strong style="color:#7a9bb5">Schnitt</strong>: Titel, die nach beiden Rangbasen (Rang_C und Rang_A) im obersten Zehntel stehen. Hypothesenkandidat, ungetestet; kein Kaufhinweis.</div>
-    <div><strong style="color:#7a9bb5">Monat</strong>: zeigt die Kaufkandidaten aus Schritt 4 des Tabs Monat. Ob ein Titel zugelassen ist und warum nicht, steht nur im Tab Monat.</div>
+    <div style="margin-bottom:3px"><strong style="color:#7a9bb5">Schnitt</strong>: Titel, die BUY nach Rang_C sind und zugleich zu den besten 10 % aller Titel nach 12-Monats-Rendite allein geh&ouml;ren (Rang_A, Regel bis 02.11.2026). Beobachtung seit 30.11.2026, ungetestet; kein Kaufhinweis. Oft nach steilem Anstieg: Warn-Dreieck beachten.</div>
+    <div style="margin-bottom:3px"><strong style="color:#7a9bb5">Monatsliste</strong>: zeigt alle Titel aus Schritt 4 des Tabs Monat, auch gesperrte. Ob ein Titel zugelassen ist und warum nicht, steht nur im Tab Monat. Das Kennzeichen Kaufkandidat ist eine eigene Menge mit eigenen Bedingungen.</div>
+    <div><strong style="color:#7a9bb5">Zahl am Knopf</strong>: gilt zusammen mit allen anderen aktiven Filtern. Ist &bdquo;Schnitt&ldquo; an, z&auml;hlt &bdquo;Kaufkandidat (n)&ldquo; nur die Kaufkandidaten im Schnitt.</div>
   </div>
   </div>
 
   <!-- FILTER DER WATCHLIST (S297) v6.6.18 -->
   <div style="background:#0c1420;border:1px solid #1a2a3a;border-radius:12px;padding:16px;margin-bottom:12px">
     <div style="font-size:15px;font-weight:700;margin-bottom:10px;color:#00c8f0">&#128202; Filter der Watchlist</div>
-    <div style="font-size:12px;color:var(--mut);line-height:1.7;margin-bottom:10px">Die Watchlist zeigt alle bewerteten Titel. Oben stehen die Filter f&uuml;r die Auswahl der Titel (Alle, Sektor, Favoriten, fSc hoch, Dividende), darunter die Kennzeichen (Kaufkandidat, Trend, U200, HIST, Bleibt BUY, Schnitt, Monat). Alle Filter wirken zusammen und &auml;ndern die Reihenfolge nie: Wer den Sektor &bdquo;Technologie&ldquo; und die Kachel BUY w&auml;hlt, sieht nur die BUY-Titel aus der Technologie. Jedes wirkende Element ist markiert. Findet eine Kombination keinen Titel, nennt die Liste die Filter und bietet &bdquo;Filter zur&uuml;cksetzen&ldquo;.</div>
+    <div style="font-size:12px;color:var(--mut);line-height:1.7;margin-bottom:10px">Die Watchlist zeigt alle bewerteten Titel. Oben stehen die Filter f&uuml;r die Auswahl der Titel (Alle, Sektor, Favoriten, fSc hoch, Dividende), darunter die Kennzeichen (Kaufkandidat, Trend, U200, HIST, Bleibt BUY, Schnitt, Monatsliste). Alle Filter wirken zusammen und &auml;ndern die Reihenfolge nie: Wer den Sektor &bdquo;Technologie&ldquo; und die Kachel BUY w&auml;hlt, sieht nur die BUY-Titel aus der Technologie. Jedes wirkende Element ist markiert. Findet eine Kombination keinen Titel, nennt die Liste die Filter und bietet &bdquo;Filter zur&uuml;cksetzen&ldquo;.</div>
     <div style="overflow-x:auto">
     <table style="width:100%;border-collapse:collapse;font-size:11px;color:var(--mut)">
       <tr><th style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a;text-align:left;color:#dce8f5">Bedienelement</th><th style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a;text-align:left;color:#dce8f5">Wirkung</th><th style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a;text-align:left;color:#dce8f5">Art</th><th style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a;text-align:left;color:#dce8f5">&bdquo;Alle&ldquo; setzt zur&uuml;ck</th></tr>
@@ -667,8 +669,8 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
       <tr style="background:#0a1628"><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a"><b>U200 (n)</b></td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Nur Titel unter der 200-Tage-Linie, bei jedem Etikett. Ein Kennzeichen, kein Verkaufssignal.</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Filter (Kennzeichen)</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">ja</td></tr>
       <tr><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a"><b>HIST (n)</b></td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Nur Titel mit dem fr&uuml;heren Verkaufssignal aus dem MACD-Histogramm, bei jedem Etikett. Ohne belegte Vorhersagekraft.</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Filter (Kennzeichen)</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">ja</td></tr>
       <tr style="background:#0a1628"><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a"><b>Bleibt BUY (n)</b></td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Nur Titel, die heute BUY sind und schon vor zw&ouml;lf Monaten BUY waren (wie im Bericht Rotation). Ohne aktuelle Daten nicht w&auml;hlbar.</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Filter (Kennzeichen)</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">ja</td></tr>
-      <tr><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a"><b>Schnitt (n)</b></td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Titel, die nach beiden Rangbasen (Rang_C und Rang_A) im obersten Zehntel stehen. Hypothesenkandidat, ungetestet; kein Kaufhinweis.</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Filter (Kennzeichen)</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">ja</td></tr>
-      <tr style="background:#0a1628"><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a"><b>Monat (n)</b></td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">zeigt die Kaufkandidaten aus Schritt 4 des Tabs Monat. Ob ein Titel zugelassen ist und warum nicht, steht nur im Tab Monat.</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Filter (Kennzeichen)</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">ja</td></tr>
+      <tr><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a"><b>Schnitt (n)</b></td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Titel, die BUY nach Rang_C sind und zugleich zu den besten 10 % aller Titel nach 12-Monats-Rendite allein geh&ouml;ren (Rang_A, Regel bis 02.11.2026). Beobachtung seit 30.11.2026, ungetestet; kein Kaufhinweis. Oft nach steilem Anstieg: Warn-Dreieck beachten.</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Filter (Kennzeichen)</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">ja</td></tr>
+      <tr style="background:#0a1628"><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a"><b>Monatsliste (n)</b></td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">zeigt alle Titel aus Schritt 4 des Tabs Monat, auch gesperrte. Ob ein Titel zugelassen ist und warum nicht, steht nur im Tab Monat. Das Kennzeichen Kaufkandidat ist eine eigene Menge mit eigenen Bedingungen.</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Filter (Kennzeichen)</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">ja</td></tr>
       <tr><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a"><b>i</b></td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Blendet die Erkl&auml;rungen zu Etiketten, Kennzeichen, Filtern und Marktphase ein und aus, auch auf dem iPhone. Beim Laden zu.</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Anzeige</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">nein</td></tr>
       <tr style="background:#0a1628"><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a"><b>Suchfeld</b></td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Nur Titel, deren Ticker oder Name den Suchtext enth&auml;lt.</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Filter</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">ja, das Feld wird geleert</td></tr>
       <tr><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a"><b>Kachel BUY / SELL Abstieg / WATCH</b></td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Antippen zeigt nur diese Gruppe, nochmals antippen hebt das auf. Ohne aktuelle Daten zeigt SELL Abstieg &ndash;&ndash;.</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">Filter (Gruppe)</td><td style="padding:5px 7px;vertical-align:top;border-top:1px solid #1a2a3a">ja</td></tr>
@@ -773,7 +775,8 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
         </tr>
       </thead>
       <tbody>
-<tr><td style="padding:5px 8px;color:#00e57a">v6.6.74</td><td style="padding:5px 8px;color:var(--mut)">Monatsentscheid: Vorschlag im Kasten 5 auch dann genannt, wenn er nur mit Geld aus einem Verkauf m&ouml;glich ist; Begr&uuml;ndung der Zielklasse klarer; ein gespeicherter Kauftag gilt nur im Monat seines Datums.</td><td style="padding:5px 8px;color:var(--mut)">13.12.2026</td></tr>
+<tr><td style="padding:5px 8px;color:#00e57a">v6.6.75</td><td style="padding:5px 8px;color:var(--mut)">Watchlist: Texte der Filter vereinheitlicht &ndash; Schnitt erkl&auml;rt Rang_A (12-Monats-Rendite allein), Filter Monat hei&szlig;t Monatsliste (alle Titel aus Schritt 4, auch gesperrte), Tooltips an allen Kennzeichen, Hinweis zur Zahl am Knopf. Keine Logik ge&auml;ndert.</td><td style="padding:5px 8px;color:var(--mut)">18.12.2026</td></tr>
+        <tr><td style="padding:5px 8px;color:#00e57a">v6.6.74</td><td style="padding:5px 8px;color:var(--mut)">Monatsentscheid: Vorschlag im Kasten 5 auch dann genannt, wenn er nur mit Geld aus einem Verkauf m&ouml;glich ist; Begr&uuml;ndung der Zielklasse klarer; ein gespeicherter Kauftag gilt nur im Monat seines Datums.</td><td style="padding:5px 8px;color:var(--mut)">13.12.2026</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.73</td><td style="padding:5px 8px;color:var(--mut)">Monatsentscheid: K&auml;ufe ohne BUY-Empfehlung sind jederzeit tauschbar (&bdquo;Tausch m&ouml;glich&ldquo;); Kauftag startet auf heute, nie am 31.12., mit Warnung bei mehr als einem Monat Abstand; Deine Entscheide der letzten 3 Monate mit Zur&uuml;cknehmen; Nachtrag einer Kaufbuchung ins Protokoll; Einfach-Sicht zeigt gew&auml;hlten Verkauf, Erl&ouml;s und Rest.</td><td style="padding:5px 8px;color:var(--mut)">12.12.2026</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.72</td><td style="padding:5px 8px;color:var(--mut)">Rangbasis Rang_C seit 09.12.2026; Rang_B als Challenger, Rang_A als Schatten. Kaufkandidat: Kaufrang 1 bis 5 je Anlageorientierung (Platz nach dem Rang unter den BUY-Titeln ohne Sperre).</td><td style="padding:5px 8px;color:var(--mut)">09.12.2026</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.71</td><td style="padding:5px 8px;color:var(--mut)">Kaufregel je Anlageorientierung: Warnstufe hoch sperrt den Kaufvorschlag bei Kapitalerhalt, Ausgewogen und ohne erfasste Anlageorientierung; bei Rendite-max bleibt ein solcher Titel Kaufkandidat mit Kennzeichen &bdquo;Risiko W&ldquo; und dem Risikosatz (gesperrt bei Frage 5 &bdquo;nein&ldquo;). Die Kaufbremse je Sektor sperrt nicht mehr; bei Rendite-max steht sie als Hinweis in Schritt 4.</td><td style="padding:5px 8px;color:var(--mut)">08.12.2026</td></tr>
@@ -882,7 +885,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 <div id="p8" style="display:none;padding:14px">
   <div style="font-size:18px;font-weight:800;margin-bottom:4px">&#128200; Bestand</div>
   <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:14px">
-    Einzeltitel und ETF &middot; Wertentwicklung &middot; v6.6.74
+    Einzeltitel und ETF &middot; Wertentwicklung &middot; v6.6.75
   </div>
   <div id="dp-summary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:14px"></div>
   <div style="background:#0c1420;border:1px solid #1a2a3a;border-radius:12px;padding:14px;margin-bottom:14px">
@@ -1079,7 +1082,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   </details>
 </div><!-- Ende p8 Bestand -->
 
-<div style="font-family:monospace;font-size:10px;color:var(--mut);text-align:center;padding:8px">StockIQ v6.6.74 &middot; Claude (Anthropic) &middot; Dezember 2026</div>
+<div style="font-family:monospace;font-size:10px;color:var(--mut);text-align:center;padding:8px">StockIQ v6.6.75 &middot; Claude (Anthropic) &middot; Dezember 2026</div>
 
 <!-- ============================================================
      CORE DATA & SCORING
@@ -2248,7 +2251,7 @@ function wlAktiveFilter(){
   if(WL_HI_FILTER) a.push('HIST');
   if(WL_BB_FILTER) a.push('Bleibt BUY');
   if(WL_SN_FILTER) a.push('Schnitt');
-  if(WL_MO_FILTER) a.push('Monat');  /* S598 */
+  if(WL_MO_FILTER) a.push('Monatsliste');  /* S598 */
   if(WL_FILTER!=='all') a.push(({buy:'BUY',abstieg:'SELL Abstieg',watch:'WATCH'})[WL_FILTER]||wlEsc(WL_FILTER));
   return a;
 }
@@ -3387,7 +3390,7 @@ function toggleDvFilter(){ WL_DV_FILTER = !WL_DV_FILTER; rWL(); }
 function wlChipPaint(){
   /* S417: Text "Name (n)"; die Markierung setzt wlPaint (Klasse on). */
   var defs=[['wl-aw-btn','Kaufkandidat',_wlAwN],['wl-tr-btn','Trend',_wlTrN],['wl-u2-btn','U200',_wlU2N],
-            ['wl-hi-btn','HIST',_wlHiN],['wl-bb-btn','Bleibt BUY',_wlBbN],['wl-sn-btn','Schnitt',_wlSnN],['wl-mo-btn','Monat',_wlMoN]],i,b;
+            ['wl-hi-btn','HIST',_wlHiN],['wl-bb-btn','Bleibt BUY',_wlBbN],['wl-sn-btn','Schnitt',_wlSnN],['wl-mo-btn','Monatsliste',_wlMoN]],i,b;
   for(i=0;i<defs.length;i++){
     b=document.getElementById(defs[i][0]); if(!b) continue;
     b.textContent=defs[i][1]+' ('+((defs[i][2]===null)?'--':defs[i][2])+')';
@@ -3946,7 +3949,7 @@ function loadScores() {
         }
         if ((mac.gold_eur || mac.silver_eur) && typeof rGSR === 'function') { rGSR(); }
       }
-      var PAGE_VERSION = 'v6.6.74';
+      var PAGE_VERSION = 'v6.6.75';
       window.SIQ_PAGE_VERSION = PAGE_VERSION;  /* S572 A-4: meta.page_version im Exportpaket */
       if (mac && mac.dashboard_version
           && mac.dashboard_version !== PAGE_VERSION
@@ -11500,7 +11503,7 @@ function rBondETF(){
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
       <div>
         <div style="font-size:16px;font-weight:800;color:#dce8f5">&#128203; Berichte</div>
-        <div style="font-family:monospace;font-size:10px;color:var(--mut)">StockIQ v6.6.74 &middot; Daten aus scores.json</div>
+        <div style="font-family:monospace;font-size:10px;color:var(--mut)">StockIQ v6.6.75 &middot; Daten aus scores.json</div>
       </div>
       <button id="rpt-close-btn" onclick="rptClose()" style="background:rgba(255,255,255,.1);border:none;color:#dce8f5;font-size:18px;padding:6px 12px;border-radius:8px;cursor:pointer">&#10005;</button>
     </div>
