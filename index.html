@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:,">
-<meta name="version" content="6.6.77">
+<meta name="version" content="6.6.78">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>StockIQ v6.6.77</title>
+<title>StockIQ v6.6.78</title>
 <style>
 :root{
   --f-sans:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
@@ -137,7 +137,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;padding:10px 16px 8px">
     <div>
       <div style="font-size:20px;font-weight:800">Stock<em style="color:#00c8f0;font-style:normal">IQ</em></div>
-      <div style="font-family:monospace;font-size:10px;color:var(--mut)">v6.6.77 &middot; <span id="hdr-cnt">--</span> Titel &middot; Datenstand <span id="hdr-date">--</span></div>
+      <div style="font-family:monospace;font-size:10px;color:var(--mut)">v6.6.78 &middot; <span id="hdr-cnt">--</span> Titel &middot; Datenstand <span id="hdr-date">--</span></div>
       <div id="hdr-rangbasis" style="font-family:monospace;font-size:10px;color:var(--mut)">Rangbasis Rang_C seit 09.12.2026; Rang_B als Challenger, Rang_A als Schatten</div>
     </div>
     <div id="hdr-rechts" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 6px;margin-left:auto;font-family:monospace;font-size:11px;color:var(--mut)">
@@ -309,7 +309,9 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 
 <!-- TAB 5: ALLOKATION -->
 <div class="page" id="p5">
-<style>#p5[data-ans="einfach"]>*:not(#me-ans-leiste):not(#me-einfach){display:none!important}#p5[data-ans="details"]>#me-einfach{display:none}</style>
+<style>#p5[data-ans="einfach"]>*:not(#me-ans-leiste):not(#me-einfach){display:none!important}#p5[data-ans="details"]>#me-einfach{display:none}
+.me-tg{width:100%;border-collapse:collapse;font-size:10px;color:#cfe0f0}.me-tg>tbody>tr>th{background:#1a3a5c;padding:3px 5px;text-align:left;vertical-align:bottom}.me-tg>tbody>tr>td{padding:3px 5px;vertical-align:top}.me-tg tr.me-tg-r{border-top:1px solid #1f2933}
+@media(max-width:700px){.me-tg,.me-tg>tbody,.me-tg>tbody>tr,.me-tg>tbody>tr>td{display:block}.me-tg>tbody>tr.me-tg-h{display:none}.me-tg tr.me-tg-r{padding:5px 0 2px}.me-tg>tbody>tr>td{padding:1px 5px}.me-tg td[data-l]:before{content:attr(data-l) ": ";color:#9fb0c0}}</style>
 <div id="me-ans-leiste"></div>
 <div id="me-einfach"></div>  <!-- S686 (N29): Ansicht Dein Monat; Details = Seite nach N28 -->
 <!-- ============================================================
@@ -504,7 +506,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 
 <div class="page" id="p6">
   <div style="font-size:20px;font-weight:800;margin-bottom:4px">&#128218; Hilfe &amp; Bedienungsanleitung</div>
-  <div style="font-family:monospace;font-size:11px;color:var(--mut);margin-bottom:18px">StockIQ v6.6.77 &middot; Stand Dezember 2026</div>
+  <div style="font-family:monospace;font-size:11px;color:var(--mut);margin-bottom:18px">StockIQ v6.6.78 &middot; Stand Dezember 2026</div>
   <div style="background:#0c1420;border:2px solid #ff9f1c;border-radius:12px;padding:16px;margin-bottom:12px">
     <div style="font-size:15px;font-weight:700;margin-bottom:10px;color:#ff9f1c">&#128241; Lokal speichern &amp; als App nutzen</div>
     <div style="font-size:12px;color:var(--mut);line-height:1.9">
@@ -760,6 +762,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
         </tr>
       </thead>
       <tbody>
+<tr><td style="padding:5px 8px;color:#00e57a">v6.6.78</td><td style="padding:5px 8px;color:var(--mut)">Tab Monat: Die Liste der Tauschkandidaten steht jetzt unter dem Kaufvorschlag, mit denselben Merkmalen, der Zahl der Warnzeichen, den Kosten des Tauschs (Steuer und Geb&uuml;hren) und dem Erl&ouml;s nach Kosten; die niedrigsten Kosten zuerst. Ein Kauf aus einem Verkauf entspricht jetzt dem Erl&ouml;s nach Steuer und Geb&uuml;hren. Kirchensteuer und noch freier Freibetrag sind im Soll einstellbar und bleiben auf diesem Ger&auml;t. &bdquo;Dein Monat&ldquo; nennt die Grenze, wenn nur Dein Depot einen Kauf sperrt. Rang, Sperren und Kennzeichen sind unver&auml;ndert.</td><td style="padding:5px 8px;color:var(--mut)">31.12.2026</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.77</td><td style="padding:5px 8px;color:var(--mut)">Tab Monat und Dein Monat: Der Kaufvorschlag nennt die zwei rangh&ouml;chsten freien Titel aus Rang 1 bis 5 im Universum, je die H&auml;lfte des Kaufbetrags. Ist nur einer frei, bekommt er den ganzen Betrag, soweit er passt, sonst die H&auml;lfte. Titel ab Rang 6 r&uuml;cken nicht nach. Das Formular nimmt zwei K&auml;ufe auf; die Geb&uuml;hr je Order ist im Soll einstellbar und steht am Vorschlag. Rang, Sperren und Kennzeichen sind unver&auml;ndert.</td><td style="padding:5px 8px;color:var(--mut)">31.12.2026</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.76</td><td style="padding:5px 8px;color:var(--mut)">Watchlist und Depot: Die Kreis-Ampel (Sektor-Rang), der farbige bzw. graue Kreis rechts vom Signal, entf&auml;llt. Sie bewertete den Sektor-Rang eines Titels, ohne dass ein Test diese Wertung tr&auml;gt. Aus demselben Grund gibt die Interpretationsmatrix Sektor &times; BUY in der Hilfe keine Handlung mehr vor. Rang und Kaufvorschlag sind nicht ber&uuml;hrt.</td><td style="padding:5px 8px;color:var(--mut)">20.12.2026</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.75</td><td style="padding:5px 8px;color:var(--mut)">Watchlist: Texte der Filter vereinheitlicht &ndash; Schnitt erkl&auml;rt Rang_A (12-Monats-Rendite allein), Filter Monat hei&szlig;t Monatsliste (alle Titel aus Schritt 4, auch gesperrte), Tooltips an allen Kennzeichen, Hinweis zur Zahl am Knopf. Keine Logik ge&auml;ndert.</td><td style="padding:5px 8px;color:var(--mut)">18.12.2026</td></tr>
@@ -872,7 +875,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 <div id="p8" style="display:none;padding:14px">
   <div style="font-size:18px;font-weight:800;margin-bottom:4px">&#128200; Bestand</div>
   <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:14px">
-    Einzeltitel und ETF &middot; Wertentwicklung &middot; v6.6.77
+    Einzeltitel und ETF &middot; Wertentwicklung &middot; v6.6.78
   </div>
   <div id="dp-summary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:14px"></div>
   <div style="background:#0c1420;border:1px solid #1a2a3a;border-radius:12px;padding:14px;margin-bottom:14px">
@@ -1069,7 +1072,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   </details>
 </div><!-- Ende p8 Bestand -->
 
-<div style="font-family:monospace;font-size:10px;color:var(--mut);text-align:center;padding:8px">StockIQ v6.6.77 &middot; Claude (Anthropic) &middot; Dezember 2026</div>
+<div style="font-family:monospace;font-size:10px;color:var(--mut);text-align:center;padding:8px">StockIQ v6.6.78 &middot; Claude (Anthropic) &middot; Dezember 2026</div>
 
 <!-- ============================================================
      CORE DATA & SCORING
@@ -3936,7 +3939,7 @@ function loadScores() {
         }
         if ((mac.gold_eur || mac.silver_eur) && typeof rGSR === 'function') { rGSR(); }
       }
-      var PAGE_VERSION = 'v6.6.77';
+      var PAGE_VERSION = 'v6.6.78';
       window.SIQ_PAGE_VERSION = PAGE_VERSION;  /* S572 A-4: meta.page_version im Exportpaket */
       if (mac && mac.dashboard_version
           && mac.dashboard_version !== PAGE_VERSION
@@ -4977,7 +4980,7 @@ var DEPOT_SOLL_STD = {kern_pct:40, kern_min:30, kern_max:50, einzel_max:60, sekt
   klassen_soll:{AKTIEN:80, ANLEIHEN:5, GOLD:8, BTC:2, ROHSTOFFE:0, CASH:5}, btc_max:5,
   referenz_papier:{CASH:(typeof RP_START_CASH==='string')?RP_START_CASH:null, ANLEIHEN:null, GOLD:(typeof RP_START_GOLD==='string')?RP_START_GOLD:null, BTC:(typeof RP_START_BTC==='string')?RP_START_BTC:null},  /* Startwerte vor dem ETF-Bereich (S490-a/-b); S686 (N29, D-11): Cash, BTC; Anleihen je Orientierung (RP_START_ANL, dpRefStartAnl) */
   laufzeit_max:{KAPITALERHALT:'0', AUSGEWOGEN:'1-3', RENDITE_MAX:null},
-  ueberdehnung_sperre:true, kgv_stern_sperre:true, gebuehr_order:1.99};  /* S613 B-1/B-2 (Konzept Depot-Soll 3.6.15 Nr. 4, 3.3 N13/N14): Kandidaten-Stufen, Standard an; false = stufe_aus */
+  ueberdehnung_sperre:true, kgv_stern_sperre:true, gebuehr_order:1.99, kirchensteuer:0};  /* S613 B-1/B-2 (Konzept Depot-Soll 3.6.15 Nr. 4, 3.3 N13/N14): Kandidaten-Stufen, Standard an; false = stufe_aus */
 /* S612 B-6/B-7 (Konzept Depot-Soll 2.0 Startwerte je Anlageorientierung, 2.0a Regel Vorbelegung, 2.0b Obergrenze riskanter Teil).
    Variante aus dem Profil: Kapitalerhalt D, Ausgewogen C, Rendite-max B bei Entnahmen 'regelmaessig mehr' oder Horizont unter
    5 Jahren, sonst A (ohne Antwort: A, Standard). Ohne Profil: null (es gilt DEPOT_SOLL_STD = Variante A). Rein. */
@@ -7757,6 +7760,8 @@ function dpSollLoad(){
   o.ueberdehnung_sperre=(r&&typeof r.ueberdehnung_sperre==='boolean')?r.ueberdehnung_sperre:DEPOT_SOLL_STD.ueberdehnung_sperre;  /* S613: fehlt in aelterem Stand = Standard, kein Fehler */
   o.kgv_stern_sperre=(r&&typeof r.kgv_stern_sperre==='boolean')?r.kgv_stern_sperre:DEPOT_SOLL_STD.kgv_stern_sperre;
   o.gebuehr_order=(r&&dpGebOk(r.gebuehr_order))?r.gebuehr_order:DEPOT_SOLL_STD.gebuehr_order;  /* S781 */
+  o.kirchensteuer=(r&&dpKistOk(r.kirchensteuer))?r.kirchensteuer:DEPOT_SOLL_STD.kirchensteuer;  /* S782 T-7 */
+  o.freibetrag_rest=(r&&dpFreiOk(r.freibetrag_rest))?r.freibetrag_rest:null;
   o.klassen_soll=(r&&r.klassen_soll&&typeof r.klassen_soll==='object'&&!Array.isArray(r.klassen_soll))?dpSollObjLoad(r,'klassen_soll',function(v){ return dpSollZahl(v); }):((typeof klStartProfil==='function')?klStartProfil():dpSollObjLoad(null,'klassen_soll',dpSollZahl));  /* S606 T-5; S612 B-7: ohne gespeichertes Klassen-Soll gilt die Vorbelegung des Profils (2.0a), nichts wird geschrieben */
   o.btc_max=(r&&dpSollZahl(r.btc_max))?r.btc_max:DEPOT_SOLL_STD.btc_max;
   o.referenz_papier=dpRefStartAnl(dpSollObjLoad(r,'referenz_papier',dpRefOk),r);  /* S686 (D-11): Startwert Anleihen je Orientierung; gespeicherter Wert (auch null) gewinnt */
@@ -7767,6 +7772,17 @@ function dpSollLoad(){
 }
 /* S781 F-2: Gebuehr je Order (EUR), nur Anzeige am Kaufvorschlag; fehlt in aelterem Stand = Startwert */
 function dpGebOk(v){ return dpSollZahl(v)&&v>=0&&v<=100; }
+/* S782 (N36, 3.6.19 Angaben des Nutzers): Kirchensteuer 0, 8 oder 9 (%); freier Rest des Freibetrags {eur, jahr}, gilt nur in seinem Jahr.
+   dpFreiRest: alt = Jahr einer abgelaufenen Angabe ueber 0, sonst null. */
+function dpKistOk(v){ return v===0||v===8||v===9; }
+function dpFreiOk(v){ return !!v&&typeof v==='object'&&dpSollZahl(v.eur)&&v.eur>=0&&v.eur<=10000&&/^\d{4}$/.test(String(v.jahr)); }
+function dpFreiRest(soll,jahr){
+  var f=soll?soll.freibetrag_rest:null;
+  if(!dpFreiOk(f)) return {eur:0,alt:null};
+  if(String(f.jahr)===String(jahr)) return {eur:f.eur,alt:null};
+  return {eur:0,alt:f.eur>0?String(f.jahr):null};
+}
+function dpFreiAltTxt(a){ return a?'Angabe aus '+a+', bitte erneuern':''; }
 /* dpSollValid: '' = gueltig, sonst Fehlertext (ASCII). Zahl je Feld im Bereich, Kern-Band geordnet. */
 function dpSollValid(o){
   var i,f,mx;
@@ -7781,6 +7797,8 @@ function dpSollValid(o){
   if(o.ueberdehnung_sperre!==undefined&&typeof o.ueberdehnung_sperre!=='boolean') return 'Kaufsperre Ueberdehnung: ja oder nein';  /* S613 */
   if(o.kgv_stern_sperre!==undefined&&typeof o.kgv_stern_sperre!=='boolean') return 'KGV*-Sperre: ja oder nein';
   if(o.gebuehr_order!==undefined&&!dpGebOk(o.gebuehr_order)) return 'Gebuehr je Order: Zahl von 0 bis 100';  /* S781 */
+  if(o.kirchensteuer!==undefined&&!dpKistOk(o.kirchensteuer)) return 'Kirchensteuer: keine, 8 oder 9 %';  /* S782 */
+  if(o.freibetrag_rest!==undefined&&o.freibetrag_rest!==null&&!dpFreiOk(o.freibetrag_rest)) return 'Freier Freibetrag: Zahl von 0 bis 10000 mit Jahr';
   if(!(o.kern_min<=o.kern_pct&&o.kern_pct<=o.kern_max)) return 'Kern-Quote liegt nicht im Kern-Band (von <= Quote <= bis)';
   var fk=dpSollKlassenValid(o); if(fk) return fk;  /* S606 T-5 */
   return dpSollRegionValid(o.region_soll);
@@ -7799,6 +7817,8 @@ function dpSollAusImport(s){
   if(s.ueberdehnung_sperre!==undefined) o.ueberdehnung_sperre=s.ueberdehnung_sperre;  /* S613: fehlt -> bleibt weg, Laden nimmt den Standard */
   if(s.kgv_stern_sperre!==undefined) o.kgv_stern_sperre=s.kgv_stern_sperre;
   if(s.gebuehr_order!==undefined) o.gebuehr_order=s.gebuehr_order;  /* S781: fehlt -> bleibt weg, Laden nimmt den Startwert */
+  if(s.kirchensteuer!==undefined) o.kirchensteuer=s.kirchensteuer;  /* S782: wie S781 */
+  if(s.freibetrag_rest!==undefined&&s.freibetrag_rest!==null) o.freibetrag_rest=s.freibetrag_rest;
   for(i=0;i<DP_SOLL_S606.length;i++) if(s[DP_SOLL_S606[i]]!==undefined) o[DP_SOLL_S606[i]]=s[DP_SOLL_S606[i]];  /* S606: fehlt -> bleibt weg, Laden nimmt den Startwert */
   fe=dpSollValid(o);
   return fe?{o:null,f:fe}:{o:o,f:''};
@@ -7813,6 +7833,8 @@ function dpSollSave(o,stand){
   if(o.ueberdehnung_sperre!==undefined) s.ueberdehnung_sperre=o.ueberdehnung_sperre;  /* S613: nur wenn gesetzt (Roundtrip alter Bloecke byte-gleich) */
   if(o.kgv_stern_sperre!==undefined) s.kgv_stern_sperre=o.kgv_stern_sperre;
   if(o.gebuehr_order!==undefined) s.gebuehr_order=o.gebuehr_order;  /* S781 */
+  if(o.kirchensteuer!==undefined) s.kirchensteuer=o.kirchensteuer;  /* S782 */
+  if(o.freibetrag_rest) s.freibetrag_rest={eur:o.freibetrag_rest.eur,jahr:o.freibetrag_rest.jahr};
   s.stand=(typeof stand==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(stand))?stand:dpHeute();
   try{ localStorage.setItem(DP_SOLL_KEY,JSON.stringify(s)); return true; }catch(e){ return false; }
 }
@@ -7984,6 +8006,9 @@ function dpSollFormSave(){
   el=document.getElementById('dp-soll-ueberdehnung_sperre'); if(el) o.ueberdehnung_sperre=!!el.checked;  /* S613 W-10 */
   el=document.getElementById('dp-soll-kgv_stern_sperre'); if(el) o.kgv_stern_sperre=!!el.checked;
   el=document.getElementById('dp-soll-gebuehr_order'); if(el) o.gebuehr_order=parseFloat(el.value);  /* S781 */
+  el=document.getElementById('dp-soll-kirchensteuer'); if(el) o.kirchensteuer=Number(el.value);  /* S782 T-7 */
+  el=document.getElementById('dp-soll-freibetrag_rest');  /* leer: abgelaufene Angabe bleibt mit ihrem Jahr stehen (Hinweis), sonst 0 */
+  if(el){ i=dpHeute().substring(0,4); f=String(el.value).replace(/\s/g,''); o.freibetrag_rest=(f===''&&dpFreiRest(alt,i).alt)?alt.freibetrag_rest:{eur:f===''?0:Number(f),jahr:i}; }
   o.region_soll={};
   for(f in DEPOT_SOLL_STD.region_soll){ if(DEPOT_SOLL_STD.region_soll.hasOwnProperty(f)){ el=document.getElementById('dp-soll-rs-'+f); o.region_soll[f]=el?parseFloat(el.value):NaN; } }
   o.klassen_soll={};  /* S606 T-5: sechs Klassenfelder, BTC-Deckel, Referenzpapier je Klasse, Laufzeitgrenze je Orientierung */
@@ -8296,6 +8321,12 @@ function dpSollForm(soll){
   h+='<label class="dp-soll-geb" style="display:block;min-width:0;grid-column:1/-1">Geb\u00fchr je Order (EUR) '  /* S781 F-2 */
     +'<input type="number" id="dp-soll-gebuehr_order" min="0" max="100" step="0.01" value="'+soll.gebuehr_order+'"'
     +' style="width:56px;background:#0c1420;border:1px solid #1a3050;color:#cfe0f0;font-size:11px;padding:2px 4px;border-radius:4px"></label>';
+  i=dpHeute().substring(0,4); f=dpFreiRest(soll,i);  /* S782 T-7 */
+  h+='<label class="dp-soll-kist" style="display:block;min-width:0;grid-column:1/-1">Kirchensteuer <select id="dp-soll-kirchensteuer" style="background:#0c1420;border:1px solid #1a3050;color:#cfe0f0;font-size:11px;padding:2px 4px;border-radius:4px">';
+  for(mx=0;mx<=9;mx++) if(dpKistOk(mx)) h+='<option value="'+mx+'"'+(soll.kirchensteuer===mx?' selected':'')+'>'+(mx?mx+' %':'keine')+'</option>';
+  h+='</select></label><label class="dp-soll-frei" style="display:block;min-width:0;grid-column:1/-1">Noch freier Freibetrag in '+i+' (EUR) '
+    +'<input type="number" id="dp-soll-freibetrag_rest" min="0" max="10000" step="0.01" value="'+(f.alt?'':f.eur)+'"'
+    +' style="width:72px;background:#0c1420;border:1px solid #1a3050;color:#cfe0f0;font-size:11px;padding:2px 4px;border-radius:4px">'+(f.alt?' <span class="dp-soll-frei-alt" style="color:#ffcf70">'+dpFreiAltTxt(f.alt)+'</span>':'')+'</label>';
   h+='</div><div style="margin-top:8px">Regions-Soll (% des Aktienteils; Summe siehe Pr&uuml;fung beim Speichern; Korridor = Soll +/- Band)</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px;margin-top:4px">';
   for(f in DEPOT_SOLL_STD.region_soll){
     if(!DEPOT_SOLL_STD.region_soll.hasOwnProperty(f)) continue;
@@ -9050,7 +9081,7 @@ function meRisikoStufe(t){
   if(a===3||b===3) return 3;
   return (a===null||b===null)?null:Math.max(a,b);
 }
-function meVerkRisiko(v){ var u=meUniTicker(v.t); return {t:v.t,w:v.w,stufe:meRisikoStufe(u===null?v.t:u)}; }
+function meVerkRisiko(v,w){ var u=meUniTicker(v.t); return {t:v.t,w:w===undefined?v.w:w,stufe:meRisikoStufe(u===null?v.t:u)}; }  /* S782: w = Erloes nach Kosten */
 /* Kontext der Stufe riskanter Teil: rt aus meRiskant (zustand gesperrt = ueber der Obergrenze bei vollstaendigem Stand und Profil),
    verk = Verkaeufe des Monatsentscheids (Schritt 1) bzw. des Paars, je {t, w, stufe} */
 function meRkKontext(rt,verk){ return rt?{aktiv:rt.zustand==='gesperrt',hinweis:rt.zustand==='hinweis',verk:verk||[]}:null; }
@@ -9073,7 +9104,7 @@ function meZulRiskant(t,rk,betrag){
     else nied.push(etfEsc(v.t));
   }
   if(erl>0) return erl>=betrag?{h:'Tausch gegen Verkauf '+nm.join(', ')+' (Risiko nicht h&ouml;her)',erl:erl}
-    :{h:'Tausch gegen Verkauf '+nm.join(', ')+': Kauf in H&ouml;he des Verkaufserl&ouml;ses; h&ouml;chstens ein St&uuml;ck mehr, der Rest kommt aus Cash.',erl:erl};  /* S702 T-8 (N33 W-1) */
+    :{h:'Tausch gegen Verkauf '+nm.join(', ')+': Kauf in H&ouml;he des Erl&ouml;ses nach Steuer und Geb&uuml;hren; h&ouml;chstens ein St&uuml;ck mehr, der Rest kommt aus Cash.',erl:erl};  /* S702 T-8 (N33 W-1) */
   if(unb.length) return {g:'Sperre riskanter Teil: Warnstufe nicht bestimmbar ('+unb.join(', ')+')'};
   if(nied.length) return {g:'Sperre riskanter Teil: Verkauf '+nied.join(', ')+' hat eine niedrigere Warnstufe als der Kauf'};
   return {g:'Sperre riskanter Teil: kein Kauf ohne Verkauf (frisches Geld nur in Anleihen oder Cash/Geldmarkt)'};
@@ -9098,15 +9129,16 @@ function meRisikoSig(t){
 /* Paare (3.6.1): je Verkaufskandidat x Kaufkandidat die Lage nach beiden Buchungen; drei beste nach Mass,
    bei Gleichstand der hoehere Kaufrang. "Kein Verkauf + Kauf" nur mit Platz. Gesperrte Kaeufe zaehlen nicht. */
 function mePaareAlle(roh,soll,verk,kauf,platz,rt,sk){
-  var res=[],i,j,v,k,ops,L,z,liste=[null].concat(verk),ap,pr=meProfil();  /* S612 B-1: rt = riskanter Teil (meRiskant), ohne rt keine Stufe 4 */
+  var res=[],i,j,v,k,ops,L,z,liste=[null].concat(verk),ap,ko,pr=meProfil();  /* S612 B-1: rt = riskanter Teil (meRiskant), ohne rt keine Stufe 4 */
   for(i=0;i<liste.length;i++){
     v=liste[i];
     if(v===null&&!platz) continue;
     for(j=0;j<kauf.length&&j<15;j++){
       k=kauf[j];
-      ops=v?[{w:-v.w,reg:v.op.reg,sek:v.op.sek,cn:v.op.cn},k.op]:[k.op];
+      ko=(v&&v.paarB>0)?meOp(k.t,v.paarB):k.op;  /* S782 T-10: Kauf in Hoehe des Erloeses nach Kosten; der Verkauf zaehlt mit dem Marktwert */
+      ops=v?[{w:-v.w,reg:v.op.reg,sek:v.op.sek,cn:v.op.cn},ko]:[ko];
       L=meLage(roh,ops); ap={}; if(v) ap[v.t]=true;  /* S591: der Verkauf des Paars zaehlt nicht zur Kaufbremse */
-      z=meZulassung(k.t,{L:L,roh:roh,soll:soll,op:k.op,aus:ap,pr:pr,rk:rt?meRkKontext(rt,v?[meVerkRisiko(v)]:[]):null,stufen:sk?sk.stufen:null,uebd:sk?sk.uebd:null,kgv:sk?sk.kgv:null});  /* S612 B-1: eine Zulassungsstelle; S613: Kandidaten-Stufen (sk) */
+      z=meZulassung(k.t,{L:L,roh:roh,soll:soll,op:ko,aus:ap,pr:pr,rk:rt?meRkKontext(rt,v?[meVerkRisiko(v,v.paarB)]:[]):null,stufen:sk?sk.stufen:null,uebd:sk?sk.uebd:null,kgv:sk?sk.kgv:null});  /* S612 B-1: eine Zulassungsstelle; S613: Kandidaten-Stufen (sk) */
       if(z.zone==='gesperrt') continue;
       res.push({v:v?v.t:null,k:k.t,rang:k.r,mass:meMass(L,roh,soll),zone:z.zone1});
     }
@@ -9505,8 +9537,11 @@ function mePruefKern(){
 }
 function meBerechne(){
   var k=mePruefKern(),soll=k.soll,heute=k.heute,prot=k.prot,kd=k.kd,ohne=k.ohne,nAus=k.nAus,gv=k.gv,r=k.r,roh=k.roh,faellig=k.faellig,halten=k.halten,kandV=k.kandV,i,vkL=k.faellig.concat(k.tausch);  /* S702: Verkaeufe aus Schritt 1 und Tausch */
-  var ops=[],erl=0,l2;
-  for(i=0;i<vkL.length;i++) if(ME_UI.verkauf[vkL[i].t]&&vkL[i].w!==null){ ops.push({w:-vkL[i].w,reg:vkL[i].op.reg,sek:vkL[i].op.sek,cn:vkL[i].op.cn}); erl+=vkL[i].w; }  /* S620: Verkauf aus beiden Listen */
+  var ops=[],erl=0,l2,vg=[],vgU={},tvk=false,st=null,geb=0,nk,j;  /* S782: vg = gewaehlte Verkaeufe, tvk = Haken im Tausch, st = Erloes nach Kosten */
+  for(i=0;i<vkL.length;i++) if(ME_UI.verkauf[vkL[i].t]&&vkL[i].w!==null){  /* S620: Verkauf aus beiden Listen; in der Lage zaehlt der Marktwert */
+    ops.push({w:-vkL[i].w,reg:vkL[i].op.reg,sek:vkL[i].op.sek,cn:vkL[i].op.cn}); vg.push({t:vkL[i].t,w:vkL[i].w,n:vkL[i].shares,x:vkL[i]});
+    if(vkL[i].status==='tausch'){ tvk=true; vgU[vkL[i].t]=true; vgU[meTgTicker(vkL[i].t)]=true; }
+  }
   var avg=meStartGroesse(roh),LV=meLage(roh,ops),LP=meLage(roh,ops.concat([{w:avg,reg:'SONSTIGE',sek:'sonstige',cn:false}]));
   var pZone=LP.q===null?null:dpSgZone(LP.q,soll.einzel_max,soll.band_pp);
   var unv=ohne>0||!r.stamm;
@@ -9515,25 +9550,51 @@ function meBerechne(){
   var platz0=(L1.q!==null&&dpSgZone(L1.q,soll.einzel_max,soll.band_pp)!=='gesperrt'&&!unv);
   var kand=meKandListe(avg);
   var ausV={},verkR=[];  /* S591: in Schritt 1 gewaehlte Verkaeufe zaehlen nicht zum Bestand der Kaufbremse; S612: Erloes fuer den Tausch */
-  for(i=0;i<vkL.length;i++) if(ME_UI.verkauf[vkL[i].t]&&vkL[i].w!==null){ ausV[vkL[i].t]=true; verkR.push(meVerkRisiko(vkL[i])); }
-  var pr=meProfil(),tot0=dpCalcTotal(),kr0=gvNenner(tot0.val,0).kr,voll0=!kr0.cashFehlt&&tot0.hasPrice===tot0.n,rt=meRiskant(kr0,voll0,pr),rk=meRkKontext(rt,verkR);  /* S612 B-3: Nenner wie meKlassenRender */
+  for(i=0;i<vg.length;i++) ausV[vg[i].t]=true;
+  var pr=meProfil(),tot0=dpCalcTotal(),kr0=gvNenner(tot0.val,0).kr,voll0=!kr0.cashFehlt&&tot0.hasPrice===tot0.n,rt=meRiskant(kr0,voll0,pr),rk=null;  /* S612 B-3: Nenner wie meKlassenRender */
   var sk=meStufenKontext(kand,soll);  /* S613 B-3: Kandidaten-Stufen Ueberdehnung und KGV* ueber dieselbe Grundmenge */
   var s0=meSchritt0Calc(kr0,soll,avg,rt,voll0),frisch=meFrisch(s0,rt);  /* S612 B-4 */
   /* S781 (3.6.16 Verteilung): erst die zwei Titel und ihre Betraege, dann die Zulassung je Kandidat mit seinem Teilbetrag */
-  var kB=meKaufBasis({frisch:frisch,erl:erl,avg:avg}),vs,x,s;
+  var kB=0,vs,x,s;
+  /* S782 T-10: Erloes nach Steuer und Gebuehren fuer n Kaeufe; je Verkauf ohne seinen Teil der Kaufgebuehren in die Stufe riskanter Teil (N16) */
+  function geld(n){
+    var p=meStParam(soll,n); geb=p.geb; st=meStVerkauf(vg,p); erl=st.netto; verkR=[];
+    for(j=0;j<vg.length;j++) verkR.push(meVerkRisiko(vg[j].x,Math.max(0,st.z[j].netto-geb*n/vg.length)));
+    rk=meRkKontext(rt,verkR); kB=meKaufBasis({frisch:frisch,erl:erl,avg:avg,tvk:tvk});
+  }
   function lage(k,b,vor){ k.op=meOp(k.t,b); return meLage(roh,ops.concat(vor?[meOp(vor.t,b),k.op]:[k.op])); }
   function pruef(k,b,vor,ant){ var L=lage(k,b,vor); return meZulassung(k.t,{L:L,roh:roh,soll:soll,op:k.op,aus:ausV,dazu:vor?vor.t:null,pr:pr,rk:rk,rb:avg*(ant||1),stufen:sk.stufen,uebd:sk.uebd,kgv:sk.kgv}); }
-  for(i=0;i<kand.length;i++){ s=krStatus(kand[i].t); kand[i].frei=!!(s&&!s.sperre.length); }
-  vs=unv?{v:null,ueb:[],vl:[],weg:[],tl:[],teil:1}:meVorschlag(kand,platz,{pruef:pruef,B:kB,tausch:!!(frisch&&frisch.gesperrt)});
-  l2=vs.vl.length?vs.vl:vs.tl;
+  for(i=0;i<kand.length;i++){ s=krStatus(kand[i].t); kand[i].frei=!!(s&&!s.sperre.length)&&vgU[kand[i].t]!==true; }  /* S782 T-4: ein im Tausch verkaufter Titel ist kein Kaufvorschlag */
+  for(nk=2,i=0;i<3;i++){  /* S782: die Zahl der Kaeufe bestimmt die Gebuehren, der Betrag die Zulassung */
+    geld(nk);
+    vs=unv?{v:null,ueb:[],vl:[],weg:[],tl:[],teil:1}:meVorschlag(kand,platz,{pruef:pruef,B:kB,tausch:!!(frisch&&frisch.gesperrt)});
+    l2=vs.vl.length?vs.vl:vs.tl;
+    if(!vg.length||l2.length===nk) break;
+    nk=l2.length;
+  }
   for(i=0;i<kand.length;i++) kand[i].zul=pruef(kand[i],avg*vs.teil,null,(l2.length===1&&l2[0].rest)?0.5:1);  /* S612 B-1, S613 W-2 */
   for(i=0;i<vs.weg.length;i++) vs.weg[i].k.zul=vs.weg[i].z;
   for(i=0;i<kand.length;i++){ kand[i].status=meKandStatus(kand[i].zul); kand[i].region=meRegLage(lage(kand[i],avg*vs.teil,null),soll,kand[i].op); }  /* S663: Regionslage je Kandidat */
   l2=vs.vl.length?vs.vl:vs.tl;
   for(i=0;i<l2.length;i++){ x=l2[i]; x.k.zul=x.z; x.k.region=meRegLage(lage(x.k,x.b,i?l2[0].k:null),soll,x.k.op); x.k.status=meKandStatus(x.z); }
+  var pK=meStParam(soll,l2.length),pP=meStParam(soll,1);  /* S782 T-7: Kosten je Zeile, als waere es der einzige Verkauf */
+  /* T-9: Kaeufe, die nach dem Verkauf dieses einen Titels gesperrt blieben; Grund aus der Zulassung */
+  function deckt(y,b0){
+    var a={},o={w:-y.w,reg:y.op.reg,sek:y.op.sek,cn:y.op.cn},r,q=[];
+    a[y.t]=true;
+    r=meVlRechne(l2.map(function(z){ return z.k; }),function(k,b,vor,ant){ var op=meOp(k.t,b),L=meLage(roh,vor?[o,meOp(vor.t,b),op]:[o,op]); return meZulassung(k.t,{L:L,roh:roh,soll:soll,op:op,aus:a,dazu:vor?vor.t:null,pr:pr,rk:meRkKontext(rt,[meVerkRisiko(y,b0)]),rb:avg*(ant||1),stufen:sk.stufen,uebd:sk.uebd,kgv:sk.kgv}); },b0,true);
+    r.vl.concat(r.weg).forEach(function(z){ if(z.z.zone==='gesperrt') q.push({t:z.k.t,g:z.z.g.join('; ')}); });
+    return q;
+  }
+  for(i=0;i<vkL.length;i++){
+    x=vkL[i]; if(x.w===null) continue;
+    x.ko=meTgKosten(x,pK);
+    if(x.status==='tausch'||(frisch&&frisch.gesperrt)) x.paarB=meStVerkauf([{t:x.t,w:x.w,n:x.shares}],pP).netto;
+    if(x.status==='tausch') x.deckt=(l2.length&&!meTgIn(l2,x.t))?deckt(x,meStVerkauf([{t:x.t,w:x.w,n:x.shares}],pK).netto):[];
+  }
   var verk=[];
   for(i=0;i<vkL.length;i++) if(vkL[i].w!==null&&(vkL[i].status==='kandidat'||ME_UI.verkauf[vkL[i].t])) verk.push(vkL[i]);  /* S620: Paare nur mit Kandidaten der Liste a oder gewaehlten Verkaeufen (Liste b ohne Verkaufsaussage) */
-  ME_CALC={gv:gv,soll:soll,r:r,roh:roh,kd:kd,heute:heute,prot:prot,ohne:ohne,nAus:nAus,unv:unv,faellig:faellig,halten:halten,kandV:kandV,tausch:k.tausch,LV:LV,LP:LP,pZone:pZone,platz:platz,erl:erl,avg:avg,
+  ME_CALC={gv:gv,soll:soll,r:r,roh:roh,kd:kd,heute:heute,prot:prot,ohne:ohne,nAus:nAus,unv:unv,faellig:faellig,halten:halten,kandV:kandV,tausch:k.tausch,LV:LV,LP:LP,pZone:pZone,platz:platz,erl:erl,avg:avg,tvk:tvk,st:st,geb:geb,
     profil:pr,rt:rt,s0:s0,frisch:frisch,kand:kand,stufen:sk,vs:vs,champion:meChampion(kand),paare:[],paarVs:null,kern:meKern()};
   if(!unv){ var alleP=mePaareAlle(roh,soll,verk,kand,platz0,rt,sk); ME_CALC.paare=alleP.slice(0,3); ME_CALC.paarVs=ME_CALC.vs.v?mePaarVorschlag(alleP,ME_CALC.vs.v.t):null; }
   ME_CALC.arme=meVergleich(ME_CALC);  /* S572 A-2 */
@@ -10049,8 +10110,9 @@ function meVsGrund(c){
   if(c.vs.weg&&c.vs.weg.length) return c.vs.weg.map(function(x){ return etfEsc(x.k.t)+': '+meKurzGrund(x.k); }).join('; ');  /* S781 R-3: Grund je Titel */
   return 'kein Titel in Rang 1 bis '+KR_RANG_MAX+' frei';
 }
-/* S781: Vorschlaege mit Betrag [{k,b,z,rest}], hoechstens zwei; Kaufbetrag = Durchschnittsgroesse, im Tausch der Erloes */
-function meKaufBasis(c){ return (c.frisch&&c.frisch.gesperrt&&c.erl>0)?c.erl:c.avg; }
+/* S781: Vorschlaege mit Betrag [{k,b,z,rest}], hoechstens zwei; Kaufbetrag = Durchschnittsgroesse, im Tausch (frisches Geld gesperrt
+   oder Haken im Tausch) der Erloes nach Steuer und Gebuehren (c.erl, S782 T-10) */
+function meKaufBasis(c){ return (c.erl>0&&((c.frisch&&c.frisch.gesperrt)||c.tvk))?c.erl:c.avg; }
 function meVl(c){ return c.vs.vl||(c.vs.v?[{k:c.vs.v,b:meKaufBasis(c),z:c.vs.v.zul,rest:null}]:[]); }
 function meVsKopf(c){
   var l=meVl(c);
@@ -10085,7 +10147,133 @@ function meBuchungTag(c){
   return dpDatumTxt(e.datum);
 }
 function meVkListe(c){ return c.faellig.concat(c.tausch||[]); }  /* S702 (N33): Verkaufsauswahl aus Schritt 1 und Tausch */
-var ME_S1_TAUSCH='Tausch m\u00f6glich (Andere K\u00e4ufe)';  /* S702 (N33 W-2) */
+var ME_S1_TAUSCH='Tausch: Kaufvorschlag gegen Deine anderen Titel';  /* S702 (N33 W-2); S782 T-1 */
+/* ==== S782 (Konzept Depot-Soll 3.6.1, 3.6.19, Nachtrag N36): Kaufvorschlag gegen Tauschkandidaten. Kosten nach dem Steuermodell N34: Satz
+   26,375 % oder mit Kirchensteuer, aelteste Stuecke zuerst, freier Freibetrag zuerst abgezogen, Buchverlust Steuer 0, keine Toepfe. Alles
+   rechnet nur hier im Browser aus dem lokalen Buchungslog (G8). Rechenannahme, keine Steuerberatung. Referenz Berichte\stockiq_steuer.py. ==== */
+function meStSatz(k){ var q=k/100; return k>0?(1+0.055+q)/(4+q):0.26375; }
+/* offene Kaeufe eines Titels [{n,px}] nach Verkaeufen der aeltesten Stuecke; tx nach Datum sortiert; px null = Einstand fehlt */
+function meStLose(tx,t){
+  var l=[],i,x,r,n;
+  for(i=0;i<tx.length;i++){
+    x=tx[i]; if(!x||x.t!==t) continue;
+    if(x.typ==='BUY'||x.typ==='ADD') l.push({n:x.n,px:(meZahl(x.px)&&x.px>0&&(!x.cur||x.cur==='EUR'))?x.px:null});
+    else if(x.typ==='TRIM'||x.typ==='SELL'){ r=x.n; while(r>1e-9&&l.length){ n=Math.min(r,l[0].n); l[0].n-=n; r-=n; if(l[0].n<=1e-9) l.shift(); } }
+  }
+  return l;
+}
+function meStEinstand(l,n){ var r=n,s=0,i,m; for(i=0;i<l.length&&r>1e-9;i++){ m=Math.min(r,l[i].n); if(l[i].px===null) return null; s+=m*l[i].px; r-=m; } return r>1e-6?null:s; }
+function meStParam(soll,nk){ return {tx:txSortByDate(dpTxLoad()),satz:meStSatz(soll.kirchensteuer),frei:dpFreiRest(soll,dpHeute().substring(0,4)).eur,geb:dpGebOk(soll.gebuehr_order)?soll.gebuehr_order:0,nk:nk}; }
+/* verk = [{t,w Marktwert,n Stueck}], p aus meStParam (nk = Zahl der Kaeufe). Der Freibetrag wird einmal verbraucht, in der Reihenfolge der
+   Verkaeufe; ein Verlust mindert andere Gewinne nicht. unb = Einstand fehlt (Steuer dort nicht abgezogen, die Seite sagt es). Rein. */
+function meStVerkauf(verk,p){
+  var r={brutto:0,steuer:0,gebuehr:0,netto:0,unb:[],z:[]},frei=p.frei,i,v,e,g,s,a;
+  for(i=0;i<verk.length;i++){
+    v=verk[i]; e=meStEinstand(meStLose(p.tx,v.t),v.n); g=e===null?null:v.w-e; s=0;
+    if(g===null) r.unb.push(v.t); else if(g>0){ a=Math.min(frei,g); frei-=a; s=p.satz*(g-a); }
+    r.brutto+=v.w; r.steuer+=s; r.z.push({t:v.t,gewinn:g,steuer:g===null?null:s,netto:Math.max(0,v.w-s-p.geb)});
+  }
+  r.gebuehr=verk.length?p.geb*(verk.length+p.nk):0;
+  r.netto=Math.max(0,r.brutto-r.steuer-r.gebuehr);
+  return r;
+}
+/* T-7: Kosten des Tauschs = (Steuer + Gebuehren) / Marktwert; null = nicht bestimmbar */
+function meTgKosten(x,p){
+  var r;
+  if(!(x.w>0)) return null;
+  r=meStVerkauf([{t:x.t,w:x.w,n:x.shares}],p);
+  return r.unb.length?null:{eur:r.steuer+r.gebuehr,pct:(r.steuer+r.gebuehr)/x.w*100,netto:r.netto,steuer:r.steuer,gebuehr:r.gebuehr};
+}
+/* oeffentliche Zahlen des Rueckblicks S782 (explorativ, NACH DATENSICHT, kein Test); nur Marktdaten, keine Depotangabe */
+var ME_TAUSCH_RB={stand:'2026-12-31',freeze:'kursbasis_tr_20261007',monate:12,kosten:7,besser:63.3,minus25:17.2,faelle:66448,kauftage:242};
+var ME_TG={rb:'Im R\u00fcckblick war ein Tausch in den Kaufvorschlag nach {m} Monaten in {x} von 100 F\u00e4llen besser als Halten, bei {k} % Kosten. In den \u00fcbrigen war Halten besser, in {y} von 100 um 25 Punkte oder mehr. Der Vorteil lag am Kauf aus Rang 1 bis 5: Mit zwei zuf\u00e4lligen anderen BUY-Titeln war Halten im Mittel besser. Gesch\u00f6nt, kein Test.',
+  kaufen:'Kaufen',verk:'Daf\u00fcr verkaufen',keiner:'Kein Kaufvorschlag, deshalb kein Tausch. Ein Verkauf ohne Kauf bleibt m\u00f6glich.',drin:'{t} steht im Kaufvorschlag und deshalb nicht in dieser Liste.',
+  folge:'Reihenfolge nach Kosten, die niedrigsten zuerst. Warnzeichen halfen im R\u00fcckblick nicht bei der Auswahl.',satz:'Ein Tausch je Kauftag. Er senkt Deinen Aktienanteil kaum, weil das Geld in Aktien bleibt.',
+  fuss:'Rechenannahme, keine Steuerberatung. Freibetrag {f} EUR; ohne Verlusttopf und Spread.',deckt:'Deckt {t} nicht: {g}.',
+  erl:'Erl\u00f6s nach Kosten rund {e} EUR',erl2:': je rund {b} EUR in {t1} und {t2}.',erl1:': rund {b} EUR in {t1}.',erlU:' Steuer bei {t} nicht bestimmbar und nicht abgezogen.',
+  nb:'nicht bestimmbar',kd:'keine Daten',w200:'unter der 200-Tage-Linie',wq:'Qualit\u00e4t unter dem Median aller Titel',wk:'KGV* im teuersten Drittel aller Titel',wv:'KGV*: Verlust',wr:'Rang in der unteren H\u00e4lfte'};
+function meTgVl(c){ var l=meVl(c); return l.length?l:meTauschVl(c); }
+function meTgTicker(t){ var u=meUniTicker(t); return u===null?t:u; }
+function meTgIn(l,t){ var u=meTgTicker(t),i; for(i=0;i<l.length;i++) if(l[i].k.t===t||l[i].k.t===u) return true; return false; }
+function meTgListe(c){ var l=meTgVl(c); return (c.tausch||[]).filter(function(x){ return !meTgIn(l,x.t); }); }
+/* T-6: Bezugswerte ueber ALLE Titel des Tages, wie kontext() in Berichte\stockiq_papierdepot_umbau.py */
+function meTgKontext(arr){
+  var q=[],g=[],i,r,v,h;
+  function auf(a,b){ return a-b; }
+  for(i=0;i<arr.length;i++){
+    r=arr[i]; if(!r||typeof r!=='object'||!r.ticker) continue;
+    v=qualPct(r.ticker); if(v!==null) q.push(v);
+    v=r.kgv_stern; if(meZahl(v)&&v>0&&r.kgv_stern_neg!==true&&r.kgv_stern_entst!=='verlust') g.push(v);
+  }
+  q.sort(auf); g.sort(auf); h=q.length>>1;
+  return {q:q.length?((q.length%2)?q[h]:(q[h-1]+q[h])/2):null,kgv:g.length>=3?g[g.length-Math.ceil(g.length/3)]:null};
+}
+/* T-6: Warnzeichen wie merkmale(); w = Gruende (zaehlen), nb = ohne Wert (zaehlen nicht); null = Titel ausserhalb des Universums */
+function meTgWarn(t,k){
+  var r=warnRec(t),w=[],nb=[],v;
+  if(!r) return null;
+  if(r.above200===false) w.push(ME_TG.w200); else if(r.above200!==true) nb.push('200-Tage-Linie');
+  v=qualPct(t); if(v===null||k.q===null) nb.push('Qualit\u00e4t'); else if(v<k.q) w.push(ME_TG.wq);
+  v=r.kgv_stern; if(r.kgv_stern_neg===true||r.kgv_stern_entst==='verlust') w.push(ME_TG.wv); else if(!(meZahl(v)&&v>0)||k.kgv===null) nb.push('KGV*'); else if(v>=k.kgv) w.push(ME_TG.wk);
+  if(!meZahl(r.z_rang)||!meZahl(r.z_rang_n)) nb.push('Rang'); else if(r.z_rang>r.z_rang_n/2) w.push(ME_TG.wr);
+  return {w:w,nb:nb};
+}
+/* T-8 nach HALT 1 F-5: Kosten aufsteigend (nicht bestimmbar zuletzt), Warnzeichen absteigend, Name; der Papier-Arm umbau ordnet anders */
+function meTgSort(l){
+  function k(x){ return x.ko?x.ko.pct:Infinity; }
+  return l.slice().sort(function(a,b){ var d=(b.wz?b.wz.w.length:0)-(a.wz?a.wz.w.length:0),x=k(a),y=k(b); return x!==y?(x<y?-1:1):(d!==0?d:meNameCmp(a,b)); });
+}
+function meTgTd(l,v,k){ return '<td data-l="'+l+'"'+(k?' class="'+k+'"':'')+'>'+v+'</td>'; }
+/* T-5: Titel | Rang | 12 / 6 Monate | 200-Tage-Linie | Qualitaet, in beiden Bloecken gleich */
+function meTgSpalten(t,name){
+  var u=meTgTicker(t),r=warnRec(u),g=rang12m(u),q=qualPct(u),nb=r?ME_TG.nb:ME_TG.kd;
+  function p(v){ return meZahl(v)?meVbPct(v):'--'; }
+  return '<td style="font-weight:700;color:#00c8f0">'+meWlLink(t)+'<div class="me-vk-name" style="font-weight:400;color:#9fb0c0">'+etfEsc(name)+'</div></td>'
+    +meTgTd('Rang',g?g.r:nb)+meTgTd('12 / 6 Monate',(r&&(meZahl(r.mom12m_ret)||meZahl(r.mom6m_ret)))?p(r.mom12m_ret)+' / '+p(r.mom6m_ret):nb)
+    +meTgTd('200-Tage-Linie',(r&&r.above200===true)?'dar\u00fcber':((r&&r.above200===false)?'darunter':nb))+meTgTd('Qualit\u00e4t',q===null?nb:Math.round(q));
+}
+function meTgKopf(l){ return '<tr class="me-tg-h">'+l.map(function(x){ return '<th>'+x+'</th>'; }).join('')+'</tr>'; }
+function meTgWarnZelle(z){
+  if(!z) return ME_TG.kd;
+  if(!z.w.length&&!z.nb.length) return '0';
+  return '<details class="me-tg-wz" style="display:inline-block;vertical-align:top"><summary style="cursor:pointer">'+z.w.length+'</summary>'+z.w.map(function(g){ return '<div>'+g+'</div>'; }).join('')+(z.nb.length?'<div style="color:#9fb0c0">'+ME_TG.nb+': '+z.nb.join(', ')+'</div>':'')+'</details>';
+}
+function meTgZeile(c,x){  /* HALT 1 F-3: Haken auch ohne Kaufvorschlag (N33; Abbau des riskanten Teils, 2.0b) */
+  var vk=!!ME_UI.verkauf[x.t],k=x.ko,q='\''+x.t+'\'',h,n=9,m;
+  h='<tr class="me-vk me-tg-r" data-t="'+etfEsc(x.t)+'" data-liste="t" data-status="'+x.status+'" data-wz="'+(x.wz?x.wz.w.length:'')+'">'+meTgSpalten(x.t,x.nm||x.name||x.t)
+    +meTgTd('Warnzeichen',meTgWarnZelle(x.wz),'me-tg-w')
+    +meTgTd('Kosten des Tauschs',k?dpSgPct(k.pct)+' ('+bestEur(k.eur)+')':ME_TG.nb,'me-tg-k')+meTgTd('Erl\u00f6s nach Kosten',k?bestEur(k.netto):ME_TG.nb,'me-tg-e')
+    +'<td class="me-entscheid"><label style="white-space:nowrap"><input type="checkbox" class="me-vk-cb" aria-label="Verkaufen" '+(vk?'checked ':'')+(x.w===null?'disabled ':'')+'onchange="meVerkaufToggle('+q+',this)"> Verkaufen</label></td></tr>';
+  if(x.deckt&&x.deckt.length) h+='<tr class="me-tg-d" data-t="'+etfEsc(x.t)+'"><td colspan="'+n+'" style="color:#ffcf70">'+x.deckt.map(function(d){ return meEf(ME_TG.deckt,{t:etfEsc(d.t),g:d.g}); }).join(' ')+'</td></tr>';
+  if(vk) h+=meVkGrundZeile(x,n);
+  m='<div class="me-tg-mehr" style="font-size:10px;color:#cfe0f0;line-height:1.6;margin:3px 0 2px 8px">BUY: '+meJN(x.buy)+' &middot; zul\u00e4ssig: '+(c.unv?'--':meJN(x.zulOk))+' &middot; Pr\u00fcfdatum: '+(x.naechst?dpDatumTxt(x.naechst):'--')
+    +(k?' &middot; Steuer '+bestEur(k.steuer)+', Geb\u00fchren '+meZahlDe(k.gebuehr)+' EUR':'')+'</div>';
+  return h+'<tr class="me-vb-zeile" data-t="'+etfEsc(x.t)+'"><td colspan="'+n+'" style="padding:0 5px 4px 5px"><details class="me-vbl"'+(ME_UI.vbAuf[x.t]?' open':'')+' ontoggle="meVbToggle('+q+',this)"><summary style="cursor:pointer;color:#9fb0c0;font-size:10px">'+ME_VB_KOPF+'</summary>'+m+meS1SollZeile(x)+meVerlaufHtml(c,x)+'</details></td></tr>';
+}
+/* T-10: Satz zum gewaehlten Verkauf; '' solange der Kauf nicht aus dem Verkauf bezahlt wird */
+function meTgErl(c){
+  var l=meTgVl(c),u=l.filter(function(x){ return x.z&&x.z.zone==='gesperrt'; }),s;
+  if(!(c.erl>0)||!(c.tvk||(c.frisch&&c.frisch.gesperrt))) return '';
+  s=meEf(ME_TG.erl,{e:meEinZahl(c.erl)});
+  if(!l.length) s+='.';  /* HALT 1 F-3: Verkauf ohne Kauf */
+  else if(u.length) s+='.'+u.map(function(x){ return ' '+meEf(ME_TG.deckt,{t:etfEsc(x.k.t),g:x.z.g.join('; ')}); }).join('');
+  else s+=meEf(l.length===2?ME_TG.erl2:ME_TG.erl1,{b:meEinZahl(l[0].b),t1:etfEsc(l[0].k.t),t2:l.length===2?etfEsc(l[1].k.t):''});
+  ((c.vs&&c.vs.weg)||[]).forEach(function(x){ s+=' '+meEf(ME_TG.deckt,{t:etfEsc(x.k.t),g:x.z.g.join('; ')}); });  /* mit diesem Verkauf weggefallener Kauf */
+  return s+((c.st&&c.st.unb.length)?meEf(ME_TG.erlU,{t:c.st.unb.map(etfEsc).join(', ')}):'');
+}
+function meTgHtml(c){
+  var l=meTgVl(c),v=meTgListe(c),k=meTgKontext(_scoresArr),f=dpFreiRest(c.soll,dpHeute().substring(0,4)),g='font-size:10px;color:#9fb0c0;margin:3px 0',t='font-size:11px;font-weight:700;color:#cfe0f0;margin:7px 0 3px',sp=['Titel','Rang','12 / 6 Monate','200-Tage-Linie','Qualit\u00e4t'],h,e;
+  function z(kl,s,txt){ return '<div class="'+kl+'" style="'+s+'">'+txt+'</div>'; }
+  v.forEach(function(x){ x.wz=meTgWarn(meTgTicker(x.t),k); });
+  v=meTgSort(v);
+  h='<div class="me-liste" id="me-liste-t" data-n="'+v.length+'">'+z('me-tg-rb',g,meEf(ME_TG.rb,{m:ME_TAUSCH_RB.monate,x:Math.round(ME_TAUSCH_RB.besser),k:ME_TAUSCH_RB.kosten,y:Math.round(ME_TAUSCH_RB.minus25)}))+z('me-tg-t',t,ME_TG.kaufen);
+  h+=l.length?'<div style="overflow-x:auto"><table class="me-tg" id="me-tg-kauf">'+meTgKopf(sp)+l.map(function(x){ return '<tr class="me-tg-r" data-t="'+etfEsc(x.k.t)+'">'+meTgSpalten(x.k.t,x.k.name||x.k.t)+'</tr>'; }).join('')+'</table></div>':z('me-tg-keiner','font-size:11px;color:#ffcf70;margin:3px 0',ME_TG.keiner);
+  h+=z('me-tg-t',t,ME_TG.verk)+z('me-liste-txt',g,ME_S1_TXT_B)+z('me-tg-folge',g,ME_TG.folge);
+  if(v.length) h+='<div style="overflow-x:auto"><table class="me-tg" id="me-tg-verk">'+meTgKopf(sp.concat(['Warnzeichen','Kosten des Tauschs','Erl\u00f6s nach Kosten','Verkaufen']))+v.map(function(x){ return meTgZeile(c,x); }).join('')+'</table></div>';
+  c.tausch.forEach(function(x){ if(meTgIn(l,x.t)) h+=z('me-tg-drin',g,meEf(ME_TG.drin,{t:etfEsc(x.t)})); });
+  e=c.tvk?meTgErl(c):''; if(e) h+=z('me-tg-erl','font-size:11px;font-weight:700;color:#00e57a;margin:5px 0',e);
+  return h+z('me-tg-satz','font-size:10px;color:#cfe0f0;margin:5px 0 3px',ME_TG.satz)+z('me-tg-fuss',g,meEf(ME_TG.fuss,{f:meEinZahl(f.eur)})+(f.alt?' '+dpFreiAltTxt(f.alt)+'.':''))+'</div>';
+}
 function meVkGewaehlt(){ var t; if(typeof ME_UI==='undefined'||!ME_UI||!ME_UI.verkauf) return false; for(t in ME_UI.verkauf) if(ME_UI.verkauf.hasOwnProperty(t)&&ME_UI.verkauf[t]) return true; return false; }
 /* M-3: Geraetestand sichtbar nur, wenn Cash oder Werte ausserhalb nicht erfasst sind (Bedingungen wie meGeraetTxt) */
 function meGeraetLuecke(){ var q=gvQuelle(); return !(q.cash!==null&&q.cashStand)||!(q.da&&q.stand); }
@@ -10133,7 +10321,7 @@ function meSchritt1(c){
     h+=meS1Liste(c,a,'a',ME_S1_LISTE.a,ME_S1_TXT_A);
     h+=meAuf('me-s1-b',ME_S1_LISTE.b+' ('+b.length+')',meS1Liste(c,b,'b',ME_S1_LISTE.b,ME_S1_TXT_B));  /* S680 B-3: Liste b eingeklappt */
   }
-  if(c.tausch&&c.tausch.length) h+=meAuf('me-s1-tausch',ME_S1_TAUSCH+' ('+c.tausch.length+')',meS1Liste(c,c.tausch,'t',ME_S1_TAUSCH,ME_S1_TXT_B));  /* S702 (N33 W-2): eingeklappt, Liste a nie */
+  if(c.tausch&&c.tausch.length) h+=meAuf('me-s1-tausch',ME_S1_TAUSCH+' ('+meTgListe(c).length+')',meTgHtml(c)).replace('<details','<details'+(c.tvk?' open':''));  /* S702 (N33 W-2): eingeklappt, Liste a nie; S782: offen, solange ein Haken gesetzt ist */
   return h;
 }
 function meS1Liste(c,l,k,titel,txt){
@@ -10161,25 +10349,28 @@ function meS1SollZeile(x){
   return '<div class="me-vb-soll" style="font-size:10px;color:#cfe0f0;line-height:1.6;margin:3px 0 2px 8px"><span style="color:#9fb0c0">Soll-Entlastung pp (Region/Sektor/Position):</span> '+(x.ent?mePp(x.ent.sum)+' ('+mePp(x.ent.reg)+'/'+mePp(x.ent.sek)+'/'+mePp(x.ent.pos)+')':'--')
     +' &middot; <span style="color:#9fb0c0">Anteil Einzeltitel:</span> '+(x.anteil===null?'--':dpSgPct(x.anteil))+'</div>';
 }
+/* Pflichtgrund unter einem gewaehlten Verkauf (S620 B-1); Leser meS1Zeile und meTgZeile (S782) */
+function meVkGrundZeile(x,nc){
+  var g=ME_UI.vgrund[x.t]||{g:'',z:''},q='\''+x.t+'\'',op='',i;
+  for(i=0;i<ME_VK_GRUENDE.length;i++) op+='<option value="'+ME_VK_GRUENDE[i]+'"'+(g.g===ME_VK_GRUENDE[i]?' selected':'')+'>'+ME_VK_GRUENDE[i]+'</option>';
+  return '<tr class="me-vk-grund" data-t="'+etfEsc(x.t)+'"><td colspan="'+nc+'" style="padding:2px 5px 4px 5px;font-size:10px;color:#cfe0f0">Grund (Pflicht) <select class="me-vk-g" onchange="meVkGrund('+q+',\'g\',this)" style="background:#0a1628;border:1px solid #1a3050;color:#dce8f5;font-size:10px;border-radius:4px"><option value="">bitte w&auml;hlen</option>'+op+'</select> Zusatz <input type="text" class="me-vk-z" value="'+etfEsc(g.z||'')+'" oninput="meVkGrund('+q+',\'z\',this)" style="background:#0a1628;border:1px solid #1a3050;color:#dce8f5;font-size:10px;border-radius:4px;width:160px"></td></tr>';
+}
 function meS1Zeile(c,x,k,s,nc,ohne){
-  var vk=!!ME_UI.verkauf[x.t],g=ME_UI.vgrund[x.t]||{g:'',z:''},h,i,op='',q='\''+x.t+'\'',ent;
-  ent='<td class="me-entscheid" style="'+s+'">'+(x.status==='tausch'?'':x.status==='halten'?'<span class="me-regel-halten" style="color:#00e57a">h&auml;lt (Regel)</span>'
+  var vk=!!ME_UI.verkauf[x.t],h,q='\''+x.t+'\'',ent;
+  ent='<td class="me-entscheid" style="'+s+'">'+(x.status==='halten'?'<span class="me-regel-halten" style="color:#00e57a">h&auml;lt (Regel)</span>'
       :'<button type="button" class="me-halten-btn" onclick="mePruefHalten('+q+')" style="font-size:10px;padding:1px 8px;background:transparent;border:1px solid #00e57a;color:#00e57a;border-radius:4px;cursor:pointer">Halten</button>')
     +' <label style="white-space:nowrap"><input type="checkbox" class="me-vk-cb" aria-label="Verkaufen" '+(vk?'checked ':'')+(x.w===null?'disabled ':'')+'onchange="meVerkaufToggle('+q+',this)"> Verkaufen</label></td>';
   h='<tr class="me-vk" data-t="'+etfEsc(x.t)+'" data-liste="'+k+'" data-status="'+x.status+'" style="border-top:1px solid #1f2933">'
     +'<td style="'+s+';font-weight:700;color:#00c8f0">'+meWlLink(x.t)+'<div class="me-vk-name" style="font-weight:400;color:#9fb0c0">'+etfEsc(x.nm||x.name||x.t)+'</div></td>'
     +ent
-    +'<td style="'+s+'">'+dpDatumTxt(x.status==='tausch'?x.naechst:x.pruef)+(x.quelle==='nb'?' (Pr&uuml;fstand nicht bewertbar)':'')+(x.vorgezogen?' (bleibt)':'')+'</td>'
+    +'<td style="'+s+'">'+dpDatumTxt(x.pruef)+(x.quelle==='nb'?' (Pr&uuml;fstand nicht bewertbar)':'')+(x.vorgezogen?' (bleibt)':'')+'</td>'
     +'<td style="'+s+'">'+meJN(x.buy)+'</td>'
     +'<td style="'+s+'" title="'+etfEsc(warnPlain(x.zul.g.concat(x.zul.h).join('; ')))+'">'+(c.unv?'--':meJN(x.zulOk))+'</td>'
     +(k==='a'?'<td class="me-pruefung" style="'+s+'">'+(x.status==='halten'?'weitere 12 Monate':(x.vorgezogen?ME_R2_GRUND+' &ndash; Dein Entscheid':'Kandidat: Dein Entscheid'+(x.uebd?' (Grund: &Uuml;berdehnung)':'')))+'</td>':'')  /* S645 W-14 */
     +'<td style="'+s+'">'+(x.r===null?'--':x.r)+'</td>'
     +(ohne?'':'<td style="'+s+'">'+(x.ent?mePp(x.ent.sum)+' ('+mePp(x.ent.reg)+'/'+mePp(x.ent.sek)+'/'+mePp(x.ent.pos)+')':'--')+'</td>'
     +'<td style="'+s+'">'+(x.anteil===null?'--':dpSgPct(x.anteil))+'</td>')+'</tr>';
-  if(vk){
-    for(i=0;i<ME_VK_GRUENDE.length;i++) op+='<option value="'+ME_VK_GRUENDE[i]+'"'+(g.g===ME_VK_GRUENDE[i]?' selected':'')+'>'+ME_VK_GRUENDE[i]+'</option>';
-    h+='<tr class="me-vk-grund" data-t="'+etfEsc(x.t)+'"><td colspan="'+nc+'" style="padding:2px 5px 4px 5px;font-size:10px;color:#cfe0f0">Grund (Pflicht) <select class="me-vk-g" onchange="meVkGrund('+q+',\'g\',this)" style="background:#0a1628;border:1px solid #1a3050;color:#dce8f5;font-size:10px;border-radius:4px"><option value="">bitte w&auml;hlen</option>'+op+'</select> Zusatz <input type="text" class="me-vk-z" value="'+etfEsc(g.z||'')+'" oninput="meVkGrund('+q+',\'z\',this)" style="background:#0a1628;border:1px solid #1a3050;color:#dce8f5;font-size:10px;border-radius:4px;width:160px"></td></tr>';
-  }
+  if(vk) h+=meVkGrundZeile(x,nc);
   h+='<tr class="me-vb-zeile" data-t="'+etfEsc(x.t)+'"><td colspan="'+nc+'" style="padding:0 5px 4px 5px"><details class="me-vbl"'+(ME_UI.vbAuf[x.t]?' open':'')+' ontoggle="meVbToggle('+q+',this)"><summary style="cursor:pointer;color:#9fb0c0;font-size:10px">'+ME_VB_KOPF+'</summary>'+(ohne?meS1SollZeile(x):'')+meVerlaufHtml(c,x)+'</details></td></tr>';
   return h;
 }
@@ -10583,7 +10774,7 @@ function meVal(id){ var el=document.getElementById(id); return el?el.value:''; }
 function meKaufBetrag(c,kt,n){
   var l=meVl(c),i;
   if(!l.length) l=meTauschVl(c);
-  if(c.frisch&&c.frisch.gesperrt&&c.erl>0) return (l.length===1&&l[0].rest&&l[0].k.t===kt)?Math.min(l[0].b,c.erl/Math.max(1,n)):c.erl/Math.max(1,n);
+  if(c.erl>0&&((c.frisch&&c.frisch.gesperrt)||c.tvk)){ i=Math.max(0,c.erl+(c.geb||0)*(l.length-n))/Math.max(1,n); return (l.length===1&&l[0].rest&&l[0].k.t===kt)?Math.min(l[0].b,i):i; }  /* S782: Erloes nach Kosten fuer n Kaeufe */
   for(i=0;i<l.length;i++) if(l[i].k.t===kt) return l[i].b;
   return c.avg*(l.length===2||(l.length&&l[0].rest)?0.5:1);
 }
@@ -10709,9 +10900,9 @@ function meBuchen(){
   if(c.frisch&&c.frisch.gesperrt){  /* S612 B-3/B-4: Kauf in Aktien ueber dem Verkaufserloes nur mit Grund (Ueberstimmen, Protokoll) */
     var wKa=zufluss?zufluss.n*zufluss.px:0,wVe=0;
     for(i=0;i<gekL.length;i++) wKa+=gekL[i].n*gekL[i].px;  /* S781: Summe beider Kaeufe */
-    for(i=0;i<verk.length;i++) wVe+=verk[i].n*verk[i].px;
+    wVe=meStVerkauf(verk.map(function(y){ return {t:y.t,w:y.n*y.px,n:y.n}; }),meStParam(c.soll,gekL.length+(zufluss?1:0))).netto;  /* S782 T-10: Erloes nach Steuer und Gebuehren */
     if(wKa>wVe+0.01) restCash=wKa-wVe;  /* S702 (1.2): Rest aus Cash */
-    if(wKa>wVe+gekTol+0.01&&!grund) return meMsg('Kauf \u00fcber dem Verkaufserl\u00f6s, obwohl frisches Geld gesperrt ist ('+warnPlain(c.frisch.grund)+'): Grund fehlt.');
+    if(wKa>wVe+gekTol+0.01&&!grund) return meMsg('Kauf \u00fcber dem Verkaufserl\u00f6s nach Steuer und Geb\u00fchren, obwohl frisches Geld gesperrt ist ('+warnPlain(c.frisch.grund)+'): Grund fehlt.');
   }
   if((neuD.length||neuE.length)&&!BUCH_HERKUNFT.hasOwnProperty(ME_UI.herkunft||'')) return meMsg(BUCH_HERKUNFT_FEHLT);  /* S624 W-4 */
   for(i=0;i<neuD.length;i++) buchFelder(neuD[i],neuD[i].t,neuD[i].typ,'einzeltitel',ME_UI.herkunft,c);  /* S624 W-3 */
@@ -10832,7 +11023,7 @@ var ME_EIN={kopf:'Dein Monat \u2013 {m}',kopfKauftag:'Dein Kauftag:',einfach:'Ei
   va:'Nein. Keine Deiner Aktien steht zur Pr\u00fcfung an.',
   vb:'Nein. {m} Aktie(n) wurden nach 12 Monaten gepr\u00fcft und laufen weiter: Sie geh\u00f6ren weiter zu den st\u00e4rksten Titeln.',
   vb0:'Nein. Keine Deiner Aktien mit StockIQ-Empfehlung steht zur Pr\u00fcfung an.',
-  vj:'{j} K\u00e4ufe ohne StockIQ-Empfehlung kannst Du jederzeit tauschen. Du findest sie in den Details unter "Tausch m\u00f6glich".',
+  vj:'{j} K\u00e4ufe ohne StockIQ-Empfehlung kannst Du jederzeit tauschen. Du findest sie in den Details unter "Tausch: Kaufvorschlag gegen Deine anderen Titel".',
   vGew:'Verkauf: {f} ({t}), {a} St\u00fcck, rund {e} EUR.',
   vcA:'Dein Entscheid: {f} ({t})',vSeit:'Seit dem Kauf: {p} ({b} EUR).',
   vi:'Geh\u00f6rt nicht mehr zum obersten Zehntel (Rang {r} von {n}).',vi0:'Geh\u00f6rt nicht mehr zum obersten Zehntel.',
@@ -10862,11 +11053,12 @@ var ME_EIN={kopf:'Dein Monat \u2013 {m}',kopfKauftag:'Dein Kauftag:',einfach:'Ei
   kKeineKlasse:'Dein Geld bleibt diesen Monat auf dem Konto: Jede passende Anlageklasse l\u00e4ge nach dem Kauf \u00fcber Deinem Soll.',
   kc:'Nein, diesen Monat keine Einzelaktie.',kc1:'Dein Anteil an Einzelaktien ist voll ({q} %, Deine Grenze {d} %).',
   kc2:'Keiner der f\u00fcnf st\u00e4rksten Titel besteht alle Vorsichtsregeln. Welche Regel welchen Titel sperrt, steht in den Details.',
+  kf1:'Kein Kauf: {t1} ist frei, aber eine Grenze Deines Depots sperrt ihn ({g1}).',kf2:'Kein Kauf: {t1} und {t2} sind frei, aber Grenzen Deines Depots sperren sie ({t1}: {g1}; {t2}: {g2}).',
   kcP:'Dein Geld geht in {p} ({k}), rund {b} EUR.',kcKern:'Dein Geld geht in Deinen Welt-ETF {t}.',kcKonto:'Dein Geld bleibt auf dem Konto.',
   kd:'Noch nicht bestimmbar.',kd1:'Der Check-in ist noch nicht abgeschlossen: {s}.',kd1K:'Weiter im Check-in',
   kd2:'{n} Position(en) haben keinen Kurs.',kd2K:'Im Bestand ansehen',kd3:'Die Stammdaten sind nicht geladen.',kd3K:'Seite neu laden',
   kd4:'F\u00fcr {k} ist kein Papier gew\u00e4hlt.',kd4K:'Jetzt w\u00e4hlen',
-  eOffen:'Erst bei Deiner Bank kaufen, dann hier eintragen. StockIQ gibt keine Order auf.',eKauf:'Kauf eintragen',eKauf2:'K\u00e4ufe eintragen',eVerkKauf:'Verkauf und Kauf eintragen',
+  eOffen:'Erst bei Deiner Bank kaufen, dann hier eintragen. StockIQ gibt keine Order auf.',eKauf:'Kauf eintragen',eKauf2:'K\u00e4ufe eintragen',eVerkKauf:'Verkauf und Kauf eintragen',eVerkKauf2:'Verkauf und K\u00e4ufe eintragen',
   eGebucht:'Erledigt am {d}. N\u00e4chster Kauftag: {n}.',eNichts:'Diesen Monat nichts tun',eGrund:'Grund',
   bZeile:'Dein Bestand: {a} \u2013 {c} \u2013 {w}.',bBuchung:'letzte Buchung am {d}',bBuchungUnb:'letzte Buchung unbekannt',
   bCash:'Cash vom {d}',bCashNein:'Cash nicht erfasst',bAus:'Werte au\u00dferhalb vom {d}',bAusNein:'Werte au\u00dferhalb nicht erfasst',bAusKeine:'Werte au\u00dferhalb: keine eingetragen',
@@ -10966,12 +11158,13 @@ function meEinVerkaufBlock(c){
   else if(fall==='V-b0') h+=meEz(ME_EIN.vb0,null,'me-ein-antwort');
   else for(i=0;i<c.faellig.length;i++){ x=c.faellig[i]; if(x.liste==='a'&&x.status!=='halten') h+=meEinKarte(x); }  /* faellig ist alphabetisch (S620 B-3) */
   h+=meEinVkZeilen(c);  /* S702 (M-6, T-6) */
-  if(f.j+(c.tausch?c.tausch.length:0)) h+=meEz(meEf(ME_EIN.vj,{j:f.j+(c.tausch?c.tausch.length:0)}),null,'me-ein-vj');  /* S702 T-10: Liste b aus faellig und Tausch */
+  i=f.j+meTgListe(c).length; if(i) h+=meEz(meEf(ME_EIN.vj,{j:i}),null,'me-ein-vj');  /* S702 T-10: Liste b aus faellig und Tausch */
   return meEinBlock('me-ein-v',ME_EIN.fV,fall,h,' data-n="'+f.n+'" data-k="'+f.k+'" data-m="'+f.m+'" data-j="'+f.j+'"');
 }
 function meEinVkZeilen(c){
   var l=meVkListe(c),h='',i,x;
   for(i=0;i<l.length;i++){ x=l[i]; if(ME_UI.verkauf[x.t]&&typeof x.w==='number') h+=meEz(meEf(ME_EIN.vGew,{f:etfEsc(x.nm||x.name||x.t),t:etfEsc(x.t),a:meEinZahl(x.shares),e:meEinZahl(x.w)}),null,'me-ein-vgew'); }
+  x=meTgErl(c); if(x) h+=meEz(x,null,'me-ein-verl');  /* S782 T-10 */
   return h;
 }
 /* S781 (Kla HALT 1, Punkt 6): gilt fuer beide Titel derselbe Satz, steht er einmal mit 'Beide'; sonst je Titel */
@@ -11052,6 +11245,13 @@ function meEinVorschlagZusatz(c,v){
   return h;
 }
 function meEinOhneEtf(c){ var k=c.kern||{},leer=!!(c.roh&&c.roh.n===0),h=''; if(leer) h+=meEz(ME_EIN.kVerteilt,null,'me-ein-verteilt'); if(leer||!k.kd||k.kd.q===null) h+=meEz(ME_EIN.kKeinEtf,'v','me-ein-keinetf'); return h; }
+/* S782 T-12 b: freie Titel in Rang 1 bis 5, die nur die Lage am Depot sperrt; sonst der allgemeine Satz */
+function meEinKeinGrund(c){
+  var w=(c.vs&&c.vs.weg)||[],o={},i;
+  if(!w.length) return ME_EIN.kc2;
+  for(i=0;i<w.length&&i<2;i++){ o['t'+(i+1)]=etfEsc(w[i].k.t); o['g'+(i+1)]=w[i].z.g.filter(function(g){ return w[i].z.g.length<2||g.indexOf('Sperre riskanter Teil')!==0; }).join('; '); }
+  return meEf(w.length===2?ME_EIN.kf2:ME_EIN.kf1,o);
+}
 function meEinKaufBlock(c,st){
   var f1=meF1(c),l=meVl(c),h='',fall,leer=!!(c.roh&&c.roh.n===0),k=c.kern||{},s,tv=false,o;
   if(!l.length&&f1.a==='nur'){ l=meTauschVl(c); tv=l.length>0; }  /* S702 (E-5): reine Klassensperre -> Fall K-b */
@@ -11074,7 +11274,7 @@ function meEinKaufBlock(c,st){
     h+=meEz(ME_EIN.kc,null,'me-ein-antwort');
     if(fall==='K-c1') h+=meEz(meEf(ME_EIN.kc1,{q:(c.LP&&c.LP.q!==null)?dpSgPct(c.LP.q).replace(' %',''):'--',d:c.soll.einzel_max}),'v','me-ein-grund');
     if(fall==='K-c3') h+=meEinFrischGruende(c);
-    if(fall!=='K-c1') h+=meEz(ME_EIN.kc2,'v','me-ein-grund');
+    if(fall!=='K-c1') h+=meEz(meEinKeinGrund(c),'v','me-ein-grund');
     if(c.frisch&&c.frisch.gesperrt) h+=meEinFrischZiel(c,'c');
     else if(k.sym) h+=meEz(meEf(ME_EIN.kcKern,{t:etfEsc(k.sym)}),null,'me-ein-ziel');  /* HALT 0: ohne Zusatz 'danach Gold, BTC, Faktor' */
   } else {
@@ -11091,7 +11291,7 @@ function meEinErledigtBlock(c){
   var b=meBuchungTag(c),h='';
   if(b) h+=meEz(meEf(ME_EIN.eGebucht,{d:b,n:dpDatumTxt(meEinNaechsterKauftag(c))}),null,'me-ein-antwort');
   else {
-    h+=meEz(ME_EIN.eOffen,null,'me-ein-eoffen')+meEk(meVkGewaehlt()?ME_EIN.eVerkKauf:((meVl(c).length||meTauschVl(c).length)===2?ME_EIN.eKauf2:ME_EIN.eKauf),'meEinBuchung()','me-ein-buchen');
+    h+=meEz(ME_EIN.eOffen,null,'me-ein-eoffen')+meEk(meTgVl(c).length===2?(meVkGewaehlt()?ME_EIN.eVerkKauf2:ME_EIN.eKauf2):(meVkGewaehlt()?ME_EIN.eVerkKauf:ME_EIN.eKauf),'meEinBuchung()','me-ein-buchen');
     h+='<div class="me-ein-nichts" style="font-size:11px;color:#9fb0c0;margin-top:6px"><label>'+ME_EIN.eGrund+' <input type="text" id="me-ein-nichts-grund" oninput="meEinNichtsPruef()" style="background:#0a1628;border:1px solid #1a3050;color:#dce8f5;font-size:11px;border-radius:4px;padding:2px 4px;width:220px;max-width:60%"></label> '
       +'<button type="button" id="me-ein-nichts-k" disabled onclick="meEinNichts()" style="font-size:11px;padding:3px 10px;background:transparent;border:1px solid #1a3050;color:#00c8f0;border-radius:4px;cursor:pointer">'+ME_EIN.eNichts+'</button></div>';
     h+='<div id="me-ein-msg" style="font-size:11px;color:#ffab00;margin-top:4px"></div>';
@@ -11618,7 +11818,7 @@ function rBondETF(){
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
       <div>
         <div style="font-size:16px;font-weight:800;color:#dce8f5">&#128203; Berichte</div>
-        <div style="font-family:monospace;font-size:10px;color:var(--mut)">StockIQ v6.6.77 &middot; Daten aus scores.json</div>
+        <div style="font-family:monospace;font-size:10px;color:var(--mut)">StockIQ v6.6.78 &middot; Daten aus scores.json</div>
       </div>
       <button id="rpt-close-btn" onclick="rptClose()" style="background:rgba(255,255,255,.1);border:none;color:#dce8f5;font-size:18px;padding:6px 12px;border-radius:8px;cursor:pointer">&#10005;</button>
     </div>
