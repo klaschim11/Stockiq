@@ -1190,7 +1190,7 @@ function rptSignalCalc(){
 function rptCtrlSignal(){
   var ctrl = document.getElementById('rpt-controls');
   ctrl.innerHTML += '<div style="background:#0a1628;border:1px solid #1a3050;border-radius:8px;padding:10px 12px;margin-bottom:10px;font-size:11px;color:#a0b0c0">' +
-    'Vollstaendige Signaluebersicht ueber alle Ticker, gruppiert wie die Watchlist (BUY / SELL Abstieg / WATCH). ' +
+    'Vollstaendige Signaluebersicht ueber alle Ticker, gruppiert wie im Tab Aktien (BUY / SELL Abstieg / WATCH). ' +
     'PDF enthaelt BUY und SELL Abstieg. CSV enthaelt alle Ticker/alle Bloecke.' +
     '</div>' +
     '<div style="display:flex;gap:8px">' +
@@ -1514,7 +1514,7 @@ function rptBuildRot(){
   }
   html += '<div class="rpt-card" style="background:#0a1628;border:1px solid #1a3050;border-radius:12px;padding:12px;font-size:10px;color:#a0b0c0;line-height:1.6">' +
     'Rang heute: Rang im Universum nach der Zw&ouml;lf-Monats-Entwicklung im Vergleich zur Branche (1 = bester), in Klammern das Perzentil wie im BUY-Tooltip. ' +
-    'Rang vor 12 Monaten: dieselbe Rangfolge am Vergleichsstichtag. Kennzeichen, KGV und Dividende wie in der Watchlist. ' +
+    'Rang vor 12 Monaten: dieselbe Rangfolge am Vergleichsstichtag. Kennzeichen, KGV und Dividende wie im Tab Aktien. ' +
     'Innerhalb jeder Gruppe nach Rang heute geordnet.</div>';
   out.innerHTML = html;
   var pbEl = document.getElementById('rpt-print-btn');
