@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:,">
-<meta name="version" content="6.6.82">
+<meta name="version" content="6.6.83">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>StockIQ v6.6.82</title>
+<title>StockIQ v6.6.83</title>
 <style>
 :root{
   --f-sans:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
@@ -159,7 +159,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;padding:10px 16px 8px">
     <div>
       <div style="font-size:20px;font-weight:800">Stock<em style="color:#00c8f0;font-style:normal">IQ</em></div>
-      <div style="font-family:monospace;font-size:10px;color:var(--mut)">v6.6.82 &middot; <span id="hdr-cnt">--</span> Titel &middot; Datenstand <span id="hdr-date">--</span></div>
+      <div style="font-family:monospace;font-size:10px;color:var(--mut)">v6.6.83 &middot; <span id="hdr-cnt">--</span> Titel &middot; Datenstand <span id="hdr-date">--</span></div>
       <div id="hdr-rangbasis" style="font-family:monospace;font-size:10px;color:var(--mut)">Rangbasis Rang_C seit 09.12.2026; Rang_B als Challenger, Rang_A als Schatten</div>
     </div>
     <div id="hdr-rechts" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 6px;margin-left:auto;font-family:monospace;font-size:11px;color:var(--mut)">
@@ -412,12 +412,12 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 </details>
 <details id="me-entfernt" style="background:#0c1420;border:1px solid #1a2a3a;border-radius:10px;padding:10px 12px;margin-bottom:8px"><summary style="cursor:pointer;font-size:12px;font-weight:700;color:#dce8f5">Was aus dem Tab Allokation entfallen ist</summary>
 <div style="font-size:10px;color:#9fb0c0;line-height:1.6;margin-top:6px">
-<div class="me-ent" data-b="beck" style="margin-bottom:8px"><b>Beck/GPO-Karte.</b> Sie sagte je VIX-Stufe, wie die Aktienquote zu &auml;ndern sei. An ihre Stelle tritt die Marktphase als einzige Marktampel. An deiner Entscheidung &auml;ndert sich nichts, sie hing an keinem Test (ADR-005; Zielknoten G4/G7, Beleg RH-7). F&uuml;r dich: Die Quote des Depots folgt dem Soll, nicht dem VIX.</div>
-<div class="me-ent" data-b="rechner" style="margin-bottom:8px"><b>Rechner Ist gegen Soll und Alarm &bdquo;Rebalancing!&ldquo;.</b> Er verglich Handwerte mit einer Quote je Profil und Phase und forderte Umschichtung ab 7 Prozentpunkten. An seine Stelle treten die Anteile je Anlageklasse aus dem Bestand (hier) und die Grenzen des festen Solls. Ein Kauf wird nach Soll zugelassen, ein Verkaufszwang entsteht nicht (ADR-005, Konzept 2.0; Zielknoten G6, Nutzerparameter ohne Test). F&uuml;r dich: Es gibt nur noch ein Soll.</div>
-<div class="me-ent" data-b="cycle" style="margin-bottom:8px"><b>Zahlen der Phasentabelle (CYCLE_ALLOC) und Zielkacheln.</b> Sie nannten eine zweite Quote je Phase. Die Beschreibung der Phase bleibt, die Matrix steht eingeklappt als Kontext. Die Entscheidungslogik &auml;ndert sich nicht, die Zahlen hatten keinen Leser (ADR-005; G-G). F&uuml;r dich: Die Phase beschreibt, sie weist nicht an.</div>
-<div class="me-ent" data-b="hhi" style="margin-bottom:8px"><b>HHI-Kachel.</b> Sie zeigte die Namens-Konzentration ein zweites Mal. Sie steht weiter im Portfolio unter Mehr: Streuung. Die Entscheidungslogik &auml;ndert sich nicht (ADR-005; ein Ort je Gegenstand, Zielknoten G6). F&uuml;r dich: Die Kennzahl findest Du im Portfolio.</div>
-<div class="me-ent" data-b="naechster" style="margin-bottom:8px"><b>Zeile N&auml;chster Kauf (Bestand).</b> Sie pr&uuml;fte nur Sektoren. Seit v6.6.48 steht ihr Inhalt in der Folge-Spalte, die Entscheidung trifft dieser Tab mit Region, Sektor und Deckel (Konzept 3.6, Zielknoten G6). F&uuml;r dich: Den Kaufvorschlag findest du in Schritt 5.</div>
-<div class="me-ent" data-b="gsr"><b>Switch-Texte Gold/Silber.</b> Sie empfahlen Umschichtungen ohne Test. Die Kennzahl bleibt eingeklappt stehen. Die Entscheidungslogik &auml;ndert sich nicht (ADR-005; Kandidat C-GSR). F&uuml;r dich: Die Zahlen bleiben, die Anweisung entf&auml;llt.</div>
+<div class="me-ent" data-b="beck" style="margin-bottom:8px"><b>Beck/GPO-Karte.</b> Sie sagte je VIX-Stufe, wie die Aktienquote zu &auml;ndern sei. An ihre Stelle tritt die Marktphase als einzige Marktampel. An Deiner Entscheidung &auml;ndert sich nichts, sie hing an keinem Test (ADR-005; Zielknoten G4/G7, Beleg RH-7). F&uuml;r Dich: Die Quote des Depots folgt dem Soll, nicht dem VIX.</div>
+<div class="me-ent" data-b="rechner" style="margin-bottom:8px"><b>Rechner Ist gegen Soll und Alarm &bdquo;Rebalancing!&ldquo;.</b> Er verglich Handwerte mit einer Quote je Profil und Phase und forderte Umschichtung ab 7 Prozentpunkten. An seine Stelle treten die Anteile je Anlageklasse aus dem Bestand (hier) und die Grenzen des festen Solls. Ein Kauf wird nach Soll zugelassen, ein Verkaufszwang entsteht nicht (ADR-005, Konzept 2.0; Zielknoten G6, Nutzerparameter ohne Test). F&uuml;r Dich: Es gibt nur noch ein Soll.</div>
+<div class="me-ent" data-b="cycle" style="margin-bottom:8px"><b>Zahlen der Phasentabelle (CYCLE_ALLOC) und Zielkacheln.</b> Sie nannten eine zweite Quote je Phase. Die Beschreibung der Phase bleibt, die Matrix steht eingeklappt als Kontext. Die Entscheidungslogik &auml;ndert sich nicht, die Zahlen hatten keinen Leser (ADR-005; G-G). F&uuml;r Dich: Die Phase beschreibt, sie weist nicht an.</div>
+<div class="me-ent" data-b="hhi" style="margin-bottom:8px"><b>HHI-Kachel.</b> Sie zeigte die Namens-Konzentration ein zweites Mal. Sie steht weiter im Portfolio unter Mehr: Streuung. Die Entscheidungslogik &auml;ndert sich nicht (ADR-005; ein Ort je Gegenstand, Zielknoten G6). F&uuml;r Dich: Die Kennzahl findest Du im Portfolio.</div>
+<div class="me-ent" data-b="naechster" style="margin-bottom:8px"><b>Zeile N&auml;chster Kauf (Bestand).</b> Sie pr&uuml;fte nur Sektoren. Seit v6.6.48 steht ihr Inhalt in der Folge-Spalte, die Entscheidung trifft dieser Tab mit Region, Sektor und Deckel (Konzept 3.6, Zielknoten G6). F&uuml;r Dich: Den Kaufvorschlag findest Du in Schritt 5.</div>
+<div class="me-ent" data-b="gsr"><b>Switch-Texte Gold/Silber.</b> Sie empfahlen Umschichtungen ohne Test. Die Kennzahl bleibt eingeklappt stehen. Die Entscheidungslogik &auml;ndert sich nicht (ADR-005; Kandidat C-GSR). F&uuml;r Dich: Die Zahlen bleiben, die Anweisung entf&auml;llt.</div>
 </div></details>
 <details id="me-gsr-box" style="background:#0c1420;border:1px solid #1a2a3a;border-radius:10px;padding:10px 12px;margin-bottom:8px"><summary style="cursor:pointer;font-size:12px;font-weight:700;color:#dce8f5">Gold/Silber-Verh&auml;ltnis</summary>
 <div id="me-gsr-etikett" style="font-family:monospace;font-size:10px;color:var(--mut);margin:6px 0;color:#ffcf70">ungetestet, kein Signal</div>
@@ -513,7 +513,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 
 <div class="page" id="p6">
   <div style="font-size:20px;font-weight:800;margin-bottom:4px">&#128218; Hilfe</div>
-  <div style="font-family:monospace;font-size:11px;color:var(--mut);margin-bottom:18px">StockIQ v6.6.82 &middot; Stand Januar 2027</div>
+  <div style="font-family:monospace;font-size:11px;color:var(--mut);margin-bottom:18px">StockIQ v6.6.83 &middot; Stand Januar 2027</div>
   <button type="button" id="hilfe-kurz-k" class="dd-knopf" onclick="meZiel('kurz')" style="margin-bottom:12px">Zur Kurzanleitung</button>
   <details class="hilfe-ab" id="hilfe-monat"><summary>So arbeitet die Regel</summary><div class="hilfe-in">
     <div id="hilfe-monat-text"></div>
@@ -628,6 +628,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
         </tr>
       </thead>
       <tbody>
+<tr><td style="padding:5px 8px;color:#00e57a">v6.6.83</td><td style="padding:5px 8px;color:var(--mut)">Tab &bdquo;Deine Daten&ldquo;: Fehlende Angaben f&uuml;hren direkt zum Feld, Bargeld und Werte au&szlig;erhalb haben je ein eigenes Datum. Die Auswahl der Anleihen zeigt alle Papiere mit Laufzeit, geordnet nach Deiner Laufzeitgrenze; die Grenze steht direkt darunter und gilt f&uuml;r Dein Profil. Neue Buchungen nur noch in EUR laut Abrechnung Deiner Bank; f&uuml;r &auml;ltere Buchungen in anderer W&auml;hrung wird kein Gewinn mehr gerechnet, Einstand und Gewinn nennen ihre Zahl. Geldmarkt-ETF stehen im Portfolio unter Cash / Geldmarkt. Kaufregel, Rang, Sperren, Kosten und gespeicherte Werte unver&auml;ndert.</td><td style="padding:5px 8px;color:var(--mut)">02.01.2027</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.82</td><td style="padding:5px 8px;color:var(--mut)">Neuer Tab &bdquo;Deine Daten&ldquo;: Alle Eingaben stehen an einem Ort, oben die Kurzanleitung; fehlende Angaben sind markiert, Meldungen f&uuml;hren direkt zum Feld. Die Tabs hei&szlig;en jetzt Aktien, Portfolio, Monatsentscheid und Sektoren. Die Hilfe ist k&uuml;rzer und nach Themen geordnet. Kachel Gesamtdepot: Cash enth&auml;lt auch Geldmarkt-ETF und kurzlaufende Anleihen. Die R&uuml;ckblick-Zahlen zu 1 und 2 Jahren gelten f&uuml;r die geltende Kaufregel, nach Kosten. Rang, Sperren, Kosten und gespeicherte Werte unver&auml;ndert.</td><td style="padding:5px 8px;color:var(--mut)">01.01.2027</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.81</td><td style="padding:5px 8px;color:var(--mut)">Warnstufe hoch (Steilanstieg des Titels oder seiner Branche) sperrt den Kauf jetzt bei jeder Anlageorientierung. Gesperrt ist auch ein Titel, dessen Warnstufe sich nicht bestimmen l&auml;sst; fehlt deshalb ein Vorschlag, steht das dabei. Das Profil hat vier Fragen statt f&uuml;nf; eine gespeicherte Antwort zur f&uuml;nften Frage bleibt, hat aber keine Wirkung mehr. Tab Monat: Gr&uuml;nde nach Titel und Branche getrennt, dazu der R&uuml;ckblick auf das erste Jahr nach dem Kauf. Rang, &uuml;brige Sperren und Kosten unver&auml;ndert.</td><td style="padding:5px 8px;color:var(--mut)">01.01.2027</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.80</td><td style="padding:5px 8px;color:var(--mut)">Tab Monat, Ansicht Einfach: dritte Frage &bdquo;Tauschen?&ldquo; mit Kaufvorschlag und Deinen Titeln, je Titel Rendite 12 Monate, Trendsignale, Rang, Kosten und Verlauf; ein Hinweis nennt f&auml;llige Titel ohne StockIQ-Empfehlung. Verlauf: jeder Kauf und Verkauf erscheint als Dreieck, auch am 01.01.2026, nach dem letzten Schluss und vor Beginn der Reihe; hohl hei&szlig;t Kaufdatum unbekannt oder vor der Reihe. Tab Bestand: Spalte Pr&uuml;fung k&uuml;rzer. Rang, Sperren und Kosten unver&auml;ndert.</td><td style="padding:5px 8px;color:var(--mut)">01.01.2027</td></tr>
@@ -740,7 +741,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 <div id="p8" style="display:none;padding:14px">
   <div style="font-size:18px;font-weight:800;margin-bottom:4px">&#128200; Portfolio</div>
   <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:14px">
-    Einzeltitel und ETF &middot; Wertentwicklung &middot; v6.6.82
+    Einzeltitel und ETF &middot; Wertentwicklung &middot; v6.6.83
   </div>
   <div id="dp-summary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:14px"></div>
   <div id="bank-p8" class="bank-z"></div>
@@ -835,21 +836,12 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
         <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:3px">KAUFKURS (EUR)</div>
         <input id="dp-buy-price" type="number" min="0" step="0.01" placeholder="z.B. 150.00"
           style="width:100%;box-sizing:border-box;background:#0a1628;border:1px solid #1a3050;border-radius:6px;padding:7px 9px;color:#dce8f5;font-size:13px;font-family:monospace">
+        <div class="buch-eur" style="font-size:10px;color:#9fb0c0;margin-top:3px;line-height:1.3">Kurs in EUR laut Abrechnung Deiner Bank.</div>
       </div>
       <div>
         <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:3px">KAUFDATUM</div>
         <input id="dp-buy-date" type="date" onchange="buchHinweis('dp')" oninput="buchHinweis('dp')"
           style="width:100%;box-sizing:border-box;background:#0a1628;border:1px solid #1a3050;border-radius:6px;padding:7px 9px;color:#dce8f5;font-size:13px;font-family:monospace">
-      </div>
-      <div>
-        <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:3px">W&Auml;HRUNG</div>
-        <select id="dp-currency" style="width:100%;box-sizing:border-box;background:#0a1628;border:1px solid #1a3050;border-radius:6px;padding:7px 9px;color:#dce8f5;font-size:12px;font-family:monospace">
-          <option value="EUR">EUR</option>
-          <option value="USD">USD</option>
-          <option value="GBP">GBP</option>
-          <option value="JPY">JPY</option>
-          <option value="CHF">CHF</option>
-        </select>
       </div>
     </div>
     <div id="dp-herkunft-grp" class="buch-herkunft" style="margin-bottom:8px;font-size:11px;color:#cfe0f0;line-height:1.8"></div>
@@ -920,20 +912,12 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
         <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:3px">KURS (EUR)</div>
         <input id="etf-price" type="number" min="0" step="0.01" placeholder="z.B. 45.00"
           style="width:100%;box-sizing:border-box;background:#0a1628;border:1px solid #1a3050;border-radius:6px;padding:7px 9px;color:#dce8f5;font-size:13px;font-family:monospace">
+        <div class="buch-eur" style="font-size:10px;color:#9fb0c0;margin-top:3px;line-height:1.3">Kurs in EUR laut Abrechnung Deiner Bank.</div>
       </div>
       <div>
         <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:3px">DATUM</div>
         <input id="etf-date" type="date" onchange="buchHinweis('etf')" oninput="buchHinweis('etf')"
           style="width:100%;box-sizing:border-box;background:#0a1628;border:1px solid #1a3050;border-radius:6px;padding:7px 9px;color:#dce8f5;font-size:13px;font-family:monospace">
-      </div>
-      <div>
-        <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:3px">W&Auml;HRUNG</div>
-        <select id="etf-currency" style="width:100%;box-sizing:border-box;background:#0a1628;border:1px solid #1a3050;border-radius:6px;padding:7px 9px;color:#dce8f5;font-size:12px;font-family:monospace">
-          <option value="EUR" selected>EUR</option>
-          <option value="USD">USD</option>
-          <option value="GBP">GBP</option>
-          <option value="CHF">CHF</option>
-        </select>
       </div>
     </div>
     <div id="etf-herkunft-grp" class="buch-herkunft" style="margin-bottom:8px;font-size:11px;color:#cfe0f0;line-height:1.8"></div>
@@ -964,7 +948,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   <div id="dd-park" style="display:none"><div id="best-aus-body"></div></div>
 </div><!-- Ende p10 Deine Daten -->
 
-<div style="font-family:monospace;font-size:10px;color:var(--mut);text-align:center;padding:8px">StockIQ v6.6.82 &middot; Claude (Anthropic) &middot; Januar 2027</div>
+<div style="font-family:monospace;font-size:10px;color:var(--mut);text-align:center;padding:8px">StockIQ v6.6.83 &middot; Claude (Anthropic) &middot; Januar 2027</div>
 
 <!-- ============================================================
      CORE DATA & SCORING
@@ -3858,7 +3842,7 @@ function loadScores() {
         }
         if ((mac.gold_eur || mac.silver_eur) && typeof rGSR === 'function') { rGSR(); }
       }
-      var PAGE_VERSION = 'v6.6.82';
+      var PAGE_VERSION = 'v6.6.83';
       window.SIQ_PAGE_VERSION = PAGE_VERSION;  /* S572 A-4: meta.page_version im Exportpaket */
       if (mac && mac.dashboard_version
           && mac.dashboard_version !== PAGE_VERSION
@@ -4882,9 +4866,9 @@ var ETF_POSITIONS = [];
 /* S490 (E-2 Lauf 3a): EINE Quelle fuer Auswahl, Name, Klasse, Rolle, Kurs, 12M und Rang ist
    __macro__.etf_rang der Tagesdatei (AP-1, Erzeuger score.py compute_etf_rang). Das Dashboard
    rechnet nichts nach; fehlt der Block, ist die Liste leer. Klassen E/A/G/R/D. */
-var ETF_ROLLEN = ['KERN','GRUPPE','THEMA','KLASSE','ALLOK','AUSWEIS'];  /* Anzeige-Reihenfolge (Konzept ETF 5); AUSWEIS = ausserhalb der Rangliste (S492); jede andere Rolle -> Sonstige */
+var ETF_ROLLEN = ['KERN','GRUPPE','THEMA','KLASSE','ALLOK','GELD','AUSWEIS'];  /* Anzeige-Reihenfolge (Konzept ETF 5); AUSWEIS = ausserhalb der Rangliste (S492); jede andere Rolle -> Sonstige */
 var ETF_ROLLE_LBL = {KERN:'Kern', GRUPPE:'Gruppen-ETFs (Regionen, Faktoren, Dividende)',
-  THEMA:'Beobachtung (Themen)', KLASSE:'Gold / Bitcoin', ALLOK:'Anleihen / Rohstoffe',
+  THEMA:'Beobachtung (Themen)', KLASSE:'Gold / Bitcoin', ALLOK:'Anleihen / Rohstoffe', GELD:'Cash / Geldmarkt',
   AUSWEIS:'Ausweis'};
 /* Standardwerte Depot-Soll in Prozent (Konzept Depot-Soll v1.1 Abschn. 2; Nutzerparameter).
    Speicher stockiq_depot_soll_v1 (S491, dpSollLoad im Depot-Risiko-Block) liest diese Konstante je Feld
@@ -4945,6 +4929,8 @@ function etfEintrag(sym){
   return null;
 }
 function etfRolleIdx(r){ var i = ETF_ROLLEN.indexOf(r); return i < 0 ? ETF_ROLLEN.length : i; }
+/* S790 B-2: Anzeigegruppe -- Klasse C (zaehlt zu Cash) steht in GELD; die Rolle der Tagesliste bleibt ALLOK */
+function etfGruppeVon(e){ return !e?'AUSWEIS':((e.klasse==='C'&&e.rolle!=='AUSWEIS')?'GELD':e.rolle); }
 function etfCmpRolle(a,b){
   var d = etfRolleIdx(a.rolle) - etfRolleIdx(b.rolle);
   if(d !== 0) return d;
@@ -5078,6 +5064,22 @@ function txStornoLauf(log, idx, el){
   return {log:neu, txt:txt};
 }
 
+/* S790 F-4: Buchungen in anderer Waehrung (Altbestand). m._w = Waehrung des Einstands der gehaltenen Stuecke ('gemischt'), m._fr = realisierter
+   Gewinn beruehrt. Die Kennzeichen fremd und fremdReal der Position sind nicht aufzaehlbar: Speicher und Export bleiben byte-gleich. */
+function txFremd(tx){ return !!tx.cur&&tx.cur!=='EUR'; }
+function txFremdMerk(m,tx){
+  var w=tx.cur||'EUR';
+  if(tx.typ==='BUY'||tx.typ==='ADD') m._w=(m._shares>0&&m._w&&m._w!==w)?'gemischt':w;
+  else if((tx.typ==='TRIM'||tx.typ==='SELL')&&(w!=='EUR'||(m._w&&m._w!=='EUR'))) m._fr=true;
+}
+function txFremdSetz(o,m){
+  Object.defineProperty(o,'fremd',{value:(m._w&&m._w!=='EUR')?m._w:''});
+  Object.defineProperty(o,'fremdReal',{value:!!m._fr});
+  return o;
+}
+function txFremdSatz(p){ return p.fremd?'Kaufkurs in anderer W&auml;hrung eingetragen. Gewinn nicht gerechnet.':(p.fremdReal?'Fr&uuml;here Buchung in anderer W&auml;hrung. Realisierter Gewinn nicht gerechnet.':''); }
+function txFremdZahl(n){ return n===1?'1 Position mit Kaufkurs in anderer W&auml;hrung nicht mitgerechnet':n+' Positionen mit Kaufkurs in anderer W&auml;hrung nicht mitgerechnet'; }
+function bestFremdZeile(p,nc,bg){ var s=txFremdSatz(p); return s?'<tr class="best-fremd" style="background:'+bg+'"><td colspan="'+nc+'" style="padding:0 6px 5px"><div style="position:-webkit-sticky;position:sticky;left:6px;width:280px;white-space:normal;color:#ffcf70;font-size:10px;line-height:1.3">'+s+'</div></td></tr>':''; }
 /* Aggregat: gew. Durchschnittseinstand, Bestand, realisierter G/V je Symbol.
    Schema TX: {t,d,typ,n,px,name,cur,cls,isin,note}; typ in BUY/ADD/TRIM/SELL. */
 function etfAggregate(txList){
@@ -5093,6 +5095,7 @@ function etfAggregate(txList){
                    _costBasis:0, _shares:0, realized:0};
     }
     m = map[tx.t];
+    txFremdMerk(m,tx);
     if(tx.typ === 'BUY' || tx.typ === 'ADD'){
       var prevCost = m._costBasis * m._shares;
       m._shares += tx.n;
@@ -5112,7 +5115,7 @@ function etfAggregate(txList){
   for(k in map){
     if(!map.hasOwnProperty(k)) continue;
     if(map[k]._shares > 0){
-      result.push({
+      result.push(txFremdSetz({
         t:        map[k].t,
         name:     map[k].name,
         shares:   map[k]._shares,
@@ -5122,7 +5125,7 @@ function etfAggregate(txList){
         cls:      map[k].cls,
         isin:     map[k].isin,
         realized: map[k].realized
-      });
+      },map[k]));
     }
   }
   return result;
@@ -5221,7 +5224,7 @@ function etfAdd(){
   var shares = parseFloat((document.getElementById('etf-shares')||{}).value);
   var price  = parseFloat((document.getElementById('etf-price')||{}).value);
   var dt     = (document.getElementById('etf-date')||{}).value;
-  var cur    = (document.getElementById('etf-currency')||{}).value || 'EUR';
+  var cur    = 'EUR';  /* S790 F-4 */
 
   if(!sym){ alert('Bitte Baustein waehlen oder Symbol eingeben.'); return; }
   if(!shares || shares <= 0){ alert('Anzahl ungueltig.'); return; }
@@ -5268,7 +5271,7 @@ function etfRenderSummary(){
   }
   var kurs=etfKurstag(),kl=[];
   for(k in lbl){ if(lbl.hasOwnProperty(k) && acc[k]>0) kl.push(lbl[k]+' <span style="color:#dce8f5;font-weight:700">'+bestEur(acc[k])+'</span>'); }
-  el.innerHTML=bestKopfHtml(z.e.n,z.e.val,z.e.cost,z.e.ohne+z.e.nAus,kurs)
+  el.innerHTML=bestKopfHtml(z.e.n,z.e.val,z.e.cost,z.e.ohne+z.e.nAus,kurs,'',z.e.fr)
     +(kl.length?'<div class="etf-klassen" style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:8px;white-space:nowrap;overflow-x:auto">'+kl.join(' &middot; ')+'</div>':'');
 }
 
@@ -5359,7 +5362,7 @@ function etfRenderTable(){
   h+='</tr>';
   function nameVon(p){ var e=etfEintrag(p.t); return (e && e.name)?e.name:(p.name||p.t); }
   var gr=etfGruppen(ETF_POSITIONS,function(p){ return String(nameVon(p)).toLowerCase()+' '+p.t; },
-                    function(p){ var e=etfEintrag(p.t); return e?e.rolle:'AUSWEIS'; });
+                    function(p){ return etfGruppeVon(etfEintrag(p.t)); });
   for(gi=0;gi<gr.length;gi++){
     h+='<tr class="etf-grp" data-rolle="'+gr[gi].rolle+'" style="background:#0a1628"><td colspan="'+folge.length+'" style="padding:9px 6px 3px;color:var(--acc);font-weight:700">'
       +gr[gi].lbl+(gr[gi].rolle==='AUSWEIS'?' <span title="ausserhalb der Rangliste" style="font-weight:400;color:var(--mut)">(ausserhalb der Rangliste)</span>':'')+'</td></tr>';
@@ -5374,7 +5377,7 @@ function etfRenderTable(){
       c.rang='<td class="etf-rang" style="padding:5px 6px;text-align:center;color:#dce8f5">'+etfRangTxt(e)+'</td>';
       h+='<tr class="etf-pos" data-sym="'+etfEsc(p.t)+'" style="background:'+(idx%2===0?'#0a1628':'#0c1a2e')+'">';
       for(z=0;z<folge.length;z++) h+=c[folge[z]];
-      h+='</tr>';
+      h+='</tr>'+bestFremdZeile(p,folge.length,idx%2===0?'#0a1628':'#0c1a2e');
       idx++;
     }
   }
@@ -5408,7 +5411,7 @@ function etfRenderListe(){
     + th + 'Rolle</th>' + th + 'Symbol</th>' + th + 'Name</th>' + th + 'Kl</th>' + th + 'ISIN</th>' + th + '12M</th>'
     + '<th class="etf-rang-h" style="padding:6px 8px;border-bottom:1px solid #1a2a3a"' + kzTtl('K86','ETF-Rang') + '>Rang</th>'
     + '</tr></thead><tbody style="font-family:monospace;font-size:11px">';
-  var gr = etfGruppen(l, function(x){ return x.symbol; }, function(x){ return x.rolle; });
+  var gr = etfGruppen(l, function(x){ return x.symbol; }, etfGruppeVon);
   var gi, i, e;
   for(gi=0;gi<gr.length;gi++){
     h += '<tr class="etf-grp" data-rolle="' + gr[gi].rolle + '"><td colspan="7" style="padding:9px 8px 3px;color:var(--acc);font-weight:700">'
@@ -5492,7 +5495,7 @@ function etfRenderTxLog(){
       + '<td style="padding:4px 5px;color:' + typC + ';font-family:monospace;font-weight:700">' + etfEsc(tx.typ||'?') + '</td>'
       + '<td style="padding:4px 5px;color:#00c8f0;font-family:monospace;font-weight:700">' + etfEsc(tx.t||'?') + '</td>'
       + '<td style="padding:4px 5px;text-align:right;color:#dce8f5">' + (typeof tx.n==='number' ? tx.n : '--') + '</td>'
-      + '<td style="padding:4px 5px;text-align:right;color:#dce8f5">' + (typeof tx.px==='number' ? tx.px.toFixed(2) : '--') + '</td>'
+      + '<td style="padding:4px 5px;text-align:right;color:#dce8f5">' + (typeof tx.px==='number' ? tx.px.toFixed(2)+(txFremd(tx)?' '+etfEsc(tx.cur):'') : '--') + '</td>'
       + '<td style="padding:4px 5px;color:#7a9bb5">' + etfEsc(tx.cls||'') + '</td>'
       + '<td class="etf-tx-herkunft" style="padding:4px 5px;color:#7a9bb5">' + buchHerkunftAnzeige(tx) + '</td>'
       + '<td style="padding:4px 5px;color:var(--mut)">' + etfEsc(tx.note||'') + '</td></tr>';
@@ -5652,6 +5655,7 @@ function dpBuildMap(txList){
                    _lastSell:''};
     }
     var m = map[tx.t];
+    txFremdMerk(m,tx);
     if(tx.typ === 'BUY' || tx.typ === 'ADD'){
       var prevCost = m._costBasis * m._shares;
       m._shares += tx.n;
@@ -5679,13 +5683,13 @@ function dpClosedPositions(txList){
   for(k in map){
     if(!map.hasOwnProperty(k)) continue;
     if(!(map[k]._shares > 0)){
-      result.push({
+      result.push(txFremdSetz({
         t:        map[k].t,
         name:     map[k].name,
         lastSell: map[k]._lastSell,
         currency: map[k].currency,
         realized: map[k].realized
-      });
+      },map[k]));
     }
   }
   result.sort(function(a,b){
@@ -5704,7 +5708,7 @@ function dpAggregate(txList){
   for(var k in map){
     if(!map.hasOwnProperty(k)) continue;
     if(map[k]._shares > 0){
-      result.push({
+      result.push(txFremdSetz({
         t:        map[k].t,
         name:     map[k].name,
         shares:   map[k]._shares,
@@ -5712,7 +5716,7 @@ function dpAggregate(txList){
         buyDate:  map[k].buyDate,
         currency: map[k].currency,
         realized: map[k].realized
-      });
+      },map[k]));
     }
   }
   return result;
@@ -6171,7 +6175,7 @@ function dpAdd(){
   var shares = parseFloat(document.getElementById('dp-shares').value);
   var buyPrc = parseFloat(document.getElementById('dp-buy-price').value);
   var buyDt  = document.getElementById('dp-buy-date').value;
-  var curr   = document.getElementById('dp-currency').value || 'EUR';
+  var curr   = 'EUR';  /* S790 F-4: Kurs immer in EUR laut Abrechnung */
 
   if(!tk){ alert('Bitte Ticker eingeben.'); return; }
   if(!shares || shares <= 0){ alert('Anzahl ungueltig.'); return; }
@@ -6274,14 +6278,14 @@ function dpPriceNote(tk){
 
 /* Gesamt-Wertberechnung */
 function dpCalcTotal(){
-  var totalCost = 0; var totalVal = 0; var hasPrice = 0;
+  var totalCost = 0; var totalVal = 0; var hasPrice = 0, fremd = 0;
   for(var i=0;i<DEPOT_POSITIONS.length;i++){
     var p = DEPOT_POSITIONS[i];
     var cp = dpCurrentPrice(p.t);
-    totalCost += p.shares * p.buyPrice;
+    if(p.fremd) fremd++; else totalCost += p.shares * p.buyPrice;  /* S790 F-4 */
     if(cp !== null){ totalVal += p.shares * cp; hasPrice++; }
   }
-  return {cost:totalCost, val:totalVal, hasPrice:hasPrice, n:DEPOT_POSITIONS.length};
+  return {cost:totalCost, val:totalVal, hasPrice:hasPrice, n:DEPOT_POSITIONS.length, fremd:fremd};
 }
 
 /* Gesamt-Kacheln rendern */
@@ -6318,9 +6322,9 @@ function dpRenderSummary(v){
   else if(kd.q===null) out+=kachel('best-k-kern','KERN-QUOTE','n/a','#dce8f5','unvollst&auml;ndig - ohne '+kd.ohne+' Kurs','');
   else out+=kachel('best-k-kern','KERN-QUOTE',kd.q.toFixed(0)+' %','#dce8f5',
     (kd.q<kd.soll.kern_min?'&#8595; ':(kd.q>kd.soll.kern_max?'&#8593; ':''))+'Band '+kd.soll.kern_min+'-'+kd.soll.kern_max+' %','Kern in % des Aktien-ETF-Teils.');
-  var pnl=z.val-z.cost,pct=z.cost>0?(pnl/z.cost*100):null;
-  out+=kachel('best-k-gv','+/- EUR',hat?((pnl>=0?'+':'')+bestEur(pnl)):'n/a',hat?(pnl>=0?'#00e57a':'#ff5252'):'#7a9bb5',
-    (pct!==null?(pct>=0?'+':'')+pct.toFixed(1).replace('.',',')+' %':'')+(ohneAlle>0?' &middot; '+bestOhneKurs(z.allT):''),
+  var pnl=z.val-z.frVal-z.cost,pct=z.cost>0?(pnl/z.cost*100):null,nurFr=z.fr>0&&!(z.cost>0);  /* S790 F-4 */
+  out+=kachel('best-k-gv','+/- EUR',nurFr?'--':hat?((pnl>=0?'+':'')+bestEur(pnl)):'n/a',(hat&&!nurFr)?(pnl>=0?'#00e57a':'#ff5252'):'#7a9bb5',
+    (pct!==null?(pct>=0?'+':'')+pct.toFixed(1).replace('.',',')+' %':'')+(ohneAlle>0?' &middot; '+bestOhneKurs(z.allT):'')+(z.fr>0?'<div class="best-k-fremd">'+txFremdZahl(z.fr)+'</div>':''),
     'Wert minus Einstand &uuml;ber beide Teile; Position ohne Kurs z&auml;hlt weder im Wert noch im Einstand.');
   var pm=dpPruefMap();  /* S599 B-2: Zahl = Faellig der Kopfzeile des Tabs Monat (gemeinsame Pruefrechnung) */
   out+=kachel('best-k-pruef','F&Auml;LLIG AM KAUFTAG',pm.n===null?'--':pm.n,(pm.n!==null&&pm.n>0)?'#ffab00':'#dce8f5',pm.m===null?'':'n&auml;chster Monat: '+pm.m,
@@ -6453,7 +6457,7 @@ function dpRenderTable(){
     c.skt = '<td style="padding:5px 6px;text-align:center">'+getSektorBadge(p.t)+'</td>';
     out += '<tr style="background:'+(_oi%2===0?'#0a1628':'#0c1a2e')+'">';
     for(z=0;z<folge.length;z++) out += c[folge[z]];
-    out += '</tr>';
+    out += '</tr>'+bestFremdZeile(p,folge.length,_oi%2===0?'#0a1628':'#0c1a2e');
   }
   el.innerHTML = out + '</table></div>';
   dpVbRender(_dpOrd, _dpZk, _dpProt);  /* S621 N21 W-1: Verlauf je Einzeltitel im Bestand (eigener Block unter der Tabelle) */
@@ -6490,9 +6494,9 @@ function txClosedHtml(closed,offen){
     return (v>=0?'+':'')+v.toLocaleString('de-DE',{maximumFractionDigits:0})+' &euro;';
   }
   function rlzCol(v){ return rlzNum(v)?(v>0?'#00e57a':(v<0?'#ff5252':'var(--mut)')):'var(--mut)'; }
-  var sO=0,sC=0,mO=0,missClosed=0,i;
-  for(i=0;i<closed.length;i++){ if(rlzNum(closed[i].realized)) sC+=closed[i].realized; else missClosed++; }
-  for(i=0;i<offen.length;i++){ if(rlzNum(offen[i].realized)) sO+=offen[i].realized; else mO++; }
+  var sO=0,sC=0,mO=0,missClosed=0,i,nF=0;
+  for(i=0;i<closed.length;i++){ if(closed[i].fremdReal) nF++; else if(rlzNum(closed[i].realized)) sC+=closed[i].realized; else missClosed++; }
+  for(i=0;i<offen.length;i++){ if(offen[i].fremdReal) nF++; else if(rlzNum(offen[i].realized)) sO+=offen[i].realized; else mO++; }
   var ok=(mO+missClosed)===0,tot=ok?rlzTxt(sO+sC):'n/a',th='background:#1a3a5c;color:#dce8f5;padding:5px 6px;text-align:';
   var out='<details class="best-closed" style="border-top:1px solid #1a2a3a;padding-top:10px"><summary style="cursor:pointer;font-size:12px;font-weight:700;color:#dce8f5">Geschlossene Positionen ('+closed.length+') &middot; realisiert '+tot+'</summary>';
   out+='<div class="dp-scroll" style="margin-top:8px"><table style="width:100%;border-collapse:collapse;font-size:10px"><tr><th style="'+th+'left">Ticker</th><th style="'+th+'left">Name</th><th style="'+th+'center">Letzter Verkauf</th><th style="'+th+'right">realisiert</th></tr>';
@@ -6501,11 +6505,11 @@ function txClosedHtml(closed,offen){
     out+='<tr style="background:'+(i%2===0?'#0a1628':'#0c1a2e')+'"><td style="padding:5px 6px;color:#7a9bb5;font-weight:700;font-family:monospace">'+etfEsc(c.t)+'</td>'
       +'<td style="padding:5px 6px;color:#dce8f5;font-size:10px">'+etfEsc(c.name||c.t)+'</td>'
       +'<td style="padding:5px 6px;text-align:center;font-family:monospace;color:#7a9bb5">'+etfEsc(c.lastSell||'n/a')+'</td>'
-      +'<td style="padding:5px 6px;text-align:right;font-family:monospace;font-weight:700;color:'+rlzCol(c.realized)+'">'+rlzTxt(c.realized)+'</td></tr>';
+      +'<td style="padding:5px 6px;text-align:right;font-family:monospace;font-weight:700;color:'+(c.fremdReal?'var(--mut)':rlzCol(c.realized))+'">'+(c.fremdReal?'--':rlzTxt(c.realized))+'</td></tr>';
   }
   out+='</table></div><div style="margin-top:8px;padding-top:7px;border-top:1px solid #1a2a3a;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-family:monospace;font-size:10px">'
     +'<span style="color:var(--mut)">Realisiert gesamt &mdash; offene Positionen '+(mO>0?'n/a':rlzTxt(sO))+' &middot; geschlossene '+(missClosed>0?'n/a':rlzTxt(sC))+'</span>'
-    +'<span style="font-size:12px;font-weight:800;color:'+(ok?rlzCol(sO+sC):'var(--mut)')+'">'+tot+'</span></div></details>';
+    +'<span style="font-size:12px;font-weight:800;color:'+(ok?rlzCol(sO+sC):'var(--mut)')+'">'+tot+'</span></div>'+(nF?'<div class="best-closed-fremd" style="font-size:10px;color:#ffcf70;margin-top:4px">'+(nF===1?'1 Position':nF+' Positionen')+' mit Buchungen in anderer W&auml;hrung nicht mitgerechnet.</div>':'')+'</details>';
   return out;
 }
 function dpRenderClosed(){
@@ -6557,6 +6561,7 @@ function dpRenderChart(v){
   if(v.fillA>0) hints.push(v.fillA+' Punkte fortgeschrieben');
   if(v.verworfen>0) hints.push(v.verworfen+' Punkte verworfen (Kurs unplausibel oder vor '+dpDatumTxt(BEST_SNAP_AB)+')');  /* S661 B-3 */
   if(v.teilHeute) hints.push('Teilweise Preisdaten');
+  i=bestZahlen().fr; if(i>0) hints.push('Einstand: '+txFremdZahl(i));  /* S790 F-4 */
   if(v.ohneReihe.length) hints.push('ohne Kurs nicht in der ETF-Linie: '+v.ohneReihe.join(', '));
   if(window._snapSpeicherFehler) hints.push('Tagesstand konnte nicht gespeichert werden (Speicher voll?)');
   if(window._archSpeicherFehler) hints.push('Archiv konnte nicht gespeichert werden (Speicher voll?)');  /* S661 B-3 */
@@ -7204,18 +7209,18 @@ function bestPosTxt(n){ return n+(n===1?' Position':' Positionen'); }
 /* Reine Rechnung (AP-3): eine Regel fuer beide Teile. Position ohne Kurs geht weder in Wert noch in
    Einstand ein und wird gezaehlt. ETF ohne Kurs: Ausweis (S494) getrennt gezaehlt. */
 function bestZahlen(){
-  var a={val:0,cost:0,ohne:0,ohneT:[],n:DEPOT_POSITIONS.length},e={val:0,cost:0,ohne:0,nAus:0,ohneT:[],ausT:[],n:ETF_POSITIONS.length},i,p,cp;  /* S661 B-6: Kuerzel ohne Kurs */
+  var a={val:0,cost:0,fr:0,frVal:0,ohne:0,ohneT:[],n:DEPOT_POSITIONS.length},e={val:0,cost:0,fr:0,frVal:0,ohne:0,nAus:0,ohneT:[],ausT:[],n:ETF_POSITIONS.length},i,p,cp;  /* S661 B-6: Kuerzel ohne Kurs */
   for(i=0;i<DEPOT_POSITIONS.length;i++){
     p=DEPOT_POSITIONS[i]; cp=dpCurrentPrice(p.t);
     if(cp===null){ a.ohne++; a.ohneT.push(p.t); continue; }
-    a.val+=p.shares*cp; a.cost+=p.shares*p.buyPrice;
+    a.val+=p.shares*cp; if(p.fremd){ a.fr++; a.frVal+=p.shares*cp; } else a.cost+=p.shares*p.buyPrice;  /* S790 F-4: Wert zaehlt, Einstand nicht */
   }
   for(i=0;i<ETF_POSITIONS.length;i++){
     p=ETF_POSITIONS[i]; cp=etfCurrentPrice(p.t);
     if(cp===null){ if(etfIstAusweis(etfEintrag(p.t))){ e.nAus++; e.ausT.push(p.t); } else { e.ohne++; e.ohneT.push(p.t); } continue; }
-    e.val+=p.shares*cp; e.cost+=p.shares*p.buyPrice;
+    e.val+=p.shares*cp; if(p.fremd){ e.fr++; e.frVal+=p.shares*cp; } else e.cost+=p.shares*p.buyPrice;
   }
-  return {a:a,e:e,val:a.val+e.val,cost:a.cost+e.cost,ohne:a.ohne+e.ohne,nAus:e.nAus,n:a.n+e.n,ohneT:a.ohneT.concat(e.ohneT),allT:a.ohneT.concat(e.ohneT,e.ausT)};
+  return {a:a,e:e,val:a.val+e.val,cost:a.cost+e.cost,fr:a.fr+e.fr,frVal:a.frVal+e.frVal,ohne:a.ohne+e.ohne,nAus:e.nAus,n:a.n+e.n,ohneT:a.ohneT.concat(e.ohneT),allT:a.ohneT.concat(e.ohneT,e.ausT)};
 }
 /* S661 B-6: Positionen ohne Kurs mit Kuerzel (hoechstens drei, Rest als Zahl) */
 function bestOhneKurs(l){ return 'ohne Kurs: '+(l.length>3?l.slice(0,3).join(', ')+' +'+(l.length-3):l.join(', ')); }
@@ -7224,9 +7229,9 @@ function bestGewicht(wert,gesamt){
   if(wert===null || !(gesamt>0)) return 'n/a';
   return (wert/gesamt*100).toFixed(1).replace('.',',')+' %';
 }
-function bestKopfHtml(n,val,cost,ohne,kurs,wort){
+function bestKopfHtml(n,val,cost,ohne,kurs,wort,fr){
   if(!(n>0)) return '';
-  var t=bestPosTxt(n)+' - '+bestEur(val)+' - Einstand '+bestEur(cost)+' - '+(wort||'Kurse vom')+' '+kurs;
+  var t=bestPosTxt(n)+' - '+bestEur(val)+' - Einstand '+((fr&&!(cost>0))?'--':bestEur(cost))+(fr?' ('+txFremdZahl(fr)+')':'')+' - '+(wort||'Kurse vom')+' '+kurs;
   if(ohne && ohne.length) t+=' - '+bestOhneKurs(ohne);  /* S661 E-5: Liste = Kuerzel (Einzeltitel) */
   else if(ohne>0) t+=' - ohne Kurs: '+ohne;
   return '<div class="best-kopf" style="font-family:monospace;font-size:11px;color:#dce8f5;margin-bottom:8px;line-height:1.5">'+t+'</div>';
@@ -7236,7 +7241,7 @@ function dpRenderKopf(){
   if(!el) return;
   var z=bestZahlen(),mac=etfMacro();
   var kurs=(mac && typeof mac.run_date==='string') ? k1Datum(mac.run_date) : '--';
-  el.innerHTML=bestKopfHtml(z.a.n,z.a.val,z.a.cost,z.a.ohneT,kurs,'Lauf vom')+((typeof meHypeKopf==='function')?meHypeKopf():'');  /* S593 T-1 */  /* run_date, kein Kursdatum je Ticker (Kla 05.11.2026) */
+  el.innerHTML=bestKopfHtml(z.a.n,z.a.val,z.a.cost,z.a.ohneT,kurs,'Lauf vom',z.a.fr)+((typeof meHypeKopf==='function')?meHypeKopf():'');  /* S593 T-1 */  /* run_date, kein Kursdatum je Ticker (Kla 05.11.2026) */
 }
 
 /* ETF-Tagesreihe des Producers (S531). Fehlt das Feld: Platzhalter nach Null-Regel, keine Summe. */
@@ -7309,7 +7314,7 @@ function bestVerlaufDaten(){
       if(px!==null) last[pos[j].t]=px;
       else if(last[pos[j].t]!==undefined){ px=last[pos[j].t]; fill=true; }
       else { ohne=true; continue; }
-      val+=pos[j].shares*px; kost+=pos[j].shares*pos[j].buyPrice;
+      val+=pos[j].shares*px; if(!pos[j].fremd) kost+=pos[j].shares*pos[j].buyPrice;
     }
     if(ohne){ r.ohneA++; continue; }
     if(val>0){ aMap[d]={v:val,k:kost}; if(fill) r.fillA++; }
@@ -7340,7 +7345,7 @@ function bestVerlaufDaten(){
         eHalt[dd]=true;
         var ku=etfKurs(pe[j].t),kp=(ku && (dd===heute || (ku.datum && dd>=ku.datum)))?ku.px:etfReiheKurs(re,dd);
         if(kp===null){ lk=true; continue; }
-        ve+=pe[j].shares*kp; ke+=pe[j].shares*pe[j].buyPrice;
+        ve+=pe[j].shares*kp; if(!pe[j].fremd) ke+=pe[j].shares*pe[j].buyPrice;
       }
       if(lk){ r.ohneE++; continue; }
       if(ve>0) eMap[dd]={v:ve,k:ke};
@@ -7416,15 +7421,15 @@ function bestReal(r){
   var v=(typeof r==='number')?r:0;
   return '<td class="best-real" style="padding:5px 6px;text-align:right;font-family:monospace;font-size:10px;color:'+(v>0?'#00e57a':(v<0?'#ff5252':'var(--mut)'))+'">'+(v!==0?(v>=0?'+':'')+Math.round(v)+'&euro;':'--')+'</td>';
 }
-function bestStamm(p,wert,gesamt){
-  var einst=p.shares*p.buyPrice,pnl=wert!==null?wert-einst:null,pct=(pnl!==null&&einst>0)?(pnl/einst*100):null,col=pnl===null?'#7a9bb5':(pnl>=0?'#00e57a':'#ff5252');
+function bestStamm(p,wert,gesamt){  /* S790 F-4: p.fremd = Einstand in anderer Waehrung, kein Gewinn */
+  var na=p.fremd?'--':'n/a',einst=p.shares*p.buyPrice,pnl=(wert!==null&&!p.fremd)?wert-einst:null,pct=(pnl!==null&&einst>0)?(pnl/einst*100):null,col=pnl===null?'#7a9bb5':(pnl>=0?'#00e57a':'#ff5252');
   return {
     anz:'<td style="padding:5px 6px;text-align:right;color:#dce8f5">'+p.shares+'</td>',
-    einst:'<td style="padding:5px 6px;text-align:right;color:#7a9bb5">'+p.buyPrice.toFixed(2)+'</td>',
+    einst:'<td style="padding:5px 6px;text-align:right;color:#7a9bb5">'+(p.fremd==='gemischt'?'--':p.buyPrice.toFixed(2)+(p.fremd?' '+etfEsc(p.fremd):''))+'</td>',
     wert:'<td style="padding:5px 6px;text-align:right;color:#dce8f5">'+(wert!==null?wert.toLocaleString('de-DE',{maximumFractionDigits:0})+' &euro;':'n/a')+'</td>',
-    pp:'<td style="padding:5px 6px;text-align:right;color:'+col+';font-weight:700">'+(pct!==null?(pct>=0?'+':'')+pct.toFixed(1)+'%':'n/a')+'</td>',
-    pe:'<td class="best-pe" style="padding:5px 6px;text-align:right;color:'+col+'">'+(pnl!==null?(pnl>=0?'+':'')+pnl.toLocaleString('de-DE',{maximumFractionDigits:0})+' &euro;':'n/a')+'</td>',
-    real:bestReal(p.realized),
+    pp:'<td style="padding:5px 6px;text-align:right;color:'+col+';font-weight:700">'+(pct!==null?(pct>=0?'+':'')+pct.toFixed(1)+'%':na)+'</td>',
+    pe:'<td class="best-pe" style="padding:5px 6px;text-align:right;color:'+col+'">'+(pnl!==null?(pnl>=0?'+':'')+pnl.toLocaleString('de-DE',{maximumFractionDigits:0})+' &euro;':na)+'</td>',
+    real:bestReal(p.fremdReal?0:p.realized),
     gew:'<td class="best-gew" style="padding:5px 6px;text-align:right;color:#dce8f5">'+bestGewicht(wert,gesamt)+'</td>'
   };
 }
@@ -7804,7 +7809,7 @@ function lzBestandZeilen(soll){
   for(i=0;i<l.length;i++){
     x=l[i];
     h+=dpSgZeile('dp-kl dp-kl-lz','Laufzeit '+etfEsc(x.t),'Grenze '+LZ_LBL[x.g],x.band===null?'Band unbekannt':etfEsc(x.band),'--',
-      x.ueber?'&#8593; Hinweis: Laufzeit &uuml;ber deiner Grenze (kein Verkaufszwang)':'&#8596; nicht pr&uuml;fbar (Laufzeitband unbekannt)',x.ueber?'hinweis':'');
+      x.ueber?'&#8593; Hinweis: Laufzeit &uuml;ber Deiner Grenze (kein Verkaufszwang)':'&#8596; nicht pr&uuml;fbar (Laufzeitband unbekannt)',x.ueber?'hinweis':'');
   }
   return h;
 }
@@ -7839,60 +7844,90 @@ function dpLzGrenze(soll){
 /* S620 B-10 (Befund 0-8): Referenzpapier Anleihen gegen die Laufzeitgrenze der gespeicherten Orientierung. Ohne Profil, ohne Grenze,
    ohne Papier oder ohne Band: kein Satz (nicht pruefbar ist kein Verstoss). Rein bis auf dpLzGrenze/dpStammBand. */
 function lzJahre(v){ return v==='0'?'keine Anleihen':(v==='gemischt'?'alle Laufzeiten':v+' Jahre'); }
-function lzRefHinweis(soll){
+function lzRefHinweis(soll,imForm){  /* S790 A-1: imForm = steht im Formular selbst, dann ohne Sprung */
   var rp=(soll&&soll.referenz_papier)?soll.referenz_papier.ANLEIHEN:null,lz,b,e,nm;
   if(!rp) return '';
   lz=dpLzGrenze(soll);
   if(!lz.gilt||lz.g===null) return '';
+  if(lz.g==='0'&&soll.klassen_soll&&soll.klassen_soll.ANLEIHEN===0) return '';  /* S790 A-3 (g) */
   b=dpStammBand(rp);
   if(b===null||dpBandOk(b,lz.g)) return '';
   try{ e=etfEintrag(rp); }catch(x){ e=null; }
   nm=(e&&e.name)?e.name:rp;
-  return '<div class="lz-ref-hinweis" style="color:#ffab00;margin-top:4px">Das Referenzpapier '+etfEsc(nm)+' (Laufzeit '+lzJahre(b)+') passt nicht zu Deiner Laufzeitgrenze ('+lzJahre(lz.g)+'). W&auml;hle ein anderes Papier oder &auml;ndere die Grenze. '+ddLink('papiere','Zur Eingabe')+'</div>';
+  return '<div class="lz-ref-hinweis" style="color:#ffab00;margin-top:4px">Das Papier '+etfEsc(nm)+' ('+lzJahre(b)+') passt nicht zu Deiner Laufzeitgrenze ('+lzJahre(lz.g)+'). W&auml;hle ein anderes Papier oder &auml;ndere die Grenze.'+(imForm?'':' '+ddLink('papiere','Zur Eingabe'))+'</div>';
 }
+/* S790 A-3: alle Papiere der Klasse, Anleihen nach der Laufzeitgrenze eingeordnet: g = 'p' passt, 'l' laenger, 'x' Laufzeit unbekannt,
+   null ohne Einordnung (andere Klasse, kein Profil, keine Grenze). Keine Sperre. */
 function dpRefOptionen(k,soll){
-  var l=etfListe(),o=[],i,e,b,lz=(k==='ANLEIHEN')?dpLzGrenze(soll):null;
-  if(k==='CASH') o.push({v:'KONTO',t:'Konto (Verrechnungskonto, Tagesgeld)'});
+  var l=etfListe(),o=[],i,e,b,lz=(k==='ANLEIHEN')?dpLzGrenze(soll):null,ein=!!lz&&lz.gilt&&lz.g!==null;
+  if(k==='CASH') o.push({v:'KONTO',t:'Konto (Verrechnungskonto, Tagesgeld)',g:null});
   for(i=0;i<l.length;i++){
     e=l[i];
     if(!e||e.klasse!==RP_KLASSE[k]||e.rolle==='AUSWEIS') continue;
     b=(k==='ANLEIHEN'||k==='CASH')?dpStammBand(e.symbol):null;
-    if(k==='ANLEIHEN'&&lz.gilt&&!dpBandOk(b,lz.g)) continue;
-    o.push({v:e.symbol,t:e.symbol+' - '+(e.name||e.symbol)+((k==='ANLEIHEN'||k==='CASH')?' ('+(b||'Band unbekannt')+')':'')});
+    o.push({v:e.symbol,t:e.symbol+((k==='ANLEIHEN'||k==='CASH')?' ('+(b||'Laufzeit unbekannt')+')':'')+' - '+(e.name||e.symbol),g:ein?(b===null?'x':(dpBandOk(b,lz.g)?'p':'l')):null});
   }
   return o;
 }
+var RP_GRUPPE=[['p','Passt zu Deiner Laufzeitgrenze'],['l','L\u00e4nger als Deine Grenze'],['x','Laufzeit unbekannt']];
+/* Optionen der Auswahl; v = gespeicherter Wert (selected, Bezug fuer 'nicht gespeichert') */
+function dpRefListe(k,soll,v){
+  var o=dpRefOptionen(k,soll),h='<option value=""'+(v===null?' selected':'')+'>bitte w&auml;hlen</option>',da=false,i,t;
+  function gr(x){ var t='',j; for(j=0;j<o.length;j++) if(o[j].g===x){ if(o[j].v===v) da=true; t+='<option value="'+etfEsc(o[j].v)+'"'+(o[j].v===v?' selected':'')+'>'+etfEsc(o[j].t)+'</option>'; } return t; }
+  h+=gr(null);
+  for(i=0;i<RP_GRUPPE.length;i++){ t=gr(RP_GRUPPE[i][0]); if(t) h+='<optgroup label="'+RP_GRUPPE[i][1]+'">'+t+'</optgroup>'; }
+  if(v!==null&&!da) h+='<option value="'+etfEsc(v)+'" selected>'+etfEsc(v)+' (nicht in der Auswahl)</option>';  /* kein stilles Umschreiben */
+  return h;
+}
+/* S790 A-3 (c): Soll Anleihen ueber 0, aber kein Papier innerhalb der Grenze. Ohne Liste oder ohne Laufzeiten: kein Satz (nicht pruefbar) */
+function dpAnlLeer(soll){
+  var lz=dpLzGrenze(soll),o,i;
+  if(!lz.gilt||lz.g===null||!(soll.klassen_soll.ANLEIHEN>0)) return '';
+  o=dpRefOptionen('ANLEIHEN',soll); if(!o.length) return '';
+  for(i=0;i<o.length;i++) if(o[i].g!=='l') return '';
+  return '<div class="lz-leer-hinweis" style="color:#ffab00;margin-top:4px">Zu Deiner Grenze ('+lzJahre(lz.g)+') gibt es kein Anleihen-Papier. Papiere bis ein Jahr z&auml;hlen zu Cash. W&auml;hle eine '+ddLink('grenze_anl','l&auml;ngere Grenze')+' oder setze Anleihen in der '+ddLink('mischung_anl','Mischung')+' auf 0.</div>';
+}
+function dpAnlHinweise(soll,imForm){ return dpAnlLeer(soll)+lzRefHinweis(soll,imForm); }
+/* S790 A-3 (b): Grenze, Papier oder Soll Anleihen im Formular geaendert -> Liste und Hinweise nach dem Formular, nichts gespeichert, Auswahl bleibt */
+function dpAnlNeu(liste){
+  var s=dpSollLoad(),v=s.referenz_papier.ANLEIHEN,k,e,a;
+  for(k in s.laufzeit_max) if(s.laufzeit_max.hasOwnProperty(k)&&(e=document.getElementById('dp-soll-lz-'+k))) s.laufzeit_max[k]=e.value===''?null:e.value;
+  e=document.getElementById('dp-soll-ks-ANLEIHEN'); a=e?parseFloat(e.value):NaN; if(dpSollZahl(a)) s.klassen_soll.ANLEIHEN=a;
+  e=document.getElementById('dp-soll-rp-ANLEIHEN'); if(!e) return;
+  a=e.value; if(liste){ e.innerHTML=dpRefListe('ANLEIHEN',s,v); e.value=a; }
+  s.referenz_papier.ANLEIHEN=a||null;
+  e=document.getElementById('dp-anl-hinweis'); a=dpAnlHinweise(s,true); if(e){ e.innerHTML=a; e.style.display=a?'block':'none'; }
+}
+/* Aktien haben kein eigenes Feld: meKern nimmt den gehaltenen Welt-ETF, sonst den ersten der Liste */
+function dpKernTxt(){
+  var k; try{ k=meKern(); }catch(e){ k=null; }
+  return (k&&k.sym)?'<div class="dp-rp-kern" style="margin-top:4px">Aktien: Welt-ETF '+etfEsc(k.sym)+(k.kd.nKern>0?', aus Deinem Portfolio.':', der erste der Liste. Du h&auml;ltst noch keinen.')+'</div>':'';
+}
+/* S790 N-2: nur die Grenze der eigenen Anlageorientierung; die Werte der anderen bleiben gespeichert (dpSollFormSave) */
+function dpLzFeld(soll,stil){
+  var lz=dpLzGrenze(soll),v=lz.g,j,h;
+  if(!lz.gilt) return 'Laufzeitgrenze f&uuml;r Anleihen: <span class="dp-lz-ohne">Zuerst das '+ddLink('profil','Profil')+' ausf&uuml;llen.</span>';
+  h='<label style="display:block;min-width:0">Laufzeitgrenze f&uuml;r Anleihen<br><select id="dp-soll-lz-'+lz.o+'" onchange="dpAnlNeu(true)" style="'+stil+'"><option value=""'+(v===null?' selected':'')+'>keine Grenze</option>';
+  for(j=0;j<LZ_REIHE.length;j++){ if(LZ_REIHE[j]==='0-1'&&v!=='0-1') continue; h+='<option value="'+LZ_REIHE[j]+'"'+(LZ_REIHE[j]===v?' selected':'')+'>'+LZ_LBL[LZ_REIHE[j]]+(LZ_REIHE[j]==='0-1'?' (kein Papier m&ouml;glich)':'')+'</option>'; }  /* A-3 (d): 0-1 nur noch, wenn gespeichert */
+  return h+'</select></label><div class="dp-lz-profil" style="font-size:10px;color:#6b7a8a;margin-top:2px">Gilt f&uuml;r Dein Profil '+ME_ORIENT_LBL[LZ_ORIENT[lz.o]]+'.</div>';
+}
 function dpSollKlassenForm(soll){
   var inp='width:64px;background:#0c1420;border:1px solid #1a3050;color:#cfe0f0;font-size:11px;padding:2px 4px;border-radius:4px',
-    sel='background:#0c1420;border:1px solid #1a3050;color:#cfe0f0;font-size:11px;padding:2px 4px;border-radius:4px;width:100%;max-width:280px;box-sizing:border-box',
-    h,i,j,k,o,v,da,lz;
+    sel='background:#0c1420;border:1px solid #1a3050;color:#cfe0f0;font-size:11px;padding:2px 4px;border-radius:4px;width:100%;box-sizing:border-box',
+    h,i,k,o,v;
   h='<div class="dd-t dd-t-mischung"><div class="dp-soll-kl">Anlageklassen (% des Gesamtverm&ouml;gens; Summe 100; Korridor = Soll +/- Band; Rohstoffe 0 = Deckel ohne Band)</div>'
     +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px;margin-top:4px">';
-  for(i=0;i<KL_REIHE.length;i++){ k=KL_REIHE[i]; h+='<label style="display:block;min-width:0">'+KL_LBL[k]+'<br><input type="number" id="dp-soll-ks-'+k+'" min="0" max="100" step="1" value="'+soll.klassen_soll[k]+'" style="'+inp+'"> %</label>'; }
+  for(i=0;i<KL_REIHE.length;i++){ k=KL_REIHE[i]; h+='<label style="display:block;min-width:0">'+KL_LBL[k]+'<br><input type="number" id="dp-soll-ks-'+k+'"'+(k==='ANLEIHEN'?' oninput="dpAnlNeu()"':'')+' min="0" max="100" step="1" value="'+soll.klassen_soll[k]+'" style="'+inp+'"> %</label>'; }
   h+='<label style="display:block;min-width:0">BTC-Deckel<br><input type="number" id="dp-soll-btc_max" min="0" max="100" step="1" value="'+soll.btc_max+'" style="'+inp+'"> %</label></div></div>';
-  h+='<div class="dd-t dd-t-papiere"><div>Referenzpapier je Klasse (Aktien: Kern-ETF wie gespeichert)</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px;margin-top:4px">';
+  h+='<div class="dd-t dd-t-papiere">'+dpKernTxt()+'<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:4px">';
   for(k in DEPOT_SOLL_STD.referenz_papier){
     if(!DEPOT_SOLL_STD.referenz_papier.hasOwnProperty(k)) continue;
-    o=dpRefOptionen(k,soll); v=soll.referenz_papier[k]; da=false;
-    h+='<label style="display:block;min-width:0">'+KL_LBL[k]+'<br><select id="dp-soll-rp-'+k+'" style="'+sel+'"><option value=""'+(v===null?' selected':'')+'>kein Referenzpapier gew&auml;hlt</option>';
-    for(j=0;j<o.length;j++){ if(o[j].v===v) da=true; h+='<option value="'+etfEsc(o[j].v)+'"'+(o[j].v===v?' selected':'')+'>'+etfEsc(o[j].t)+'</option>'; }
-    if(v!==null&&!da) h+='<option value="'+etfEsc(v)+'" selected>'+etfEsc(v)+' (nicht in der Auswahl)</option>';  /* kein stilles Umschreiben */
-    h+='</select></label>';
+    v=soll.referenz_papier[k];
+    h+='<label style="display:block;min-width:0">'+KL_LBL[k]+'<br><select id="dp-soll-rp-'+k+'"'+(k==='ANLEIHEN'?' onchange="dpAnlNeu()"':'')+' style="'+sel+'">'+dpRefListe(k,soll,v)+'</select></label>';
+    if(k==='ANLEIHEN'){ o=dpAnlHinweise(soll,true); h+='<div id="dp-lz-feld">'+dpLzFeld(soll,sel)+'</div><div id="dp-anl-hinweis" style="display:'+(o?'block':'none')+'">'+o+'</div>'; }  /* S620 B-10, S790 A-3 */
   }
-  lz=dpLzGrenze(soll);
-  h+='</div><div class="dp-soll-lz-hinweis" style="margin-top:4px;color:#6b7a8a">'+(lz.gilt
-    ?'Anleihen: angezeigt sind ETF mit Laufzeitband innerhalb der Grenze '+(lz.g===null?'(keine Grenze)':LZ_LBL[lz.g])+' ('+ME_ORIENT_LBL[LZ_ORIENT[lz.o]]+'); ohne Band nur ohne Grenze; &bdquo;gemischt&ldquo; z&auml;hlt als 7+.'
-    :'Anleihen: Anlageorientierung nicht erfasst, alle Anleihen-ETF angezeigt.')+'</div>';
-  h+=lzRefHinweis(soll);  /* S620 B-10 */
-  h+='<div style="margin-top:8px">Laufzeitgrenze Anleihen je Anlageorientierung (leer = keine Grenze)</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;margin-top:4px">';
-  for(k in DEPOT_SOLL_STD.laufzeit_max){
-    if(!DEPOT_SOLL_STD.laufzeit_max.hasOwnProperty(k)) continue;
-    v=soll.laufzeit_max[k];
-    h+='<label style="display:block;min-width:0">'+ME_ORIENT_LBL[LZ_ORIENT[k]]+'<br><select id="dp-soll-lz-'+k+'" style="'+sel+'"><option value=""'+(v===null?' selected':'')+'>leer (keine Grenze)</option>';
-    for(j=0;j<LZ_REIHE.length;j++) h+='<option value="'+LZ_REIHE[j]+'"'+(LZ_REIHE[j]===v?' selected':'')+'>'+LZ_LBL[LZ_REIHE[j]]+'</option>';
-    h+='</select></label>';
-  }
-  return h+'</div></div>';
+  h+='</div><div class="dp-soll-lz-hinweis" style="margin-top:4px;color:#6b7a8a">Laufzeit in Klammern. &bdquo;gemischt&ldquo; hei&szlig;t alle Laufzeiten.</div>';
+  return h+'</div>';
 }
 
 function dpSollFormSave(){
@@ -7917,7 +7952,7 @@ function dpSollFormSave(){
   o.referenz_papier={};
   for(f in DEPOT_SOLL_STD.referenz_papier) if(DEPOT_SOLL_STD.referenz_papier.hasOwnProperty(f)){ el=document.getElementById('dp-soll-rp-'+f); o.referenz_papier[f]=(el&&el.value)?el.value:null; }
   o.laufzeit_max={};
-  for(f in DEPOT_SOLL_STD.laufzeit_max) if(DEPOT_SOLL_STD.laufzeit_max.hasOwnProperty(f)){ el=document.getElementById('dp-soll-lz-'+f); o.laufzeit_max[f]=(el&&el.value!=='')?el.value:null; }
+  for(f in DEPOT_SOLL_STD.laufzeit_max) if(DEPOT_SOLL_STD.laufzeit_max.hasOwnProperty(f)){ el=document.getElementById('dp-soll-lz-'+f); o.laufzeit_max[f]=el?(el.value!==''?el.value:null):alt.laufzeit_max[f]; }  /* S790 N-2: ohne Feld wie gespeichert */
   fe=dpSollValid(o);
   if(fe){ if(msg) msg.textContent=fe; return; }
   if(!dpSollSave(o)){ if(msg) msg.textContent='Speichern fehlgeschlagen'; return; }
@@ -8230,7 +8265,7 @@ function dpSollForm(soll){
     +'<button type="button" id="dp-soll-save" onclick="dpSollFormSave()" style="background:rgba(0,200,240,.1);border:1px solid rgba(0,200,240,.3);color:#00c8f0;font-size:10px;padding:4px 10px;border-radius:6px;cursor:pointer">Speichern</button> '
     +'<span id="dp-soll-msg" style="color:#cfe0f0"></span><div id="dd-soll-auch" class="dd-auch"></div></div>'
     +'<div class="dp-soll-stand" style="margin-top:4px;color:#5a6875">'
-    +(soll.stand?'Gespeichert am '+k1Datum(soll.stand)+' (dieser Browser; Export/Import tr&auml;gt das Soll)':'Standardwerte, nicht gespeichert')
+    +(soll.stand?'Gespeichert am '+k1Datum(soll.stand)+'. Nur auf diesem Ger&auml;t; die Sicherung nimmt es mit.':'Standardwerte, nicht gespeichert')
     +'</div></div>';
   return h;
 }
@@ -8315,7 +8350,7 @@ function dpRenderTxLog(){
     out += '<td style="padding:4px 5px;text-align:center;color:'+typC+';font-family:monospace;font-size:10px;font-weight:700">'+(tx.typ||'?')+'</td>';
     out += '<td style="padding:4px 5px;color:#00c8f0;font-family:monospace;font-weight:700">'+(tx.t||'?')+'</td>';
     out += '<td style="padding:4px 5px;text-align:right;color:#dce8f5">'+(typeof tx.n==='number'?tx.n:'--')+'</td>';
-    out += '<td style="padding:4px 5px;text-align:right;color:#dce8f5">'+(typeof tx.px==='number'?tx.px.toFixed(2):'--')+'</td>';
+    out += '<td style="padding:4px 5px;text-align:right;color:#dce8f5">'+(typeof tx.px==='number'?tx.px.toFixed(2)+(txFremd(tx)?' '+etfEsc(tx.cur):''):'--')+'</td>';
     out += '<td style="padding:4px 5px;text-align:center;color:#7a9bb5;font-size:10px">'+txSigAnzeige(tx)+'</td>';
     out += '<td class="dp-tx-herkunft" style="padding:4px 5px;text-align:center;color:#7a9bb5;font-size:10px">'+buchHerkunftAnzeige(tx)+'</td>';
     out += '<td style="padding:4px 5px;color:var(--mut);font-size:10px">'+(tx.note||'')+'</td>';
@@ -8377,9 +8412,9 @@ var ME_BREMSE_TXT='Steiler Anstieg: gesperrt. Solche Aktien lagen im ersten Jahr
 var ME_JAHR1={stand:'2027-01-01',skript:'s787_jahre.py',titel:41,sonst:25,tief:30,ende:9,kaeufe:422,kauftage:259};  /* S787: nach Kosten (120 bp); ME_JAHR1 und ME_JAHR2 aus einem Lauf, debugs\v313_S787_work\s787_jahre.py; vor Kosten 39/23/29/8 */
 var ME_RISIKO_TXT='Steiler Anstieg: gesperrt. Solche Aktien lagen im ersten Jahr \u00f6fter tief im Minus: bei '+ME_JAHR1.titel+' von 100 K\u00e4ufen zeitweise um 25 % oder mehr, sonst bei '+ME_JAHR1.sonst+' (R\u00fcckblick nach Kosten, heutige Aktien).';
 var ME_RISIKO_BR_TXT='Die Branche ist steil gestiegen: gesperrt. Das ist Vorsicht; f\u00fcr ein Urteil gibt es zu wenige F\u00e4lle.';
-var ME_PROFIL_TXT={rendite:'Anlageorientierung: Rendite-max. Sie zeigt die Obergrenze des riskanten Teils. Liegt der riskante Teil \u00fcber der Obergrenze, sperrt sie K\u00e4ufe im riskanten Teil (Tausch bleibt m\u00f6glich); Schritt 0 vergleicht die Anlageklassen mit deinem Soll.',
-  ausgewogen:'Anlageorientierung: Ausgewogen. Sie zeigt die Obergrenze des riskanten Teils. Liegt der riskante Teil \u00fcber der Obergrenze, sperrt sie K\u00e4ufe im riskanten Teil (Tausch bleibt m\u00f6glich); Schritt 0 vergleicht die Anlageklassen mit deinem Soll.',
-  kapital:'Anlageorientierung: Kapitalerhalt. Sie zeigt die Obergrenze des riskanten Teils. Liegt der riskante Teil \u00fcber der Obergrenze, sperrt sie K\u00e4ufe im riskanten Teil (Tausch bleibt m\u00f6glich); Schritt 0 vergleicht die Anlageklassen mit deinem Soll.',
+var ME_PROFIL_TXT={rendite:'Anlageorientierung: Rendite-max. Sie zeigt die Obergrenze des riskanten Teils. Liegt der riskante Teil \u00fcber der Obergrenze, sperrt sie K\u00e4ufe im riskanten Teil (Tausch bleibt m\u00f6glich); Schritt 0 vergleicht die Anlageklassen mit Deinem Soll.',
+  ausgewogen:'Anlageorientierung: Ausgewogen. Sie zeigt die Obergrenze des riskanten Teils. Liegt der riskante Teil \u00fcber der Obergrenze, sperrt sie K\u00e4ufe im riskanten Teil (Tausch bleibt m\u00f6glich); Schritt 0 vergleicht die Anlageklassen mit Deinem Soll.',
+  kapital:'Anlageorientierung: Kapitalerhalt. Sie zeigt die Obergrenze des riskanten Teils. Liegt der riskante Teil \u00fcber der Obergrenze, sperrt sie K\u00e4ufe im riskanten Teil (Tausch bleibt m\u00f6glich); Schritt 0 vergleicht die Anlageklassen mit Deinem Soll.',
   keins:'Anlageorientierung nicht erfasst. Du kannst sie im Profil festlegen.'};  /* S593 A-6: Zeile Profil je Orientierung; <h>/<n> aus dem Soll, geleert: (Regel aus) */
 var ME_RISIKO_GRENZE={kapital:20,ausgewogen:40,rendite:90};  /* S593 A-5: Obergrenze riskanter Teil je Orientierung (2.0b); S612: Rendite-max nach Variante A/B ueber meRisikoGrenze */
 var ME_RISKANT_ZUSATZ='Variante B erst mit dem Profil aus vier Fragen';
@@ -9333,7 +9368,7 @@ function mePruefKern(){
     zul=meZul(L0,roh,soll,o,true);
     var g=rang12m(p.t),e=(w===null)?null:meEntlastung(L0,roh,soll,o,w);
     var x={t:p.t,name:p.name||p.t,pruef:f.pruef,quelle:f.quelle,buy:f.buy,zul:zul,zulOk:zul.zone!=='gesperrt',r:g?g.r:null,n:g?g.n:null,w:w,op:o,ent:e,
-      anteil:(w!==null&&roh.E>0)?w/roh.E*100:null,gewinn:cp===null?null:(cp-p.buyPrice)*p.shares,shares:p.shares,cp:cp,
+      anteil:(w!==null&&roh.E>0)?w/roh.E*100:null,gewinn:(cp===null||p.fremd)?null:(cp-p.buyPrice)*p.shares,fr:!!p.fremd||p.fremdReal,shares:p.shares,cp:cp,  /* S790 F-4 */
       liste:li,start:st,real:(typeof p.realized==='number'&&isFinite(p.realized))?p.realized:0,nm:meAnzName(p),uebd:ub,r2:r2,vorgezogen:f.quelle==='vorgezogen'};  /* S646 */  /* S620 B-2/B-4; S645 uebd */
     x.status=(li==='a')?((f.buy&&x.zulOk&&!x.vorgezogen)?'halten':'kandidat'):'altbestand';  /* S646: vorgezogen nie 'haelt (Regel)' */  /* S620: Liste b ohne Verkaufsaussage */
     if(f.quelle==='tausch'){ x.status='tausch'; x.naechst=dpPruefNaechst(st,heute)||null; tausch.push(x); continue; }  /* S702: eigene Liste, c.faellig unveraendert */
@@ -9731,16 +9766,16 @@ function ausFeld(id){
   return (isFinite(v)&&v>=0)?{ok:true,v:v}:{ok:false,v:null};
 }
 function ausRender(msg){
-  var el=document.getElementById('best-aus-body'),c=gvLs(CASH_KEY)||{},a=gvLs(AUS_KEY)||{},h,i,f,st,
+  var el=document.getElementById('best-aus-body'),c=gvLs(CASH_KEY)||{},a=gvLs(AUS_KEY)||{},h,i,f,
     inp='width:100%;box-sizing:border-box;background:#0a1628;border:1px solid #1a3050;border-radius:6px;padding:7px 9px;color:#dce8f5;font-size:13px;font-family:monospace',
     lb='font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:3px';
   if(!el) return;
   function feld(id,lbl,v){ return '<div><div style="'+lb+'">'+lbl+'</div><input id="'+id+'" type="number" min="0" step="100" placeholder="leer = nicht erfasst" value="'+(gvBetrag(v)===null?'':v)+'" style="'+inp+'"></div>'; }
-  st=(typeof a.stand==='string')?a.stand:((typeof c.stand==='string')?c.stand:dpHeute());
-  h='<div class="dd-t dd-t-bargeld"><div style="margin-bottom:8px">'+ME_EIN.ci4ah+' Leeres Feld = nicht erfasst.</div>'+feld('best-aus-cash','BARGELD (EUR)',c.betrag).replace('<input ','<input oninput="ausHeute()" ')+'</div>';
+  function stand(id,o){ return '<div style="margin:8px 0"><div style="'+lb+'">STAND</div><input id="'+id+'" type="date" oninput="this.setAttribute(\'data-hand\',1)" value="'+etfEsc(typeof o.stand==='string'?o.stand:dpHeute())+'" style="'+inp+'"></div>'; }  /* S790 B-1: je Teil ein Stand */
+  h='<div class="dd-t dd-t-bargeld"><div style="margin-bottom:8px">'+ME_EIN.ci4ah+' Leeres Feld = nicht erfasst.</div>'+feld('best-aus-cash','BARGELD (EUR)',c.betrag).replace('<input ','<input oninput="ausHeute(\'bargeld\')" ')+stand('best-aus-stand-cash',c)+'</div>';
   h+='<div class="dd-t dd-t-ausserhalb"><div style="margin-bottom:8px">Verm&ouml;gen au&szlig;erhalb des Depots, zum Beispiel physisches Gold. Trage nur ein, was nicht im Portfolio steht. Leeres Feld = nicht erfasst. Die Betr&auml;ge z&auml;hlen in die Anlageklassen und ins Gesamtverm&ouml;gen.</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">';
-  for(i=0;i<AUS_FELDER.length;i++){ f=AUS_FELDER[i]; h+=feld('best-aus-'+f,AUS_LBL[f]+' (EUR)'+(f==='anleihen'?'. Laufzeit \u00fcber 1 Jahr.':''),a[f]); }
-  h+='</div></div><div style="margin:8px 0"><div style="'+lb+'">STAND</div><input id="best-aus-stand" type="date" oninput="this.setAttribute(\'data-hand\',1)" value="'+etfEsc(st)+'" style="'+inp+'"></div>';
+  for(i=0;i<AUS_FELDER.length;i++){ f=AUS_FELDER[i]; h+=feld('best-aus-'+f,AUS_LBL[f]+' (EUR)'+(f==='anleihen'?'. Laufzeit \u00fcber 1 Jahr.':''),a[f]).replace('<input ','<input oninput="ausHeute(\'ausserhalb\')" '); }
+  h+='</div>'+stand('best-aus-stand',a)+'</div>';
   h+='<div class="dd-t dd-t-ausserhalb">'+ausAbgleich()+'</div>';
   h+='<button type="button" id="best-aus-save" onclick="ausSpeichern()" style="width:100%;background:#2d7dd2;border:none;color:#fff;font-size:12px;font-weight:700;padding:9px;border-radius:8px;cursor:pointer">Speichern</button>';
   h+='<div id="best-aus-msg" style="font-size:11px;color:#ffab00;margin-top:6px">'+(msg||'')+'</div><div id="dd-aus-auch" class="dd-auch"></div>';
@@ -9760,16 +9795,22 @@ function ausAbgleich(){
   h+='<div class="best-aus-gesamt" style="color:#dce8f5">Gesamtverm&ouml;gen '+bestEur(gvGesamt())+' (wie Kachel GESAMTDEPOT)</div></div>';
   return h;
 }
-/* S787: neuer Betrag -> Stand heute, bis der Nutzer den Stand selbst setzt */
-function ausHeute(){ var c=document.getElementById('best-aus-cash'),s=document.getElementById('best-aus-stand'); if(c&&s&&!s.getAttribute('data-hand')) s.value=(c.value!==c.defaultValue)?dpHeute():s.defaultValue; }
+/* S787: neuer Betrag -> Stand heute, bis der Nutzer den Stand selbst setzt; S790 B-1: je Teil */
+function ausHeute(k){
+  var c=(k==='bargeld'),s=document.getElementById(c?'best-aus-stand-cash':'best-aus-stand'),l=c?['cash']:AUS_FELDER,i,e,neu=false;
+  if(!s||s.getAttribute('data-hand')) return;
+  for(i=0;i<l.length;i++){ e=document.getElementById('best-aus-'+l[i]); if(e&&e.value!==e.defaultValue) neu=true; }
+  s.value=neu?dpHeute():s.defaultValue;
+}
+function ausTag(id){ var v=(document.getElementById(id)||{}).value; return /^\d{4}-\d{2}-\d{2}$/.test(v||'')?v:dpHeute(); }
+/* S790 B-1: gespeichert wird der Teil des offenen Punkts, der andere nur, wenn er geaendert wurde (ohne offenen Punkt beide) */
 function ausSpeichern(){
-  var c=ausFeld('best-aus-cash'),o={},i,f,x,st,alt=gvLs(AUS_KEY)||{},ok;
-  if(!c.ok){ ausMsg('Bargeld: keine Zahl ab 0. Nichts gespeichert.'); return false; }
-  for(i=0;i<AUS_FELDER.length;i++){ f=AUS_FELDER[i]; x=ausFeld('best-aus-'+f); if(!x.ok){ ausMsg(AUS_LBL[f]+': keine Zahl ab 0. Nichts gespeichert.'); return false; } o[f]=x.v; }
-  st=(document.getElementById('best-aus-stand')||{}).value;
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(st||'')) st=dpHeute();
-  o.stand=st; o.uebernommen=(typeof alt.uebernommen==='string')?alt.uebernommen:null;
-  ok=gvSchreiben(CASH_KEY,{betrag:c.v,stand:st})&&gvSchreiben(AUS_KEY,o);
+  var b=document.getElementById('best-aus-body'),t=b?b.getAttribute('data-teil'):null,mB=t!=='ausserhalb'||ddUngesp('bargeld'),mA=t!=='bargeld'||ddUngesp('ausserhalb'),
+    c=ausFeld('best-aus-cash'),o={},i,f,x,alt=gvLs(AUS_KEY)||{},ok;
+  if(mB&&!c.ok){ ausMsg('Bargeld: keine Zahl ab 0. Nichts gespeichert.'); return false; }
+  for(i=0;mA&&i<AUS_FELDER.length;i++){ f=AUS_FELDER[i]; x=ausFeld('best-aus-'+f); if(!x.ok){ ausMsg(AUS_LBL[f]+': keine Zahl ab 0. Nichts gespeichert.'); return false; } o[f]=x.v; }
+  o.stand=ausTag('best-aus-stand'); o.uebernommen=(typeof alt.uebernommen==='string')?alt.uebernommen:null;
+  ok=(!mB||gvSchreiben(CASH_KEY,{betrag:c.v,stand:ausTag('best-aus-stand-cash')}))&&(!mA||gvSchreiben(AUS_KEY,o));
   bestRender(); try{ meRender(); }catch(e){}
   ausRender(ok?'Gespeichert und zur\u00fcckgelesen.':'Speichern fehlgeschlagen.');
   return ok;
@@ -10220,7 +10261,7 @@ function meKaufEcht(prot,t){ var m=(prot&&prot.kaufdatum_echt&&typeof prot.kaufd
 function meVerlaufHtml(c,x,ohneEingabe){  /* S621: ohneEingabe = Tab Bestand (Kaufdatum-Feld nur im Tab Monat) */
   var u=meUniTicker(x.t),r=warnRec(u===null?x.t:u),ech=meKaufEcht(c.prot,x.t),z=[],h,i,unb=dpKaufUnbekannt(x.start);
   z.push(['Kauf',unb?(ech?dpDatumTxt(ech)+' (Deine Angabe)':'Kaufdatum unbekannt'):(x.start?dpDatumTxt(x.start):'--')]);
-  z.push(['Gewinn mit diesem Titel (alle K&auml;ufe und Verk&auml;ufe)',  /* S620 HALT 1 Textregel (2) */x.gewinn===null?'--':bestEur(x.gewinn+x.real)+(x.real?' (davon realisiert '+bestEur(x.real)+')':'')]);
+  z.push(['Gewinn mit diesem Titel (alle K&auml;ufe und Verk&auml;ufe)',  /* S620 HALT 1 Textregel (2) */x.fr?'-- (Buchung in anderer W&auml;hrung)':x.gewinn===null?'--':bestEur(x.gewinn+x.real)+(x.real?' (davon realisiert '+bestEur(x.real)+')':'')]);
   z.push(['Rendite 12 Monate',(r&&meZahl(r.mom12m_ret))?meVbPct(r.mom12m_ret):'--']);
   z.push(['Abstand zum Hoch (12 Monate)',  /* S621 HALT 0 Chat-Befund (3): Fenster in der Beschriftung */(r&&meZahl(r.ueb_abstand))?((r.ueb_abstand<=0?'am Hoch':meVbPct(-100*r.ueb_abstand))+((typeof r.ueb_hoch_datum==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.ueb_hoch_datum))?' (Hoch am '+dpDatumTxt(r.ueb_hoch_datum)+')':'')):'--']);
   z.push(['Lage zur 200-Tage-Linie',(r&&r.above200===true)?'dar&uuml;ber':((r&&r.above200===false)?'darunter':'--')]);
@@ -10437,11 +10478,11 @@ function vbInhalt(t,start,nur){
   if(VB.st!==2||!VB.d) return '<div class="vb-fehl" style="'+VB_TXT+'">Verlauf nicht verf&uuml;gbar.</div>';
   var e=vbEintrag(t);
   if(!e) return '<div class="vb-fehl" style="'+VB_TXT+'">Kein Verlauf f&uuml;r diesen Titel (nicht im Universum).</div>';
-  var me=VB.d.meta.monatsenden,n=me.length,da=me.concat([e.ht]),pos=vbPos(t,da),kw=e.kw||{},h,i,z,s='padding:2px 5px;text-align:right;white-space:nowrap',th,rows=[],dv=[],ne=0,y,eo=vbEinst(t);
+  var me=VB.d.meta.monatsenden,n=me.length,da=me.concat([e.ht]),pos=vbPos(t,da),kw=e.kw||{},h,i,z,s='padding:2px 5px;text-align:right;white-space:nowrap',th,rows=[],dv=[],ne=0,y,eo=vbEinst(t),fw=!!pos&&pos.tx.some(function(x){ return !!x.cur&&x.cur!=='EUR'; });  /* S790 B-3: Einstand in anderer Waehrung, kein Gewinn in EUR rechenbar */
   h='<div class="vb-blatt" style="font-size:10px;color:#cfe0f0;margin:4px 0 2px 8px">';
   h+='<canvas class="vb-bild" data-t="'+etfEsc(t)+'" data-start="'+etfEsc(start||'')+'" style="display:block;width:100%;height:160px;border-radius:6px"></canvas><div class="vb-tip" style="color:#dce8f5"></div>';
   for(i=0;pos&&i<da.length;i++) if(pos.z[i]&&pos.z[i].n>0&&typeof e.k[i]==='number') ne++;
-  h+='<div class="vb-leg" style="color:#9fb0c0;margin:2px 0 4px 0">'+vbzLegende(vbPunkte(t,vbzReihe(e,me)),eo&&ne>1)+'</div>'+((ne&&!eo)?'<div class="vb-einst" style="color:#9fb0c0;margin:0 0 4px 0">Einstand nicht gezeigt: anderes Papier oder andere W&auml;hrung.</div>':'');  /* S785: nur, was im Bild vorkommt */
+  h+='<div class="vb-leg" style="color:#9fb0c0;margin:2px 0 4px 0">'+vbzLegende(vbPunkte(t,vbzReihe(e,me)),eo&&ne>1)+'</div>'+((ne&&!eo)?'<div class="vb-einst" style="color:#9fb0c0;margin:0 0 4px 0">Einstand nicht gezeigt: anderes Papier oder andere W&auml;hrung.'+(fw&&!nur?' Gewinn nicht gerechnet: Buchung in anderer W&auml;hrung.':'')+'</div>':'');  /* S785: nur, was im Bild vorkommt */
   if(nur) return h+'</div>';
   th=['Stichtag','Kurs EUR','Abstand zum Hoch (seit Reihenbeginn)','200-Tage-Linie (eigene Rechnung)','Rendite 12 Monate'].concat(pos?['Wert Position','Gewinn mit diesem Titel']:[]);  /* S621 HALT 1 T-2 */
   for(i=0;i<n;i++){ y=me[i].substring(5,7); if(y==='03'||y==='06'||y==='09'||y==='12') rows.push(i); }
@@ -10452,8 +10493,8 @@ function vbInhalt(t,start,nur){
   for(z=0;z<rows.length;z++){
     i=rows[z];
     var p=pos?pos.z[i]:null,k=e.k[i],wt='--',gw='--';
-    if(p&&p.n>0&&typeof k==='number'){ wt=bestEur(p.n*k); gw=bestEur(p.n*(k-p.ein)+p.real); }
-    else if(p&&!(p.n>0)&&p.real){ gw=bestEur(p.real); }
+    if(p&&p.n>0&&typeof k==='number'){ wt=bestEur(p.n*k); gw=fw?'--':bestEur(p.n*(k-p.ein)+p.real); }
+    else if(p&&!(p.n>0)&&p.real&&!fw){ gw=bestEur(p.real); }
     h+='<tr class="vb-z" data-d="'+da[i]+'" style="border-top:1px solid #1f2933"><td class="vb-st" style="padding:2px 5px;white-space:nowrap;background:#0c1420">'+(i===n?'letzter Schluss '+dpDatumTxt(e.ht):dpDatumTxt(da[i]))+'</td>'
       +'<td style="'+s+'">'+vbZahl(k,2)+'</td><td style="'+s+'">'+vbPct(e.h[i])+'</td><td style="'+s+'">'+vbPct(e.m[i])+'</td><td style="'+s+'">'+vbPct(e.r[i])+'</td>'
       +(pos?'<td style="'+s+'">'+wt+'</td><td style="'+s+'">'+gw+'</td>':'')+'</tr>';
@@ -10508,7 +10549,7 @@ function dpVbRender(ord,zk,prot){
 }
 function dpVbEintrag(p,zk,prot,cp){
   var st=(zk&&zk.start&&zk.start.hasOwnProperty(p.t))?zk.start[p.t]:(p.buyDate||''),q='\''+p.t+'\'';
-  var x={t:p.t,start:st,gewinn:cp===null?null:(cp-p.buyPrice)*p.shares,real:(typeof p.realized==='number'&&isFinite(p.realized))?p.realized:0};
+  var x={t:p.t,start:st,gewinn:(cp===null||p.fremd)?null:(cp-p.buyPrice)*p.shares,fr:!!p.fremd||p.fremdReal,real:(typeof p.realized==='number'&&isFinite(p.realized))?p.realized:0};
   return '<details class="dp-vbl" data-t="'+etfEsc(p.t)+'"'+(DP_VB_AUF[p.t]?' open':'')+' ontoggle="dpVbToggle('+q+',this)" style="border-top:1px solid #1a2a3a;padding:4px 0">'
     +'<summary style="cursor:pointer;color:#9fb0c0;font-size:10px"><span style="color:#00c8f0;font-weight:700;font-family:monospace">'+etfEsc(p.t)+'</span> '+etfEsc(p.name||p.t)+' &middot; <span class="dp-vb-k">'+ME_VB_KOPF+'</span></summary>'
     +meVerlaufHtml({prot:prot},x,true)+'</details>';
@@ -11352,7 +11393,7 @@ var GT_AKT=1,ME_VON=null;
 var ME_TAB_NAME={1:'zu Aktien',2:'zum Portfolio',3:'zum Monatsentscheid',4:'zu Sektoren',5:'zur Hilfe',6:'zu Deine Daten'};
 var DD_PUNKT=['bargeld','buchung','sicherung','profil','mischung','papiere','ausserhalb','steuer','betrag','grenzen','ersatz','verlauf'];
 var DD_FORM={bargeld:'best-aus-body',ausserhalb:'best-aus-body',mischung:'dp-soll-form',papiere:'dp-soll-form',steuer:'dp-soll-form',grenzen:'dp-soll-form'};
-var DD_OFFEN=null,DD_SOLL_RAW,DD_AUS_RAW;
+var DD_OFFEN=null,DD_SOLL_RAW,DD_SOLL_O,DD_AUS_RAW;
 /* C-5: EINE Sprungtabelle. tab = Index goTab, punkt = Punkt in p10, auf = details, feld = Id fuer Fokus */
 var ME_ZIEL={
   aktien:{tab:1,feld:'wl-search'},portfolio:{tab:2,feld:'dp-summary'},monat:{tab:3,feld:'me-ans-leiste'},sektoren:{tab:4,feld:'sektoren-content'},daten:{tab:6,feld:'dd-kopf'},
@@ -11364,7 +11405,8 @@ var ME_ZIEL={
   sicherung:{tab:6,punkt:'sicherung',feld:'best-paket-btn'},
   profil:{tab:6,overlay:true,feld:'dd-k-profil'},
   mischung:{tab:6,punkt:'mischung',feld:'dp-soll-ks-AKTIEN'},
-  papiere:{tab:6,punkt:'papiere',feld:'dp-soll-rp-ANLEIHEN'},
+  papiere:{tab:6,punkt:'papiere',feld:function(){ return 'dp-soll-rp-'+(ddPapFehlt()[0]||'ANLEIHEN'); }},  /* S790 A-2: erste fehlende Anlageart */
+  grenze_anl:{tab:6,punkt:'papiere',feld:function(){ return 'dp-soll-lz-'+(dpLzGrenze(dpSollLoad()).o||'AUSGEWOGEN'); }},mischung_anl:{tab:6,punkt:'mischung',feld:'dp-soll-ks-ANLEIHEN'},
   papier_ANLEIHEN:{tab:6,punkt:'papiere',feld:'dp-soll-rp-ANLEIHEN'},papier_GOLD:{tab:6,punkt:'papiere',feld:'dp-soll-rp-GOLD'},
   papier_BTC:{tab:6,punkt:'papiere',feld:'dp-soll-rp-BTC'},papier_CASH:{tab:6,punkt:'papiere',feld:'dp-soll-rp-CASH'},
   ausserhalb:{tab:6,punkt:'ausserhalb',feld:'best-aus-gold'},
@@ -11399,7 +11441,7 @@ function meFokus(e){
   try{ e.scrollIntoView({block:'center'}); }catch(x){ try{ e.scrollIntoView(); }catch(x2){} }
   try{ e.focus({preventScroll:true}); }catch(x3){ try{ e.focus(); }catch(x4){} }
 }
-function ddLink(k,t){ return '<a href="#" class="dd-link" data-ziel="'+k+'" onclick="meZiel(\''+k+'\');return false" style="color:#00c8f0">'+t+'</a>'; }
+function ddLink(k,t,f){ return '<a href="#" class="dd-link" data-ziel="'+k+'" onclick="meZiel(\''+k+'\');return false" style="color:'+(f||'#00c8f0')+'">'+t+'</a>'; }
 
 /* ---- Zurueck zu dem Tab, aus dem man kam ---- */
 function meZurueckLeiste(von,y){
@@ -11415,6 +11457,7 @@ function meZurueckWeg(){ var b=document.getElementById('me-zurueck'); if(b) b.st
 /* ---- Stand je Punkt. Rein lesend. {t Text, f fehlt} ---- */
 function ddDatum(s){ return dpDatumTxt(String(s).substring(0,10)); }
 function ddLeer(){ return DEPOT_POSITIONS.length+ETF_POSITIONS.length===0; }
+function ddPapFehlt(){ var s=dpSollLoad(),a=[],j; for(j in s.referenz_papier) if(s.referenz_papier.hasOwnProperty(j)&&!s.referenz_papier[j]&&s.klassen_soll[j]>0) a.push(j); return a; }  /* S790 A-2 */
 function ddStand(k){
   var st=meCiStand(),q=gvQuelle(),s=dpSollLoad(),r,i,j,p,a,n,ausDa;
   if(k==='bargeld') return (q.cash!==null&&q.cashStand)?{t:bestEur(q.cash)+', '+ddDatum(q.cashStand),f:ddLeer()&&!(q.cash>0)}:{t:'fehlt',f:true};
@@ -11424,8 +11467,8 @@ function ddStand(k){
   if(k==='mischung'){ if(!st[2]) return {t:'fehlt, es gelten Startwerte',f:true}; a=[]; for(i=0;i<KL_REIHE.length;i++) if(s.klassen_soll[KL_REIHE[i]]>0) a.push(KL_LBL[KL_REIHE[i]].replace('/Geldmarkt','')+' '+s.klassen_soll[KL_REIHE[i]]); return {t:a.join(', ')+' %',f:false}; }
   if(k==='papiere'){
     if(!st[3]) return {t:'fehlt, es gelten Startwerte',f:true};
-    a=[]; n=0; for(j in s.referenz_papier) if(s.referenz_papier.hasOwnProperty(j)){ if(s.referenz_papier[j]) n++; else if(s.klassen_soll[j]>0) a.push(KL_LBL[j]); }
-    return {t:a.length?'kein Papier f\u00fcr '+a.join(', '):n+' gew\u00e4hlt',f:a.length>0};
+    a=ddPapFehlt(); n=0; for(j in s.referenz_papier) if(s.referenz_papier.hasOwnProperty(j)&&s.referenz_papier[j]) n++;
+    return {t:a.length?'kein Papier f\u00fcr '+a.map(function(x){ return KL_LBL[x]; }).join(', '):n+' gew\u00e4hlt',f:a.length>0,l:a};
   }
   if(k==='ausserhalb'){ ausDa=(q.quelle==='alt'||!!gvLs(AUS_KEY)); if(!ausDa) return {t:'keine eingetragen',f:false}; if(!(q.da&&q.stand)) return {t:'fehlt',f:true}; n=(q.aus.gold||0)+(q.aus.anleihen||0)+(q.aus.rohstoffe||0)+(q.aus.sonstiges||0); return {t:(n>0?bestEur(n):'keine eingetragen')+', '+ddDatum(q.stand),f:false}; }
   if(k==='steuer'){ a=dpFreiRest(s,dpHeute().substring(0,4)); return {t:'Kirchensteuer '+(s.kirchensteuer?s.kirchensteuer+' %':'keine')+', Freibetrag '+(a.alt?'aus '+a.alt+', bitte erneuern':a.eur+' EUR')+', '+String(s.gebuehr_order).replace('.',',')+' EUR je Order',f:false,w:!!a.alt}; }
@@ -11451,17 +11494,32 @@ function ddUngesp(k){
   if(!f) return false;
   return ddAnders(f.querySelectorAll('.dd-t-'+k+' input,.dd-t-'+k+' select'));
 }
+/* S790 A-2: fehlende Angabe = Sprung zum Feld, bei Papieren je Anlageart; am offenen Punkt nur Text (A-1) */
+function ddStandHtml(k,s){
+  var t=etfEsc(s.t).replace(/ (%|EUR)/g,'&nbsp;$1');
+  if(k===DD_OFFEN||!(s.f||s.w)) return t;
+  if(s.l&&s.l.length) return 'kein Papier f&uuml;r '+s.l.map(function(x){ return ddLink('papier_'+x,KL_LBL[x],'#ffcf70'); }).join(', ');
+  return ddLink(s.f?k:'freibetrag',t,'#ffcf70');
+}
+/* S790 A-1: Sprung zum ersten fehlenden Punkt in Statuszeile und Kurzanleitung; kein Sprung auf den schon offenen Punkt */
+function ddSpruenge(){
+  var f=ddFehl(),e=document.getElementById('dd-status'),l,i,z;
+  if(e) e.innerHTML=(f.length&&f[0]!==DD_OFFEN)?ddLink(f[0],ddStatusTxt(f),'#ffcf70'):ddStatusTxt(f);
+  e=document.getElementById('kurz-fehl'); if(e) e.innerHTML=f.length?kurzKnopf(f[0],'\u00d6ffnen'):'';
+  l=document.querySelectorAll('#dd-kurz-body [data-ziel]');
+  for(i=0;i<l.length;i++){ z=ME_ZIEL[l[i].getAttribute('data-ziel')]; l[i].style.display=(z&&z.punkt&&z.punkt===DD_OFFEN)?'none':''; }
+}
 function ddZeilen(){
   var i,k,s,e,z,u,a=[];
   for(i=0;i<DD_PUNKT.length;i++){
     k=DD_PUNKT[i]; z=document.getElementById('dd-p-'+k); e=document.getElementById('dd-s-'+k); if(!z||!e) continue;
     z.style.display=ddZeigt(k)?'':'none'; s=ddStand(k); u=ddUngesp(k);
-    e.innerHTML=etfEsc(s.t).replace(/ (%|EUR)/g,'&nbsp;$1')+(u?' <b class="dd-ungesp" style="color:#ffcf70">nicht gespeichert</b>':'');
+    e.innerHTML=ddStandHtml(k,s)+(u?' <b class="dd-ungesp" style="color:#ffcf70">nicht gespeichert</b>':'');
     e.style.color=(s.f||s.w)?'#ffcf70':'#9fb0c0'; z.setAttribute('data-fehlt',s.f?'1':'0');
     if(u&&DD_FORM[k]==='dp-soll-form'&&k!==DD_OFFEN) a.push(document.getElementById('dd-n-'+k).textContent);
   }
   ddAuch('dd-soll-auch',a); ddAuch('dd-aus-auch',(DD_OFFEN==='bargeld'&&ddUngesp('ausserhalb'))?['Werte au\u00dferhalb des Depots']:((DD_OFFEN==='ausserhalb'&&ddUngesp('bargeld'))?['Bargeld']:[]));
-  e=document.getElementById('dd-status'); if(e) e.textContent=ddStatusTxt(ddFehl());
+  ddSpruenge();
   ddTabPunkt();
 }
 function ddAuch(id,a){ var e=document.getElementById(id); if(e) e.textContent=a.length?'Speichern umfasst auch Deine \u00c4nderungen in: '+a.join(', ')+'.':''; }
@@ -11479,11 +11537,17 @@ function ddAuf(k){
 }
 /* Formulare neu zeichnen: nur ohne ungespeicherte Eingabe oder wenn sich der Speicher geaendert hat (Import, Speichern) */
 function ddRoh(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+/* S790 N-2: Profil gewechselt, waehrend Eingaben offen sind -> nur das Feld der Laufzeitgrenze neu, die Eingaben bleiben */
+function ddLzNeu(){
+  var o=meProfil().o,b=document.getElementById('dp-lz-feld'),e=document.getElementById('dp-soll-rp-ANLEIHEN');
+  if(o===DD_SOLL_O||!b||!e) return;
+  DD_SOLL_O=o; b.innerHTML=dpLzFeld(dpSollLoad(),e.getAttribute('style')); dpAnlNeu(true);
+}
 function ddSollNeu(msg){
   var f=document.getElementById('dp-soll-form'),raw=ddRoh(DP_SOLL_KEY),d=document.createElement('div'),m,i,offen=false,g=['mischung','papiere','steuer','grenzen'];
   if(!document.getElementById('p10')) return;
-  if(f&&raw===DD_SOLL_RAW&&!msg){ for(i=0;i<g.length;i++) if(ddUngesp(g[i])) offen=true; if(offen) return; }
-  DD_SOLL_RAW=raw; d.innerHTML=dpSollForm(dpSollLoad()); d=d.firstChild;
+  if(f&&raw===DD_SOLL_RAW&&!msg){ for(i=0;i<g.length;i++) if(ddUngesp(g[i])) offen=true; if(offen){ ddLzNeu(); return; } }
+  DD_SOLL_RAW=raw; DD_SOLL_O=meProfil().o; d.innerHTML=dpSollForm(dpSollLoad()); d=d.firstChild;
   if(f){ if(f.getAttribute('data-teil')) d.setAttribute('data-teil',f.getAttribute('data-teil')); f.parentNode.replaceChild(d,f); } else document.getElementById('dd-park').appendChild(d);
   if(msg&&(m=document.getElementById('dp-soll-msg'))) m.textContent=msg;
   ddZeilen();
@@ -11503,7 +11567,7 @@ function ddBetragSpeichern(){
 /* ---- Teil D: Kurzanleitung (steht nur hier) ---- */
 var KURZ_TAB=[
   ['monat','Monatsentscheid','Der Vorschlag: Verkaufen? Kaufen? Tauschen? Erledigt? Einmal im Monat am Kauftag.'],
-  ['daten','Deine Daten','Alles, was Du eintr\u00e4gst: Bargeld, K\u00e4ufe, Mischung, Steuer und die Sicherung.'],
+  ['','Deine Daten','Alles, was Du eintr\u00e4gst: Bargeld, K\u00e4ufe, Mischung, Steuer und die Sicherung. Du bist hier.'],
   ['portfolio','Portfolio','Was Du besitzt und wie es sich entwickelt hat.'],
   ['aktien','Aktien','Alle Aktien der Liste nach Rang, mit Suche und Einzelheiten. Zum Nachschlagen.'],
   ['sektoren','Sektoren','Wie sich die Branchen entwickelt haben. Nur bei Interesse.']];
@@ -11518,9 +11582,9 @@ var KURZ_REGEL='Ein Kauftag je Monat, nie der 31.12. F\u00e4llt er aus, hole ihn
 var KURZ_APP='\u00d6ffne die Seite im Browser und lege sie \u00fcber Teilen auf den Home-Bildschirm. Browser und Symbol k\u00f6nnen getrennte Speicher haben. Nutze deshalb immer denselben Weg. Hast Du schon Daten eingetragen, erstelle vorher das Exportpaket und importiere es danach.';
 /* D-3, C-7: Meldung der Seite, Handlung, Sprung */
 var KURZ_MELDUNG=[
-  ['\u201eDeine Daten: \u2026 fehlt\u201c','\u00d6ffne den gelb markierten Punkt und trage die Angabe ein.','daten'],
+  ['\u201eDeine Daten: \u2026 fehlt\u201c','\u00d6ffne den gelb markierten Punkt und trage die Angabe ein.','fehl'],
   ['\u201eF\u00fcr \u2026 ist kein Papier gew\u00e4hlt\u201c','W\u00e4hle ein Papier f\u00fcr diese Anlageart.','papiere'],
-  ['\u201eDas Referenzpapier passt nicht zu Deiner Laufzeitgrenze\u201c','W\u00e4hle ein anderes Papier oder \u00e4ndere die Grenze.','papiere'],
+  ['\u201eDas Papier passt nicht zu Deiner Laufzeitgrenze\u201c','W\u00e4hle ein anderes Papier oder \u00e4ndere die Grenze.','papiere'],
   ['\u201eFreibetrag: Angabe aus dem Vorjahr, bitte erneuern\u201c','Trage ein, wie viel vom Freibetrag dieses Jahr noch frei ist.','freibetrag'],
   ['\u201e\u2026 Position(en) haben keinen Kurs\u201c','Sieh im Portfolio nach, welche es sind. Stimmt das K\u00fcrzel, warte auf den n\u00e4chsten Werktag.','portfolio'],
   ['\u201eDein Entscheid\u201c unter \u201eVerkaufen?\u201c','W\u00e4hle Halten oder Verkaufen.','monat'],
@@ -11536,7 +11600,7 @@ function kurzHtml(){
   for(i=0;i<KURZ_KAUFTAG.length;i++){ x=KURZ_KAUFTAG[i]; b=''; for(j=0;j<x[1].length;j++) b+=kurzKnopf(x[1][j][0],x[1][j][1]); h+='<div class="dd-kz">'+(i+1)+'. '+x[0]+b+'</div>'; }
   h+='<div class="dd-kz">'+KURZ_REGEL+'</div>';
   h+=u+'Die Seite sagt \u2026 das tust Du</div>';
-  for(i=0;i<KURZ_MELDUNG.length;i++){ x=KURZ_MELDUNG[i]; h+='<div class="dd-kz">'+x[0]+': '+x[1]+kurzKnopf(x[2],'\u00d6ffnen')+'</div>'; }
+  for(i=0;i<KURZ_MELDUNG.length;i++){ x=KURZ_MELDUNG[i]; h+='<div class="dd-kz">'+x[0]+': '+x[1]+(x[2]==='fehl'?'<span id="kurz-fehl"></span>':kurzKnopf(x[2],'\u00d6ffnen'))+'</div>'; }
   h+=u+'Als App nutzen</div><div class="dd-kz">'+KURZ_APP+'</div>';
   return h;
 }
@@ -11583,9 +11647,22 @@ function meCiSoll(){
   }
   return meCiGehe(3);
 }
+/* S790 A-3 (e): dieselbe Liste und dieselben Hinweise wie in Deine Daten; die Auswahl gilt, solange das gespeicherte Soll sich nicht aendert */
+function meCiAnlWahl(v){ var x=ME_UI.ciAnl; return (x&&x.raw===ddRoh(DP_SOLL_KEY))?x.v:v; }
+function meCiAnl(o){
+  var w=meCiAnlWahl(o.referenz_papier.ANLEIHEN);
+  o.referenz_papier.ANLEIHEN=w;
+  return '<div class="me-ci-papier me-ci-anl" style="font-size:13px;line-height:1.5;margin:4px 0"><label>'+KL_LBL.ANLEIHEN+': <select id="me-ci-rp-ANLEIHEN" onchange="meCiAnlNeu(this)" style="background:#0a1628;border:1px solid #1a3050;color:#dce8f5;font-size:12px;border-radius:4px;padding:3px 4px;max-width:100%">'+dpRefListe('ANLEIHEN',o,w)+'</select></label><div id="me-ci-anl-hinweis" style="font-size:11px">'+dpAnlHinweise(o)+'</div></div>';
+}
+function meCiAnlNeu(el){
+  var o=dpSollLoad(),h=document.getElementById('me-ci-anl-hinweis');
+  ME_UI.ciAnl={raw:ddRoh(DP_SOLL_KEY),v:el.value||null}; o.referenz_papier.ANLEIHEN=el.value||null;
+  if(h) h.innerHTML=dpAnlHinweise(o);
+}
 function meCiPapiere(){
-  var r=dpSollRoh();
-  if(!(r&&r.referenz_papier&&typeof r.referenz_papier==='object'&&!Array.isArray(r.referenz_papier))){ if(!dpSollSave(dpSollLoad())) return false; }
+  var r=dpSollRoh(),o=dpSollLoad(),w=meCiAnlWahl(o.referenz_papier.ANLEIHEN);
+  if(!(r&&r.referenz_papier&&typeof r.referenz_papier==='object'&&!Array.isArray(r.referenz_papier))||w!==o.referenz_papier.ANLEIHEN){ o.referenz_papier.ANLEIHEN=w; if(!dpSollSave(o)) return false; }
+  ME_UI.ciAnl=null;
   return meCiGehe(4);
 }
 function meCiOhneBestand(){ var p=meProfilRoh(); if(!p) return meCiGehe(1); p.start_ohne_bestand=dpHeute(); if(!gvSchreiben('stockiq_profile',p)) return false; return meCiGehe(6); }
@@ -11602,7 +11679,8 @@ function meCiHtml(s,st,c){
     for(i=0;i<ME_CI_KLASSEN.length;i++){
       k=ME_CI_KLASSEN[i]; if(!rp.hasOwnProperty(k)||!(o.klassen_soll[k]>0)) continue;
       v=rp[k];
-      if(v===null) h+='<div class="me-ein-d4" data-k="'+k+'">'+meEz(meEf(ME_EIN.kd4,{k:KL_LBL[k]}),null,'me-ci-papier')+'</div>';
+      if(k==='ANLEIHEN') h+=meCiAnl(o);  /* S790 A-3 (e) */
+      else if(v===null) h+='<div class="me-ein-d4" data-k="'+k+'">'+meEz(meEf(ME_EIN.kd4,{k:KL_LBL[k]})+' '+ddLink('papier_'+k,ME_EIN.kd4K),null,'me-ci-papier')+'</div>';
       else h+=meEz(meEf(v===meRefStart(k)?ME_EIN.ci3z:ME_EIN.ci3zEigen,{k:KL_LBL[k],p:v==='KONTO'?ME_EIN.ci3Konto:etfEsc(v)}),null,'me-ci-papier');
     }
     if(c&&c.kern&&c.kern.sym) h+=meEz(meEf(ME_EIN.ci3w,{p:etfEsc(c.kern.sym)}),null,'me-ci-papier');
@@ -12022,7 +12100,7 @@ function rBondETF(){
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
       <div>
         <div style="font-size:16px;font-weight:800;color:#dce8f5">&#128203; Berichte</div>
-        <div style="font-family:monospace;font-size:10px;color:var(--mut)">StockIQ v6.6.82 &middot; Daten aus scores.json</div>
+        <div style="font-family:monospace;font-size:10px;color:var(--mut)">StockIQ v6.6.83 &middot; Daten aus scores.json</div>
       </div>
       <button id="rpt-close-btn" onclick="rptClose()" style="background:rgba(255,255,255,.1);border:none;color:#dce8f5;font-size:18px;padding:6px 12px;border-radius:8px;cursor:pointer">&#10005;</button>
     </div>
@@ -12549,7 +12627,7 @@ function obFrageRender(){
   var f=OB_FRAGE,cont=document.getElementById('ob-options'),h,i,k,b=document.getElementById('ob-back'),n=document.getElementById('ob-next');
   document.getElementById('ob-step-label').textContent='Klassen-Soll';
   document.getElementById('ob-question').textContent='Klassen-Soll auf den Vorschlag f\u00fcr Dein Profil setzen?';
-  h='<div id="ob-kl-frage" style="font-size:11px;color:#cfe0f0;line-height:1.5">'+OB_VAR_LBL[f.v]+'. Gespeichert wird nur, wenn du zustimmst.<table style="border-collapse:collapse;margin-top:4px;font-size:11px"><tr><th style="text-align:left;padding:2px 6px">Klasse</th><th style="padding:2px 6px">gespeichert</th><th style="padding:2px 6px">Vorschlag</th></tr>';
+  h='<div id="ob-kl-frage" style="font-size:11px;color:#cfe0f0;line-height:1.5">'+OB_VAR_LBL[f.v]+'. Gespeichert wird nur, wenn Du zustimmst.<table style="border-collapse:collapse;margin-top:4px;font-size:11px"><tr><th style="text-align:left;padding:2px 6px">Klasse</th><th style="padding:2px 6px">gespeichert</th><th style="padding:2px 6px">Vorschlag</th></tr>';
   for(i=0;i<KL_REIHE.length;i++){ k=KL_REIHE[i]; h+='<tr><td style="padding:2px 6px">'+KL_LBL[k]+'</td><td style="text-align:right;padding:2px 6px">'+(typeof f.alt[k]==='number'?f.alt[k]+' %':'--')+'</td><td style="text-align:right;padding:2px 6px">'+f.neu[k]+' %</td></tr>'; }
   h+='</table><div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button type="button" id="ob-kl-ja" onclick="obKlassenJa()" style="font-family:monospace;font-size:11px;padding:6px 12px;border-radius:8px;border:none;color:#000;background:var(--acc);cursor:pointer">Auf Vorschlag setzen</button>'
     +'<button type="button" id="ob-kl-nein" onclick="obKlassenNein()" style="font-family:monospace;font-size:11px;padding:6px 12px;border-radius:8px;border:1px solid #1a2a3a;color:var(--mut);background:transparent;cursor:pointer">Gespeichertes Soll behalten</button></div><div id="ob-kl-msg" style="color:#ffab00;margin-top:4px"></div></div>';
