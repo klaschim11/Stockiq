@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:,">
-<meta name="version" content="6.6.84">
+<meta name="version" content="6.6.85">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>StockIQ v6.6.84</title>
+<title>StockIQ v6.6.85</title>
 <style>
 :root{
   --f-sans:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
@@ -114,6 +114,13 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 .best-add>summary::-webkit-details-marker{display:none}
 /* Kla HALT 1 S532: Folge unter 600 px zusaetzlich in der festen ersten Spalte */
 .dp-sg-folge2{display:none}
+/* S792 C-3: sieben Kacheln ohne Einzelne in einer Reihe: ab 1000 px 7, ab 600 px 4+3, darunter 3+2+2 */
+#dp-summary{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;margin-bottom:14px}
+#dp-summary>.best-kachel{grid-column:span 3;min-width:0;overflow-wrap:anywhere}
+#dp-summary>.best-kachel:nth-child(n+5){grid-column:span 4}
+#dp-summary>#rd-hilfe{grid-column:1/-1;background:#0a1628;border:1px solid #1a3050;border-radius:8px;padding:8px 10px;font-size:11px;color:#cfe0f0;line-height:1.5}
+@media(max-width:599px){#dp-summary>.best-kachel:nth-child(-n+3){grid-column:span 4}#dp-summary>.best-kachel:nth-child(n+4){grid-column:span 6}}
+@media(min-width:1000px){#dp-summary{grid-template-columns:repeat(7,1fr)}#dp-summary>.best-kachel,#dp-summary>.best-kachel:nth-child(n+5){grid-column:auto}}
 @media (max-width:599px){.dp-sg-folge2{display:block;margin-top:2px;color:#dce8f5;font-size:10px;line-height:1.35}.dp-sg-name{white-space:normal !important;min-width:150px;max-width:170px}.best-name{max-width:84px;overflow:hidden;text-overflow:ellipsis}}
 </style>
 <style>
@@ -166,7 +173,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;padding:10px 16px 8px">
     <div>
       <div style="font-size:20px;font-weight:800">Stock<em style="color:#00c8f0;font-style:normal">IQ</em></div>
-      <div style="font-family:monospace;font-size:10px;color:var(--mut)">v6.6.84 &middot; <span id="hdr-cnt">--</span> Titel &middot; Datenstand <span id="hdr-date">--</span></div>
+      <div style="font-family:monospace;font-size:10px;color:var(--mut)">v6.6.85 &middot; <span id="hdr-cnt">--</span> Titel &middot; Datenstand <span id="hdr-date">--</span></div>
       <div id="hdr-rangbasis" style="font-family:monospace;font-size:10px;color:var(--mut)">Rangbasis Rang_C seit 09.12.2026; Rang_B als Challenger, Rang_A als Schatten</div>
     </div>
     <div id="hdr-rechts" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 6px;margin-left:auto;font-family:monospace;font-size:11px;color:var(--mut)">
@@ -520,7 +527,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 
 <div class="page" id="p6">
   <div style="font-size:20px;font-weight:800;margin-bottom:4px">&#128218; Hilfe</div>
-  <div style="font-family:monospace;font-size:11px;color:var(--mut);margin-bottom:18px">StockIQ v6.6.84 &middot; Stand Januar 2027</div>
+  <div style="font-family:monospace;font-size:11px;color:var(--mut);margin-bottom:18px">StockIQ v6.6.85 &middot; Stand Januar 2027</div>
   <button type="button" id="hilfe-kurz-k" class="dd-knopf" onclick="meZiel('kurz')" style="margin-bottom:12px">Zur Kurzanleitung</button>
   <details class="hilfe-ab" id="hilfe-monat"><summary>So arbeitet die Regel</summary><div class="hilfe-in">
     <div id="hilfe-monat-text"></div>
@@ -635,6 +642,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
         </tr>
       </thead>
       <tbody>
+<tr><td style="padding:5px 8px;color:#00e57a">v6.6.85</td><td style="padding:5px 8px;color:var(--mut)">Portfolio: neue Kachel &bdquo;Rendite 12 Monate&ldquo; mit dem Welt-ETF daneben, ohne den Einfluss von K&auml;ufen und Verk&auml;ufen und mit Dividenden; die Erkl&auml;rung l&auml;sst sich antippen. Drawdown z&auml;hlt K&auml;ufe und Verk&auml;ufe nicht mehr mit. Die sieben Kacheln sind neu angeordnet. Hinweis an einer ETF-Position, wenn K&uuml;rzel und ISIN der Buchung nicht zusammenpassen. Kaufregel, Rang, Sperren, Kosten und gespeicherte Werte unver&auml;ndert.</td><td style="padding:5px 8px;color:var(--mut)">02.01.2027</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.84</td><td style="padding:5px 8px;color:var(--mut)">Tab &bdquo;Deine Daten&ldquo;: &bdquo;Sicherung und anderes Ger&auml;t&ldquo; bringt Deine Daten auf ein anderes Ger&auml;t, &uuml;ber &bdquo;Teilen&ldquo; oder als Datei. Vor dem &Uuml;bernehmen stehen beide St&auml;nde nebeneinander; fehlt in der Datei etwas, das auf diesem Ger&auml;t steht, warnt die Seite. &bdquo;R&uuml;ckg&auml;ngig&ldquo; stellt den alten Stand wieder her, ein Schreibfehler ebenfalls. Ein Ger&auml;t ohne Bestand bietet &bdquo;Daten &uuml;bernehmen&ldquo; an. Kaufregel, Rang, Sperren, Kosten und Rechnung unver&auml;ndert.</td><td style="padding:5px 8px;color:var(--mut)">02.01.2027</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.83</td><td style="padding:5px 8px;color:var(--mut)">Tab &bdquo;Deine Daten&ldquo;: Fehlende Angaben f&uuml;hren direkt zum Feld, Bargeld und Werte au&szlig;erhalb haben je ein eigenes Datum. Die Auswahl der Anleihen zeigt alle Papiere mit Laufzeit, geordnet nach Deiner Laufzeitgrenze; die Grenze steht direkt darunter und gilt f&uuml;r Dein Profil. Neue Buchungen nur noch in EUR laut Abrechnung Deiner Bank; f&uuml;r &auml;ltere Buchungen in anderer W&auml;hrung wird kein Gewinn mehr gerechnet, Einstand und Gewinn nennen ihre Zahl. Geldmarkt-ETF stehen im Portfolio unter Cash / Geldmarkt. Kaufregel, Rang, Sperren, Kosten und gespeicherte Werte unver&auml;ndert.</td><td style="padding:5px 8px;color:var(--mut)">02.01.2027</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.82</td><td style="padding:5px 8px;color:var(--mut)">Neuer Tab &bdquo;Deine Daten&ldquo;: Alle Eingaben stehen an einem Ort, oben die Kurzanleitung; fehlende Angaben sind markiert, Meldungen f&uuml;hren direkt zum Feld. Die Tabs hei&szlig;en jetzt Aktien, Portfolio, Monatsentscheid und Sektoren. Die Hilfe ist k&uuml;rzer und nach Themen geordnet. Kachel Gesamtdepot: Cash enth&auml;lt auch Geldmarkt-ETF und kurzlaufende Anleihen. Die R&uuml;ckblick-Zahlen zu 1 und 2 Jahren gelten f&uuml;r die geltende Kaufregel, nach Kosten. Rang, Sperren, Kosten und gespeicherte Werte unver&auml;ndert.</td><td style="padding:5px 8px;color:var(--mut)">01.01.2027</td></tr>
@@ -749,9 +757,9 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 <div id="p8" style="display:none;padding:14px">
   <div style="font-size:18px;font-weight:800;margin-bottom:4px">&#128200; Portfolio</div>
   <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:14px">
-    Einzeltitel und ETF &middot; Wertentwicklung &middot; v6.6.84
+    Einzeltitel und ETF &middot; Wertentwicklung &middot; v6.6.85
   </div>
-  <div id="dp-summary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:14px"></div>
+  <div id="dp-summary"></div>
   <div id="bank-p8" class="bank-z"></div>
   <div style="margin:0 0 14px"><button type="button" class="dd-knopf" id="best-zu-geld" onclick="meZiel('bargeld')">Bargeld und Werte au&szlig;erhalb &auml;ndern</button></div>
   <div style="background:#0c1420;border:1px solid #1a2a3a;border-radius:12px;padding:14px;margin-bottom:14px">
@@ -966,7 +974,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   <div id="dd-park" style="display:none"><div id="best-aus-body"></div></div>
 </div><!-- Ende p10 Deine Daten -->
 
-<div style="font-family:monospace;font-size:10px;color:var(--mut);text-align:center;padding:8px">StockIQ v6.6.84 &middot; Claude (Anthropic) &middot; Januar 2027</div>
+<div style="font-family:monospace;font-size:10px;color:var(--mut);text-align:center;padding:8px">StockIQ v6.6.85 &middot; Claude (Anthropic) &middot; Januar 2027</div>
 
 <!-- ============================================================
      CORE DATA & SCORING
@@ -3860,7 +3868,7 @@ function loadScores() {
         }
         if ((mac.gold_eur || mac.silver_eur) && typeof rGSR === 'function') { rGSR(); }
       }
-      var PAGE_VERSION = 'v6.6.84';
+      var PAGE_VERSION = 'v6.6.85';
       window.SIQ_PAGE_VERSION = PAGE_VERSION;  /* S572 A-4: meta.page_version im Exportpaket */
       if (mac && mac.dashboard_version
           && mac.dashboard_version !== PAGE_VERSION
@@ -5362,6 +5370,9 @@ function etfRangTxt(e){
   return '--';
 }
 
+/* S792 N-2: ISIN der Buchung passt nicht zur ISIN des Kuerzels (etf_rang) -- nur Hinweis, keine Sperre */
+function etfIsinFalsch(p,e){ function n(x){ return String(x||'').replace(/\s/g,'').toUpperCase(); } return !!(e&&n(p.isin)&&n(e.isin)&&n(p.isin)!==n(e.isin)); }
+function etfIsinZeile(p,e,nc,bg){ return etfIsinFalsch(p,e)?'<tr class="best-isin" style="background:'+bg+'"><td colspan="'+nc+'" style="padding:0 6px 5px"><div style="position:-webkit-sticky;position:sticky;left:6px;width:280px;white-space:normal;color:#ffcf70;font-size:10px;line-height:1.3">K&uuml;rzel und ISIN passen nicht zusammen. Pr&uuml;fe das Papier in Deinem Depotauszug.</div></td></tr>':''; }
 function etfRenderTable(){
   var el=document.getElementById('etf-holdings'),leg=document.getElementById('etf-legende');
   if(!el) return;
@@ -5395,7 +5406,7 @@ function etfRenderTable(){
       c.rang='<td class="etf-rang" style="padding:5px 6px;text-align:center;color:#dce8f5">'+etfRangTxt(e)+'</td>';
       h+='<tr class="etf-pos" data-sym="'+etfEsc(p.t)+'" style="background:'+(idx%2===0?'#0a1628':'#0c1a2e')+'">';
       for(z=0;z<folge.length;z++) h+=c[folge[z]];
-      h+='</tr>'+bestFremdZeile(p,folge.length,idx%2===0?'#0a1628':'#0c1a2e');
+      h+='</tr>'+bestFremdZeile(p,folge.length,idx%2===0?'#0a1628':'#0c1a2e')+etfIsinZeile(p,e,folge.length,idx%2===0?'#0a1628':'#0c1a2e');
       idx++;
     }
   }
@@ -6307,7 +6318,7 @@ function dpCalcTotal(){
 }
 
 /* Gesamt-Kacheln rendern */
-function dpRenderSummary(v){
+function dpRenderSummary(){
   var el=document.getElementById('dp-summary');
   if(!el) return;
   var z=bestZahlen();
@@ -6319,7 +6330,6 @@ function dpRenderSummary(v){
       +(sub?'<div class="best-kachel-u" style="font-family:monospace;font-size:9px;color:var(--mut);margin-top:2px">'+sub+'</div>':'')
       +'</div>';
   }
-  if(!v) v=bestVerlaufDaten();
   var soll=dpSollLoad(),ohneAlle=z.ohne+z.nAus,out='',hat=(z.a.val+z.e.val)>0;
   var nennO=ohneAlle>0?bestOhneKurs(z.allT):'';  /* S661 B-6 */
   /* S606 T-7 (Konzept 2.0, 3.1a): Gesamtvermoegen = Einzeltitel + alle ETF/ETC/ETN + Cash + Werte ausserhalb (Nenner gvNenner) */
@@ -6342,16 +6352,210 @@ function dpRenderSummary(v){
     (kd.q<kd.soll.kern_min?'&#8595; ':(kd.q>kd.soll.kern_max?'&#8593; ':''))+'Band '+kd.soll.kern_min+'-'+kd.soll.kern_max+' %','Kern in % des Aktien-ETF-Teils.');
   var pnl=z.val-z.frVal-z.cost,pct=z.cost>0?(pnl/z.cost*100):null,nurFr=z.fr>0&&!(z.cost>0);  /* S790 F-4 */
   out+=kachel('best-k-gv','+/- EUR',nurFr?'--':hat?((pnl>=0?'+':'')+bestEur(pnl)):'n/a',(hat&&!nurFr)?(pnl>=0?'#00e57a':'#ff5252'):'#7a9bb5',
-    (pct!==null?(pct>=0?'+':'')+pct.toFixed(1).replace('.',',')+' %':'')+(ohneAlle>0?' &middot; '+bestOhneKurs(z.allT):'')+(z.fr>0?'<div class="best-k-fremd">'+txFremdZahl(z.fr)+'</div>':''),
+    (pct!==null?(pct>=0?'+':'')+pct.toFixed(1).replace('.',',')+' % ':'')+'gegen Kaufpreis'+(ohneAlle>0?' &middot; '+bestOhneKurs(z.allT):'')+(z.fr>0?'<div class="best-k-fremd">'+txFremdZahl(z.fr)+'</div>':''),
     'Wert minus Einstand &uuml;ber beide Teile; Position ohne Kurs z&auml;hlt weder im Wert noch im Einstand.');
+  var rs=rdStand(),rd=rdKachel(rs); out+=kachel('best-k-rd',rd.lbl,rd.val,rd.col,rd.sub,'');  /* S792 */
   var pm=dpPruefMap();  /* S599 B-2: Zahl = Faellig der Kopfzeile des Tabs Monat (gemeinsame Pruefrechnung) */
   out+=kachel('best-k-pruef','F&Auml;LLIG AM KAUFTAG',pm.n===null?'--':pm.n,(pm.n!==null&&pm.n>0)?'#ffab00':'#dce8f5',pm.m===null?'':'n&auml;chster Monat: '+pm.m,
     'F&auml;llig: Pr&uuml;fdatum im Monat des n&auml;chsten Kauftags oder fr&uuml;her. Am Kauftag entscheidet der Monatsentscheid.');
-  var dd=bestDrawdown(v);
+  var dd=bestDrawdown(rs);
   out+=kachel('best-k-dd','DRAWDOWN',dd.txt,'#dce8f5',dd.sub,dd.ttl);
-  el.innerHTML=out;
+  el.innerHTML=out+rd.hilfe;
 }
 
+/* ==== S792 Kachel Rendite 12 Monate (Konzept Depot-Soll 3.1a) ====
+   Zeitgewichtet: je Abschnitt (Monatsende bis Monatsende, zuletzt bis heute) Modified Dietz, dann verkettet. Fluss = Stueck mal Kurs der
+   Buchung am Buchungstag; eine Dividende zaehlt als Ertrag und fliesst am Ex-Tag ab. Kurse: Einzeltitel stockiq_verlauf.json (VB), ETF
+   etf_closes_daily, sonst etf_monat; heute der Kurs der Seite. Fehlt ein Kurs, beginnt die Rechnung spaeter; nie als 0 (AP-3).
+   RD_TEIL: Uebersteigt der Nettofluss eines Tages diesen Anteil des Werts davor, wird der Monat an diesem Tag geteilt (Rechengenauigkeit, keine Regel). */
+var RD_ALT='2025-12-31',RD_ALTER=10,RD_TEIL=0.1,RD_MIND=3,RD_WELT='SPYI.DE',RD_AUF=false,_rdWarte=false;
+function rdIso(y,m,t){ return new Date(Date.UTC(y,m,t)).toISOString().slice(0,10); }
+function rdEndeVor(d,k){ return rdIso(parseInt(d.substring(0,4),10),parseInt(d.substring(5,7),10)-k,0); }  /* Monatsende; k=0 Monat von d, k=1 Vormonat */
+function rdMinusM(d,k){ var e=rdEndeVor(d,k),t=d.substring(8,10); return e.substring(0,8)+(t<e.substring(8,10)?t:e.substring(8,10)); }
+/* A-2: juengstes Monatsende, das mindestens zwoelf Monate zurueckliegt, alle folgenden Monatsenden vor heute, heute */
+function rdPunkte(heute){
+  var g=dpJahrePlus(heute,-1),e=rdEndeVor(g,0),l=[];
+  if(e>g) e=rdEndeVor(g,1);
+  while(e<heute){ l.push(e); e=rdEndeVor(e,-1); }
+  l.push(heute);
+  return l;
+}
+/* Buchungen beider Logs als Fluesse {k,t,a,d,n,px}: n = wirksame Stueck (wie dpBuildMap, nie unter 0); Altbestand (Platzhalterdatum) ist
+   Anfangsbestand am RD_ALT; px null = Kurs in anderer Waehrung oder ohne Kurs. ohneDatum: nicht rechenbar. Rein. */
+function rdLog(txA,txE,heute){
+  var r={l:[],ohneDatum:false,alt:false},q=[['a',txA],['e',txE]],i,j,s,x,h={},k,n,d,alt;
+  for(i=0;i<2;i++){
+    s=txSortByDate(q[i][1]||[]);
+    for(j=0;j<s.length;j++){
+      x=s[j]; if(!x||!x.t) continue;
+      k=q[i][0]+':'+x.t; h[k]=h[k]||0; d=txDateKey(x);
+      if(x.typ==='BUY'||x.typ==='ADD') n=x.n; else if(x.typ==='TRIM'||x.typ==='SELL') n=-Math.min(x.n,h[k]); else continue;
+      if(!d){ r.ohneDatum=true; continue; }
+      h[k]+=n; alt=n>0&&dpKaufUnbekannt(d); if(alt) r.alt=true;
+      r.l.push({k:k,t:x.t,a:q[i][0],d:alt?RD_ALT:(d>heute?heute:d),n:n,px:(!txFremd(x)&&typeof x.px==='number'&&x.px>=0)?x.px:null});
+    }
+  }
+  return r;
+}
+function rdStueck(l,d,vor){ var b={},i; for(i=0;i<l.length;i++) if(l[i].d<d||(!vor&&l[i].d===d)) b[l[i].k]=(b[l[i].k]||0)+l[i].n; for(i in b) if(b.hasOwnProperty(i)&&!(b[i]>0.0000001)) delete b[i]; return b; }
+function rdHeute(k){ return k.charAt(0)==='a'?dpCurrentPrice(k.substring(2)):etfCurrentPrice(k.substring(2)); }
+function rdEtfMonat(){ var m=etfMacro(),f=m?m.etf_monat:null; return (f&&f.meta&&Array.isArray(f.meta.monatsenden)&&f.etfs)?f:null; }
+/* A-6: letzter Kurs bis d, hoechstens RD_ALTER Tage alt, sonst null */
+function rdKurs(k,d,heute){
+  if(d===heute) return rdHeute(k);
+  var t=k.substring(2),p=[],x,m,i,best=null;
+  if(k.charAt(0)==='a'){
+    x=vbEintrag(t); if(!x||!Array.isArray(x.k)) return null;
+    m=VB.d.meta.monatsenden; for(i=0;i<m.length;i++) p.push([m[i],x.k[i]]);
+    p.push([x.ht,x.k[m.length]]);
+  } else {
+    p=etfReihe(t)||[]; x=rdEtfMonat();
+    if(x&&x.etfs[t]&&(!p.length||p[0][0]>d)){ m=x.meta.monatsenden; p=[]; for(i=0;i<m.length;i++) p.push([m[i],x.etfs[t].k[i]]); }
+  }
+  for(i=0;i<p.length;i++) if(p[i][0]<=d&&p[i][1]>0) best=p[i];
+  return (best&&dpTageBis(best[0],d)<=RD_ALTER)?best[1]:null;
+}
+/* Ausschuettungen [[Ex-Tag, EUR je Stueck]]; null = Quelle fehlt */
+function rdDiv(k){
+  var x;
+  if(k.charAt(0)==='a'){ x=vbEintrag(k.substring(2)); return (x&&x.kw&&Array.isArray(x.kw.ex))?x.kw.ex:null; }
+  x=rdEtfMonat(); x=x?x.etfs[k.substring(2)]:null;
+  return (x&&Array.isArray(x.div))?x.div:null;
+}
+/* ETF am Tag d nur aus der Tagesreihe, sonst null */
+function rdEtfTag(k,d){ var p=etfReihe(k.substring(2)),b=null,i; if(!p||p[0][0]>d) return null; for(i=0;i<p.length&&p[i][0]<=d;i++) b=p[i]; return dpTageBis(b[0],d)<=RD_ALTER?b[1]:null; }
+/* Ein Abschnitt (s, e]: {r, v0, v1, f, div} oder {fehlt:[Kuerzel]}. P: Kurse {Tag:{k:Kurs}} gehen vor. Beginnt er leer, zaehlt er ab dem ersten Kauf; endet er leer, bis zum
+   letzten Verkauf. r null = nicht rechenbar (Nenner nicht positiv). */
+function rdAbschnitt(l,s,e,heute,P){
+  var b0=rdStueck(l,s),b1=rdStueck(l,e),v0=0,v1=0,F=[],k,p,i,j,x,dv,st,fe=[],f=0,di=0,w=0,d0=s,d1=e,ks={},n;
+  function fehlt(c){ var t=c.substring(2); if(fe.indexOf(t)<0) fe.push(t); }
+  function kurs(c,d){ return (P&&P[d]&&P[d].hasOwnProperty(c))?P[d][c]:rdKurs(c,d,heute); }
+  for(k in b0) if(b0.hasOwnProperty(k)){ ks[k]=1; p=kurs(k,s); if(p===null) fehlt(k); else v0+=b0[k]*p; }
+  for(k in b1) if(b1.hasOwnProperty(k)){ p=kurs(k,e); if(p===null) fehlt(k); else v1+=b1[k]*p; }
+  for(i=0;i<l.length;i++){ x=l[i]; if(x.d>s&&x.d<=e){ ks[x.k]=1; if(x.px===null) fehlt(x.k); else { F.push([x.d,x.n*x.px]); f+=x.n*x.px; } } }
+  for(k in ks) if(ks.hasOwnProperty(k)){
+    dv=rdDiv(k)||[];
+    for(j=0;j<dv.length;j++) if(dv[j][0]>s&&dv[j][0]<=e){ st=rdStueck(l,dv[j][0],true)[k]; if(st){ if(typeof dv[j][1]!=='number') fehlt(k); else { F.push([dv[j][0],-st*dv[j][1]]); di+=st*dv[j][1]; } } }
+  }
+  if(fe.length) return {fehlt:fe};
+  F.sort(function(a,b){ return a[0]<b[0]?-1:(a[0]>b[0]?1:0); });
+  if(!F.length&&!(v0>0)) return {r:0,v0:0,v1:0,f:0,div:0};
+  if(!(v0>0)) d0=F[0][0];
+  if(!(v1>0)&&F.length) d1=F[F.length-1][0];
+  n=dpTageBis(d0,d1);
+  for(i=0;i<F.length;i++) w+=F[i][1]*(n>0?dpTageBis(F[i][0],d1)/n:(F[i][1]>0?1:0));
+  return {r:(v0+w>0)?(v1-v0-f+di)/(v0+w):null,v0:v0,v1:v1,f:f,div:di};
+}
+/* Ein Monat (s, e], geteilt an Tagen mit grossem Nettofluss. Kurse am Teilungstag: gebuchter Titel zum Buchungskurs, ETF aus der
+   Tagesreihe, sonst Wert zwischen den Kursen an s und e. Ist ein Kurs so nicht zu bestimmen, bleibt der Monat dort ungeteilt. */
+function rdMonat(l,s,e,heute,P0){
+  var x=rdAbschnitt(l,s,e,heute,P0),P={},T=[],tg={},t,i,j,b,c,k,f,w,pr,p,ok,q=1,z;
+  function rand(y,d){ return (P0&&P0[d]&&P0[d].hasOwnProperty(y))?P0[d][y]:rdKurs(y,d,heute); }
+  if(x.fehlt) return x;
+  if(P0) for(k in P0) if(P0.hasOwnProperty(k)) P[k]=P0[k];
+  for(i=0;i<l.length;i++) if(l[i].d>s&&l[i].d<e) tg[l[i].d]=1;
+  t=Object.keys(tg).sort();
+  for(j=0;j<t.length;j++){
+    b=rdStueck(l,t[j],true); c={}; pr={}; f=0; w=0; ok=true;
+    for(i=0;i<l.length;i++) if(l[i].d===t[j]&&l[i].n){ k=l[i].k; c[k]=c[k]||[0,0]; c[k][0]+=Math.abs(l[i].n); c[k][1]+=Math.abs(l[i].n)*l[i].px; f+=l[i].n*l[i].px; }
+    for(k in c) if(c.hasOwnProperty(k)) pr[k]=c[k][1]/c[k][0];
+    for(k in b) if(b.hasOwnProperty(k)){
+      if(!pr.hasOwnProperty(k)){
+        p=k.charAt(0)==='e'?rdEtfTag(k,t[j]):null;
+        if(p===null){ p=rand(k,s); z=rand(k,e); p=(p===null||z===null)?null:p+(z-p)*dpTageBis(s,t[j])/dpTageBis(s,e); }
+        if(p===null){ ok=false; break; }
+        pr[k]=p;
+      }
+      w+=b[k]*pr[k];
+    }
+    if(ok&&w>0&&Math.abs(f)>RD_TEIL*w){ T.push(t[j]); P[t[j]]=pr; }
+  }
+  if(!T.length) return x;
+  T.push(e);
+  for(i=0,p=s;i<T.length;p=T[i++]){ z=rdAbschnitt(l,p,T[i],heute,P); if(z.fehlt||z.r===null) return x; q*=1+z.r; }
+  x.r=q-1; x.teile=T.length; return x;
+}
+function rdKette(l,p,i0,heute){ var q=1,m=[],i,x; for(i=i0;i<p.length-1;i++){ x=rdMonat(l,p[i],p[i+1],heute); if(x.fehlt||x.r===null) return {q:null,m:m}; x.von=p[i]; x.bis=p[i+1]; m.push(x); q*=1+x.r; } return {q:q,m:m}; }
+/* code: ok | kurz | datum | leer. voll: Zeitraum = zwoelf Monate. ohne: gehaltene Positionen ohne Kurs, weder im Wert noch im Fluss */
+function rdRechne(txA,txE,heute){
+  var g=rdLog(txA,txE,heute),r={code:'ok',ohne:[],fehlt:[],ohneDivA:false,ohneDivE:false},p=rdPunkte(heute),c0=p[0],b,k,i,x,l,i0,w0,w1;
+  function teil(a){ var t=l.filter(function(y){ return y.a===a; }),z,ab=''; if(!t.length) return null; z=rdKette(t,p,i0,heute);
+    if(!Object.keys(rdStueck(t,p[i0])).length){ t.forEach(function(y){ if(y.d>p[i0]&&(!ab||y.d<ab)) ab=y.d; }); if(!ab) return null; } return {q:z.q,ab:ab}; }
+  if(g.ohneDatum){ r.code='datum'; return r; }
+  b=rdStueck(g.l,heute);
+  for(k in b) if(b.hasOwnProperty(k)&&rdHeute(k)===null) r.ohne.push(k);
+  l=g.l.filter(function(y){ return r.ohne.indexOf(y.k)<0; });
+  if(!l.length){ r.code='leer'; return r; }
+  if(g.alt) p=p.filter(function(e){ return e>=RD_ALT; });
+  i0=p.length-1;
+  for(i=p.length-2;i>=0;i--){ x=rdMonat(l,p[i],p[i+1],heute); if(x.fehlt||x.r===null){ r.fehlt=x.fehlt||[]; break; } i0=i; }
+  while(i0<p.length-1&&!Object.keys(rdStueck(l,p[i0])).length) i0++;
+  r.start=p[i0]; r.voll=r.start===c0;
+  if(i0>=p.length-1||r.start>rdMinusM(heute,RD_MIND)){ r.code='kurz'; return r; }
+  x=rdKette(l,p,i0,heute); r.q=x.q; r.monate=x.m; r.l=l; r.a=teil('a'); r.e=teil('e');
+  for(i=0;i<l.length;i++) if(rdDiv(l[i].k)===null){ if(l[i].a==='a') r.ohneDivA=true; else r.ohneDivE=true; }
+  w0=rdKurs('e:'+RD_WELT,r.start,heute); w1=rdKurs('e:'+RD_WELT,heute,heute); r.welt=(w0>0&&w1>0)?w1/w0:null;
+  return r;
+}
+/* Rueckgang auf der Reihe ohne Kaeufe und Verkaeufe: Monatsenden ab Start, dazwischen Tagesstaende dieses Geraets mit vollen, geprueften
+   Kursen (S661 B-1), zuletzt heute. r = Ergebnis von rdRechne mit code ok. */
+function rdDrawdown(r,snaps,heute){
+  var m={},pk=1,at=r.start,w=1,q=1,i,j,x,d,P,tage;
+  for(i=0;i<snaps.length;i++) if(snaps[i]&&snaps[i].tickers&&snaps[i].date&&!snapAlt(snaps[i])) m[snaps[i].date]=snaps[i].tickers;
+  function preise(t){
+    var b=rdStueck(r.l,t),o={},k,c;
+    for(k in b) if(b.hasOwnProperty(k)){
+      if(k.charAt(0)==='e') o[k]=rdEtfTag(k,t);
+      else { c=m[t][aliasRawSym(k.substring(2))]; c=c?c.current_price:null; o[k]=(c>0&&bestKursPlausibel(c,rdHeute(k)))?c:null; }
+      if(o[k]===null) return null;
+    }
+    return o;
+  }
+  function punkt(t,v){ if(v>pk){ pk=v; at=t; } w=v; }
+  for(i=0;i<r.monate.length;i++){
+    x=r.monate[i]; tage=Object.keys(m).filter(function(t){ return t>x.von&&t<x.bis; }).sort();
+    for(j=0;j<tage.length;j++){ P={}; P[tage[j]]=preise(tage[j]); if(!P[tage[j]]) continue; d=rdMonat(r.l,x.von,tage[j],heute,P); if(!d.fehlt&&d.r!==null) punkt(tage[j],q*(1+d.r)); }
+    q*=1+x.r; punkt(x.bis,q);
+  }
+  return {dd:(pk-w)/pk,peak:at,seit:r.start};
+}
+function rdPct(q){ if(q===null||q===undefined) return '--'; var t=((q-1)*100).toFixed(1).replace('.',','); if(t==='-0,0') t='0,0'; return (t.charAt(0)==='-'||t==='0,0'?'':'+')+t+' %'; }
+var RD_TXT='Wertentwicklung Deiner Wertpapiere ohne den Einfluss von K&auml;ufen und Verk&auml;ufen, mit Dividenden, vor Steuern und Geb&uuml;hren. Bargeld und Werte au&szlig;erhalb z&auml;hlen nicht mit. Die Kachel &#39;+/- EUR&#39; vergleicht dagegen mit Deinem Kaufpreis. Nach einem Aktiensplit musst Du die St&uuml;ckzahl anpassen.';
+/* Gemeinsamer Stand der Kacheln RENDITE und DRAWDOWN: r nur bei code ok, sonst val und sub als Meldung */
+function rdStand(){
+  var txA=dpTxLoad(),txE=etfTxLoad(),s={r:null,val:'--',sub:''},r,p8=document.getElementById('p8');
+  if(txA.length&&VB.st<2){
+    s.val='<span style="font-size:11px;font-weight:400">wird geladen</span>';
+    if(p8&&p8.style.display!=='none'&&!_rdWarte){ _rdWarte=true; vbLaden(function(){ _rdWarte=false; dpRenderSummary(); }); }
+  } else if(txA.length&&VB.st===3) s.sub='Kursverlauf nicht geladen';
+  else {
+    r=rdRechne(txA,txE,dpHeute());
+    if(r.code==='ok') s.r=r;
+    else if(r.code==='datum') s.sub='Buchung ohne Datum';
+    else if(r.code==='leer') s.sub='ohne Kurs';
+    else s.sub='erst ab drei Monaten'+(r.fehlt.length?' &middot; Kursverlauf fehlt: '+etfEsc(r.fehlt.slice(0,3).join(', ')):'');
+  }
+  return s;
+}
+function rdOhneTxt(r){ return r.ohne.length?' &middot; '+bestOhneKurs(r.ohne.map(function(k){ return etfEsc(k.substring(2)); })):''; }
+function rdKachel(s){
+  var r=s.r,o={lbl:'RENDITE 12 MONATE',val:s.val,col:'#7a9bb5',sub:s.sub,hilfe:''},z='';
+  function teil(n,x){ return '<div>'+n+' '+(x?rdPct(x.q)+(x.ab?' (ab '+dpDatumTxt(x.ab)+')':''):'--')+'</div>'; }
+  if(r){
+    if(!r.voll) o.lbl='RENDITE SEIT '+dpDatumTxt(r.start);
+    o.val=rdPct(r.q); o.col=r.q>=1?'#00e57a':'#ff5252';
+    o.sub=(r.voll?'seit '+dpDatumTxt(r.start)+'<br>':'')+'Welt-ETF '+rdPct(r.welt)+rdOhneTxt(r);
+    z=teil('Einzeltitel',r.a)+teil('ETF',r.e);
+    if(!r.voll&&r.fehlt.length) z+='<div>Beginnt sp&auml;ter, weil ein Kurs fehlt: '+etfEsc(r.fehlt.slice(0,3).join(', '))+'</div>';
+    if(r.ohneDivA) z+='<div>Dividenden der Einzeltitel fehlen noch.</div>';
+    if(r.ohneDivE) z+='<div>Aussch&uuml;ttungen der ETF fehlen noch.</div>';
+    z+='<div>DRAWDOWN: '+bestDdHilfe(r.start)+'</div>';
+  }
+  o.sub+=(o.sub?'<br>':'')+'<span id="rd-knopf" role="button" tabindex="0" aria-expanded="'+RD_AUF+'" aria-controls="rd-hilfe" onclick="rdAuf()" onkeydown="if(event.keyCode===13)rdAuf()" style="cursor:pointer;text-decoration:underline dotted">Erkl&auml;rung</span>';
+  o.hilfe='<div id="rd-hilfe" style="display:'+(RD_AUF?'block':'none')+'">'+RD_TXT+z+'</div>';
+  return o;
+}
+function rdAuf(){ var h=document.getElementById('rd-hilfe'),k=document.getElementById('rd-knopf'); RD_AUF=!RD_AUF; if(h) h.style.display=RD_AUF?'block':'none'; if(k) k.setAttribute('aria-expanded',RD_AUF?'true':'false'); }
 /* Positionen-Tabelle rendern */
 function dpSellMaDays(tk){
     if(!_archive||_archive.length===0){return -1;}
@@ -7380,7 +7584,7 @@ function bestRender(){
   var iq=document.getElementById('best-import-quittung'); if(iq) iq.textContent=BEST_IMP_QUITTUNG||'';  /* S606 T-9 */
   ddZeilen();
 }
-function bestOben(){ var v=bestVerlaufDaten(); dpRenderSummary(v); dpRenderChart(v); snapAlttageZeigen(); }  /* S661 B-7 */
+function bestOben(){ var v=bestVerlaufDaten(); dpRenderSummary(); dpRenderChart(v); snapAlttageZeigen(); }  /* S661 B-7 */
 var _bestResize=false;
 function bestResizeEin(){
   if(_bestResize || !window.addEventListener) return;
@@ -7567,7 +7771,8 @@ var BEST_SNAP_AB='2026-07-23';
 var BEST_SNAP_FAKTOR=5;
 function snapAlt(sn){ var d=sn?(sn.date||sn.timestamp||''):''; return !!d && d<BEST_SNAP_AB && sn.reconstructed!==true; }
 function bestKursPlausibel(px,ref){ return !(ref>0) || (px>=ref/BEST_SNAP_FAKTOR && px<=ref*BEST_SNAP_FAKTOR); }
-/* Hoechststand Aktien (stockiq_peak_v1): Logik unveraendert aus dem frueheren Risiko-Block; null = keine Aktien */
+/* Hoechststand Aktien (stockiq_peak_v1): Logik unveraendert aus dem frueheren Risiko-Block; null = keine Aktien. Seit S792 zeigt ihn keine
+   Kachel mehr; er wird nur weiter fortgeschrieben (Exportpaket, Rueckweg). */
 function dpPeakStand(){
   var n=DEPOT_POSITIONS.length;
   if(n===0) return null;
@@ -7582,24 +7787,17 @@ function dpPeakStand(){
 }
 function bestDdTxt(dd){ var t=(dd*100).toFixed(1).replace('.',','); return (t==='0,0'?'':'-')+t+' %'; }
 function bestStatusWort(dd){ return dd>=0.25?'ALARM':(dd>=0.20?'WARNUNG':'OK'); }
-/* Drawdown: Gesamtdepot aus der Summenlinie, sobald die Reihe da ist; sonst nur Aktien mit Etikett */
-var BEST_DD_SUB='Wertr&uuml;ckgang inkl. K&auml;ufe/Verk&auml;ufe - Peak seit ';  /* Kla 05.11.2026 */
-var BEST_DD_TTL=' Abstand der Wertlinie zum H&ouml;chstwert. K&auml;ufe und Verk&auml;ufe verschieben den Wert; das ist keine Rendite.';
-function bestDrawdown(v){
-  var pa=dpPeakStand(),i,pk=null,at='',s=v?v.summe:[];
-  var ttlA=pa?(pa.miss?('Risiko unvollst&auml;ndig: '+pa.miss+' Position(en) ohne Kurs. Peak-Update und Drawdown-Vergleich ausgesetzt.')
-    :('Aktien: -'+(pa.dd*100).toFixed(1).replace('.',',')+' % vom Peak '+pa.v.toFixed(0)+' EUR, beobachtet seit '+pa.since+', '+bestStatusWort(pa.dd)+' (K54 ohne Test).')):'';
-  if(v && v.reihe && s.length){
-    for(i=0;i<s.length;i++) if(pk===null || s[i].v>pk){ pk=s[i].v; at=s[i].d; }
-    var lz=s[s.length-1],dd=(pk>0)?((pk-lz.v)/pk):0,stand=(lz.d!==dpHeute())?' &middot; Stand '+dpDatumTxt(lz.d):'';  /* S661 B-2 */
-    return {txt:bestDdTxt(dd),sub:BEST_DD_SUB+dpDatumTxt(at)+stand,
-      ttl:'Gesamtdepot, Summenlinie: '+bestStatusWort(dd)+' (K54 ohne Test). '+ttlA+BEST_DD_TTL};
-  }
-  if(!pa) return {txt:'n/a',sub:'',ttl:'Keine Aktien im Bestand; der Drawdown des Gesamtdepots kommt mit der ETF-Reihe.'};
-  if(pa.miss) return {txt:'n/a',sub:bestOhneKurs(pa.missT)+' &middot; nur Aktien',ttl:ttlA};  /* S661 B-6 */
-  return {txt:bestDdTxt(pa.dd),sub:BEST_DD_SUB+dpDatumTxt(pa.at)+' &middot; nur Aktien',ttl:ttlA+BEST_DD_TTL};
+/* DRAWDOWN (S792, K54): Rueckgang der Wertpapiere ohne Kaeufe und Verkaeufe, Reihe aus rdDrawdown. s = rdStand() */
+var BEST_DD_SUB='unter dem H&ouml;chststand vom ';
+function bestDdHilfe(start){ return 'Abstand der Wertentwicklung zu ihrem H&ouml;chststand seit '+dpDatumTxt(start)+'. K&auml;ufe und Verk&auml;ufe z&auml;hlen nicht mit. Zwischen den Monatsenden nur Tage, die dieses Ger&auml;t gespeichert hat.'; }
+function bestDrawdown(s){
+  dpPeakStand();
+  if(!s.r) return {txt:s.val,sub:s.sub,ttl:''};
+  var l=[],d; try{ l=JSON.parse(localStorage.getItem('stockiq_snapshots_v1')||'[]'); }catch(e){ l=[]; }
+  d=rdDrawdown(s.r,Array.isArray(l)?l:[],dpHeute());
+  return {txt:bestDdTxt(d.dd),sub:BEST_DD_SUB+dpDatumTxt(d.peak)+'<br>ohne K&auml;ufe/Verk&auml;ufe'+rdOhneTxt(s.r),ttl:bestStatusWort(d.dd)+' (K54 ohne Test). '+bestDdHilfe(d.seit)};
 }
-/* Sechs Kacheln (Konzept 3.1a). Name dpRenderSummary bleibt (Ziel-Id dp-summary, Tests). */
+/* Sieben Kacheln (Konzept 3.1a). Name dpRenderSummary bleibt (Ziel-Id dp-summary, Tests). */
 /* Tabelle Einzeltitel: Stamm + Eigenes, Folge siehe DP_SPALTEN; Titelspalte fest (.dp-scroll, S423 D). */
 var DP_SPALTEN=['t','name','sig','pruef','rang','anz','einst','akt','wert','pp','pe','real','gew','kgv','skt'];  /* Kla 04.11.2026 12:50; S599 B-4: Rang nach Pruefung (Konzept 3.1a N5) */
 var ETF_SPALTEN=['t','name','rang','m12','anz','einst','akt','wert','pp','pe','real','gew','kl'];
@@ -12293,7 +12491,7 @@ function rBondETF(){
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
       <div>
         <div style="font-size:16px;font-weight:800;color:#dce8f5">&#128203; Berichte</div>
-        <div style="font-family:monospace;font-size:10px;color:var(--mut)">StockIQ v6.6.84 &middot; Daten aus scores.json</div>
+        <div style="font-family:monospace;font-size:10px;color:var(--mut)">StockIQ v6.6.85 &middot; Daten aus scores.json</div>
       </div>
       <button id="rpt-close-btn" onclick="rptClose()" style="background:rgba(255,255,255,.1);border:none;color:#dce8f5;font-size:18px;padding:6px 12px;border-radius:8px;cursor:pointer">&#10005;</button>
     </div>
