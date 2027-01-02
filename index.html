@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:,">
-<meta name="version" content="6.6.85">
+<meta name="version" content="6.6.86">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>StockIQ v6.6.85</title>
+<title>StockIQ v6.6.86</title>
 <style>
 :root{
   --f-sans:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
@@ -122,6 +122,14 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 @media(max-width:599px){#dp-summary>.best-kachel:nth-child(-n+3){grid-column:span 4}#dp-summary>.best-kachel:nth-child(n+4){grid-column:span 6}}
 @media(min-width:1000px){#dp-summary{grid-template-columns:repeat(7,1fr)}#dp-summary>.best-kachel,#dp-summary>.best-kachel:nth-child(n+5){grid-column:auto}}
 @media (max-width:599px){.dp-sg-folge2{display:block;margin-top:2px;color:#dce8f5;font-size:10px;line-height:1.35}.dp-sg-name{white-space:normal !important;min-width:150px;max-width:170px}.best-name{max-width:84px;overflow:hidden;text-overflow:ellipsis}}
+.etf-msg{display:none;margin-top:4px;font-size:11px;line-height:1.4;color:#ffcf70}
+.etf-msg button{background:transparent;border:1px solid #00c8f0;color:#00c8f0;border-radius:6px;font-size:11px;padding:6px 10px;margin:4px 0 0;cursor:pointer;display:block}
+#etf-kurs-hint{margin:0 0 8px}
+#etf-treffer{max-height:232px;overflow-y:auto;border:1px solid #1a3050;border-radius:6px;margin-top:3px;background:#0a1628}
+#etf-treffer button{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #14243a;color:#dce8f5;font-size:12px;line-height:1.35;padding:8px 9px;cursor:pointer}
+#etf-treffer button:hover,#etf-treffer button:focus{background:#12233c}
+#etf-treffer small{display:block;font-size:10px;color:#9fb0c0;font-family:monospace}
+.buch-betrag{min-height:16px;margin-bottom:8px;font-size:12px;color:#dce8f5;line-height:1.4}
 </style>
 <style>
 @media print {
@@ -173,7 +181,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;padding:10px 16px 8px">
     <div>
       <div style="font-size:20px;font-weight:800">Stock<em style="color:#00c8f0;font-style:normal">IQ</em></div>
-      <div style="font-family:monospace;font-size:10px;color:var(--mut)">v6.6.85 &middot; <span id="hdr-cnt">--</span> Titel &middot; Datenstand <span id="hdr-date">--</span></div>
+      <div style="font-family:monospace;font-size:10px;color:var(--mut)">v6.6.86 &middot; <span id="hdr-cnt">--</span> Titel &middot; Datenstand <span id="hdr-date">--</span></div>
       <div id="hdr-rangbasis" style="font-family:monospace;font-size:10px;color:var(--mut)">Rangbasis Rang_C seit 09.12.2026; Rang_B als Challenger, Rang_A als Schatten</div>
     </div>
     <div id="hdr-rechts" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 6px;margin-left:auto;font-family:monospace;font-size:11px;color:var(--mut)">
@@ -527,7 +535,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 
 <div class="page" id="p6">
   <div style="font-size:20px;font-weight:800;margin-bottom:4px">&#128218; Hilfe</div>
-  <div style="font-family:monospace;font-size:11px;color:var(--mut);margin-bottom:18px">StockIQ v6.6.85 &middot; Stand Januar 2027</div>
+  <div style="font-family:monospace;font-size:11px;color:var(--mut);margin-bottom:18px">StockIQ v6.6.86 &middot; Stand Januar 2027</div>
   <button type="button" id="hilfe-kurz-k" class="dd-knopf" onclick="meZiel('kurz')" style="margin-bottom:12px">Zur Kurzanleitung</button>
   <details class="hilfe-ab" id="hilfe-monat"><summary>So arbeitet die Regel</summary><div class="hilfe-in">
     <div id="hilfe-monat-text"></div>
@@ -642,6 +650,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
         </tr>
       </thead>
       <tbody>
+<tr><td style="padding:5px 8px;color:#00e57a">v6.6.86</td><td style="padding:5px 8px;color:var(--mut)">Tab &bdquo;Deine Daten&ldquo;, Buchung ETF: Ein Feld &bdquo;Papier&ldquo; sucht nach Name, K&uuml;rzel oder ISIN, darunter steht immer &bdquo;Nicht dabei? Selbst eintragen&ldquo;. Die Seite pr&uuml;ft die ISIN und sagt vor dem Speichern, wenn ein Papier keinen Kurs hat. Anzahl und Kurs d&uuml;rfen Komma oder Punkt haben, der Betrag steht zur Kontrolle darunter. Art der Buchung und Klasse stehen auf Deutsch. Die Kachel Gesamtdepot nennt ETF ohne Kurs, die zum Kaufpreis z&auml;hlen. Neu in der ETF-Liste, nur zur Beobachtung: EXXT.DE und XDEW.DE. Kaufregel, Rang, Sperren, Kosten und gespeicherte Werte unver&auml;ndert.</td><td style="padding:5px 8px;color:var(--mut)">02.01.2027</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.85</td><td style="padding:5px 8px;color:var(--mut)">Portfolio: neue Kachel &bdquo;Rendite 12 Monate&ldquo; mit dem Welt-ETF daneben, ohne den Einfluss von K&auml;ufen und Verk&auml;ufen und mit Dividenden; die Erkl&auml;rung l&auml;sst sich antippen. Drawdown z&auml;hlt K&auml;ufe und Verk&auml;ufe nicht mehr mit. Die sieben Kacheln sind neu angeordnet. Hinweis an einer ETF-Position, wenn K&uuml;rzel und ISIN der Buchung nicht zusammenpassen. Kaufregel, Rang, Sperren, Kosten und gespeicherte Werte unver&auml;ndert.</td><td style="padding:5px 8px;color:var(--mut)">02.01.2027</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.84</td><td style="padding:5px 8px;color:var(--mut)">Tab &bdquo;Deine Daten&ldquo;: &bdquo;Sicherung und anderes Ger&auml;t&ldquo; bringt Deine Daten auf ein anderes Ger&auml;t, &uuml;ber &bdquo;Teilen&ldquo; oder als Datei. Vor dem &Uuml;bernehmen stehen beide St&auml;nde nebeneinander; fehlt in der Datei etwas, das auf diesem Ger&auml;t steht, warnt die Seite. &bdquo;R&uuml;ckg&auml;ngig&ldquo; stellt den alten Stand wieder her, ein Schreibfehler ebenfalls. Ein Ger&auml;t ohne Bestand bietet &bdquo;Daten &uuml;bernehmen&ldquo; an. Kaufregel, Rang, Sperren, Kosten und Rechnung unver&auml;ndert.</td><td style="padding:5px 8px;color:var(--mut)">02.01.2027</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.83</td><td style="padding:5px 8px;color:var(--mut)">Tab &bdquo;Deine Daten&ldquo;: Fehlende Angaben f&uuml;hren direkt zum Feld, Bargeld und Werte au&szlig;erhalb haben je ein eigenes Datum. Die Auswahl der Anleihen zeigt alle Papiere mit Laufzeit, geordnet nach Deiner Laufzeitgrenze; die Grenze steht direkt darunter und gilt f&uuml;r Dein Profil. Neue Buchungen nur noch in EUR laut Abrechnung Deiner Bank; f&uuml;r &auml;ltere Buchungen in anderer W&auml;hrung wird kein Gewinn mehr gerechnet, Einstand und Gewinn nennen ihre Zahl. Geldmarkt-ETF stehen im Portfolio unter Cash / Geldmarkt. Kaufregel, Rang, Sperren, Kosten und gespeicherte Werte unver&auml;ndert.</td><td style="padding:5px 8px;color:var(--mut)">02.01.2027</td></tr>
@@ -757,7 +766,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 <div id="p8" style="display:none;padding:14px">
   <div style="font-size:18px;font-weight:800;margin-bottom:4px">&#128200; Portfolio</div>
   <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:14px">
-    Einzeltitel und ETF &middot; Wertentwicklung &middot; v6.6.85
+    Einzeltitel und ETF &middot; Wertentwicklung &middot; v6.6.86
   </div>
   <div id="dp-summary"></div>
   <div id="bank-p8" class="bank-z"></div>
@@ -823,12 +832,12 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 <div class="dd-punkt" id="dd-p-buchung"><div class="dd-zeile"><span class="dd-name" id="dd-n-buchung">Kauf oder Verkauf nachtragen</span><span class="dd-stand" id="dd-s-buchung"></span><button type="button" class="dd-knopf" id="dd-k-buchung" data-t="Eintragen" aria-expanded="false" onclick="ddKnopf('buchung')">Eintragen</button></div><div class="dd-feld" id="dd-f-buchung" style="display:none">
     <details id="dp-add-box" class="best-add" open><summary>&#43; Buchung Einzeltitel</summary><div style="margin-top:10px;padding:12px;background:#0a1220;border:1px solid #1a2a3a;border-radius:10px">
     <div style="margin-bottom:8px">
-      <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:3px">TRANSAKTIONSTYP</div>
+      <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:3px">ART DER BUCHUNG</div>
       <select id="dp-typ" onchange="dpTypChange()" style="width:100%;box-sizing:border-box;background:#0a1628;border:1px solid #1a3050;border-radius:6px;padding:7px 9px;color:#dce8f5;font-size:12px;font-family:monospace">
-        <option value="BUY" selected>BUY &#8211; Erstposition</option>
-        <option value="ADD">ADD &#8211; Nachkauf</option>
-        <option value="TRIM">TRIM &#8211; Teilverkauf</option>
-        <option value="SELL">SELL &#8211; Vollverkauf</option>
+        <option value="BUY" selected>Erstkauf</option>
+        <option value="ADD">Nachkauf</option>
+        <option value="TRIM">Teilverkauf</option>
+        <option value="SELL">Verkauf alles</option>
       </select>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
@@ -846,12 +855,12 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
       </div>
       <div>
         <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:3px">ANZAHL ANTEILE</div>
-        <input id="dp-shares" type="number" min="0" step="0.001" placeholder="z.B. 10"
+        <input id="dp-shares" type="text" inputmode="decimal" autocomplete="off" oninput="buchBetrag('dp')" placeholder="z.B. 10"
           style="width:100%;box-sizing:border-box;background:#0a1628;border:1px solid #1a3050;border-radius:6px;padding:7px 9px;color:#dce8f5;font-size:13px;font-family:monospace">
       </div>
       <div>
         <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:3px">KAUFKURS (EUR)</div>
-        <input id="dp-buy-price" type="number" min="0" step="0.01" placeholder="z.B. 150.00"
+        <input id="dp-buy-price" type="text" inputmode="decimal" autocomplete="off" oninput="buchBetrag('dp')" placeholder="z.B. 150,00"
           style="width:100%;box-sizing:border-box;background:#0a1628;border:1px solid #1a3050;border-radius:6px;padding:7px 9px;color:#dce8f5;font-size:13px;font-family:monospace">
         <div class="buch-eur" style="font-size:10px;color:#9fb0c0;margin-top:3px;line-height:1.3">Kurs in EUR laut Abrechnung Deiner Bank.</div>
       </div>
@@ -861,46 +870,46 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
           style="width:100%;box-sizing:border-box;background:#0a1628;border:1px solid #1a3050;border-radius:6px;padding:7px 9px;color:#dce8f5;font-size:13px;font-family:monospace">
       </div>
     </div>
+    <div id="dp-betrag" class="buch-betrag" role="status"></div>
     <div id="dp-herkunft-grp" class="buch-herkunft" style="margin-bottom:8px;font-size:11px;color:#cfe0f0;line-height:1.8"></div>
     <div id="dp-stand-hint" class="buch-stand-hint" style="display:none;margin-bottom:8px;font-family:monospace;font-size:10px;color:#ffab00"></div>
     <button onclick="dpAdd()" style="width:100%;background:#2d7dd2;border:none;color:#fff;font-size:12px;font-weight:700;padding:9px;border-radius:8px;cursor:pointer">&#43; Buchung speichern</button>
     <div id="dp-add-hint" style="display:none;margin-top:8px;font-family:monospace;font-size:10px;color:#ffab00"></div>
     </div></details>
-    <details id="etf-add-box" class="best-add"><summary>&#43; Buchung ETF</summary><div style="margin-top:10px;padding:12px;background:#0a1220;border:1px solid #1a2a3a;border-radius:10px">
+    <details id="etf-add-box" class="best-add" onfocusin="etfFokusWeg(event)"><summary>&#43; Buchung ETF</summary><div style="margin-top:10px;padding:12px;background:#0a1220;border:1px solid #1a2a3a;border-radius:10px">
     <div style="margin-bottom:8px">
-      <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:3px">TRANSAKTIONSTYP</div>
+      <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:3px">ART DER BUCHUNG</div>
       <select id="etf-typ" onchange="etfTypChange()" style="width:100%;box-sizing:border-box;background:#0a1628;border:1px solid #1a3050;border-radius:6px;padding:7px 9px;color:#dce8f5;font-size:12px;font-family:monospace">
-        <option value="BUY" selected>BUY &#8211; Erstposition</option>
-        <option value="ADD">ADD &#8211; Nachkauf</option>
-        <option value="TRIM">TRIM &#8211; Teilverkauf</option>
-        <option value="SELL">SELL &#8211; Vollverkauf</option>
+        <option value="BUY" selected>Erstkauf</option>
+        <option value="ADD">Nachkauf</option>
+        <option value="TRIM">Teilverkauf</option>
+        <option value="SELL">Verkauf alles</option>
       </select>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
-      <div id="etf-sel-existing-grp" style="display:none;grid-column:1 / -1">
-        <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:3px">POSITION (aus ETF-Bestand)</div>
-        <select id="etf-sel-existing" style="width:100%;box-sizing:border-box;background:#0a1628;border:1px solid #1a3050;border-radius:6px;padding:7px 9px;color:#dce8f5;font-size:11px;font-family:monospace">
-          <option value="">-- Position w&auml;hlen --</option>
-        </select>
-      </div>
-      <div id="etf-core-grp" style="grid-column:1 / -1">
-        <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:3px">ETF (AUS DEN TAGESDATEN)</div>
-        <select id="etf-sel-core" onchange="etfCoreChange()" style="width:100%;box-sizing:border-box;background:#0a1628;border:1px solid #1a3050;border-radius:6px;padding:7px 9px;color:#dce8f5;font-size:11px;font-family:monospace">
-          <option value="">-- ETF w&auml;hlen --</option>
-          <option value="__free__">-- Freie Eingabe --</option>
-        </select>
+      <div id="etf-papier-grp" style="grid-column:1 / -1">
+        <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:3px"><label for="etf-papier">PAPIER</label></div>
+        <input id="etf-papier" type="text" placeholder="Name, K&uuml;rzel oder ISIN" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" aria-controls="etf-treffer"
+          oninput="etfPapierTipp()" onfocus="etfTreffer(true)" onclick="etfTreffer(true)" onkeydown="if(event.keyCode===27)etfTreffer(false)"
+          style="width:100%;box-sizing:border-box;background:#0a1628;border:1px solid #1a3050;border-radius:6px;padding:7px 9px;color:#dce8f5;font-size:13px;font-family:monospace">
+        <div id="etf-treffer" style="display:none"></div>
+        <div id="etf-papier-msg" class="etf-msg" role="status"></div>
+        <a href="#" id="etf-selbst" class="dd-link" onclick="etfSelbst();return false" style="display:inline-block;padding:6px 0;font-size:12px;color:#00c8f0">Nicht dabei? Selbst eintragen</a>
       </div>
     </div>
     <div id="etf-free-grp" style="display:none;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
       <div>
-        <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:3px">SYMBOL (yfinance)</div>
-        <input id="etf-symbol" type="text" placeholder="z.B. VANF.DE" maxlength="16"
+        <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:3px"><label for="etf-symbol">K&Uuml;RZEL BEI YAHOO</label></div>
+        <input id="etf-symbol" type="text" placeholder="z.B. EXXT.DE" maxlength="16" autocomplete="off" spellcheck="false" oninput="etfFreiPruef(false)" onchange="etfFreiPruef(true)"
           style="width:100%;box-sizing:border-box;background:#0a1628;border:1px solid #1a3050;border-radius:6px;padding:7px 9px;color:#dce8f5;font-size:13px;font-family:monospace;text-transform:uppercase">
+        <div style="font-size:10px;color:#9fb0c0;margin-top:3px;line-height:1.3">Zum Beispiel EXXT.DE f&uuml;r Xetra. Du findest es auf finance.yahoo.com &uuml;ber die ISIN.</div>
+        <div id="etf-symbol-msg" class="etf-msg" role="status"></div>
       </div>
       <div>
         <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:3px">ISIN</div>
-        <input id="etf-isin" type="text" placeholder="z.B. IE00..." maxlength="12"
+        <input id="etf-isin" type="text" placeholder="z.B. IE00..." maxlength="20" autocomplete="off" spellcheck="false" oninput="etfFreiPruef(false)" onchange="etfFreiPruef(true)"
           style="width:100%;box-sizing:border-box;background:#0a1628;border:1px solid #1a3050;border-radius:6px;padding:7px 9px;color:#dce8f5;font-size:13px;font-family:monospace;text-transform:uppercase">
+        <div id="etf-isin-msg" class="etf-msg" role="status"></div>
       </div>
       <div>
         <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:3px">NAME</div>
@@ -910,35 +919,36 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
       <div>
         <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:3px">KLASSE</div>
         <select id="etf-cls" style="width:100%;box-sizing:border-box;background:#0a1628;border:1px solid #1a3050;border-radius:6px;padding:7px 9px;color:#dce8f5;font-size:12px;font-family:monospace">
-          <option value="E">E &#8211; Equity</option>
-          <option value="A">A &#8211; Aggregate/Bond</option>
-          <option value="G">G &#8211; Gold</option>
-          <option value="R">R &#8211; Rohstoffe</option>
-          <option value="D">D &#8211; Bitcoin</option>
-          <option value="C">C &#8211; Geldmarkt</option>
+          <option value="E">Aktien</option>
+          <option value="A">Anleihen</option>
+          <option value="G">Gold</option>
+          <option value="R">Rohstoffe</option>
+          <option value="D">Bitcoin</option>
+          <option value="C">Geldmarkt</option>
         </select>
       </div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
       <div>
         <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:3px">ANZAHL ANTEILE</div>
-        <input id="etf-shares" type="number" min="0" step="0.001" placeholder="z.B. 10"
+        <input id="etf-shares" type="text" inputmode="decimal" autocomplete="off" oninput="buchBetrag('etf')" placeholder="z.B. 10"
           style="width:100%;box-sizing:border-box;background:#0a1628;border:1px solid #1a3050;border-radius:6px;padding:7px 9px;color:#dce8f5;font-size:13px;font-family:monospace">
       </div>
       <div>
         <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:3px">KURS (EUR)</div>
-        <input id="etf-price" type="number" min="0" step="0.01" placeholder="z.B. 45.00"
+        <input id="etf-price" type="text" inputmode="decimal" autocomplete="off" oninput="buchBetrag('etf')" placeholder="z.B. 45,00"
           style="width:100%;box-sizing:border-box;background:#0a1628;border:1px solid #1a3050;border-radius:6px;padding:7px 9px;color:#dce8f5;font-size:13px;font-family:monospace">
         <div class="buch-eur" style="font-size:10px;color:#9fb0c0;margin-top:3px;line-height:1.3">Kurs in EUR laut Abrechnung Deiner Bank.</div>
       </div>
       <div>
         <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:3px">DATUM</div>
-        <input id="etf-date" type="date" onchange="buchHinweis('etf')" oninput="buchHinweis('etf')"
+        <input id="etf-date" type="date"
           style="width:100%;box-sizing:border-box;background:#0a1628;border:1px solid #1a3050;border-radius:6px;padding:7px 9px;color:#dce8f5;font-size:13px;font-family:monospace">
       </div>
     </div>
+    <div id="etf-betrag" class="buch-betrag" role="status"></div>
     <div id="etf-herkunft-grp" class="buch-herkunft" style="margin-bottom:8px;font-size:11px;color:#cfe0f0;line-height:1.8"></div>
-    <div id="etf-stand-hint" class="buch-stand-hint" style="display:none;margin-bottom:8px;font-family:monospace;font-size:10px;color:#ffab00"></div>
+    <div id="etf-kurs-hint" class="etf-msg" role="status"></div>
     <button onclick="etfAdd()" style="width:100%;background:#2d7dd2;border:none;color:#fff;font-size:12px;font-weight:700;padding:9px;border-radius:8px;cursor:pointer">&#43; Buchung speichern</button>
     </div></details>
 </div></div>
@@ -974,7 +984,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   <div id="dd-park" style="display:none"><div id="best-aus-body"></div></div>
 </div><!-- Ende p10 Deine Daten -->
 
-<div style="font-family:monospace;font-size:10px;color:var(--mut);text-align:center;padding:8px">StockIQ v6.6.85 &middot; Claude (Anthropic) &middot; Januar 2027</div>
+<div style="font-family:monospace;font-size:10px;color:var(--mut);text-align:center;padding:8px">StockIQ v6.6.86 &middot; Claude (Anthropic) &middot; Januar 2027</div>
 
 <!-- ============================================================
      CORE DATA & SCORING
@@ -3868,7 +3878,7 @@ function loadScores() {
         }
         if ((mac.gold_eur || mac.silver_eur) && typeof rGSR === 'function') { rGSR(); }
       }
-      var PAGE_VERSION = 'v6.6.85';
+      var PAGE_VERSION = 'v6.6.86';
       window.SIQ_PAGE_VERSION = PAGE_VERSION;  /* S572 A-4: meta.page_version im Exportpaket */
       if (mac && mac.dashboard_version
           && mac.dashboard_version !== PAGE_VERSION
@@ -5165,94 +5175,125 @@ function etfLoad(){
 }
 
 /* ==== ETF-UI-Logik (S119 E3) ==== */
-function etfFindCore(sym){
-  var e = etfEintrag(sym);  /* S490: aus etf_rang; Form {sym,isin,cls,name} fuer etfAdd unveraendert */
-  return e ? {sym:e.symbol, isin:e.isin||'', cls:e.klasse||'', name:e.name||e.symbol} : null;
-}
-
-/* S490 A-6: alle ETFs des Blocks ausser rolle AUSWEIS, nach Rollenreihenfolge, dann Symbol;
-   die laufende Auswahl bleibt beim Neuaufbau (Aufruf auch nach loadScores) erhalten. */
-function etfFillCoreSelect(){
-  var sel = document.getElementById('etf-sel-core');
-  if(!sel) return;
-  var alt = sel.value || '', da = false, i, e;
-  var l = etfListe().filter(function(x){ return x && x.symbol && x.rolle !== 'AUSWEIS'; });
+/* S793 B-6: EIN Feld Papier. Gesucht wird in Bestand und Tagesliste (alle Rollen, auch AUSWEIS) nach Name, Kuerzel, ISIN.
+   ETF_WAHL = gewaehltes Papier {sym,isin,cls,name}; ETF_FREI = Felder zum Selbsteintragen offen. */
+var ETF_WAHL=null,ETF_FREI=false;
+function elTxt(id,h){ var x=document.getElementById(id); if(x){ x.innerHTML=h; x.style.display=h?'block':'none'; } }
+function elVal(id,v){ var x=document.getElementById(id); if(!x) return ''; if(v!==undefined) x.value=v; return String(x.value||''); }
+function etfTyp(){ return (elVal('etf-typ')||'BUY').toUpperCase(); }
+function etfPos(sym){ var i; for(i=0;i<ETF_POSITIONS.length;i++) if(ETF_POSITIONS[i].t===sym) return ETF_POSITIONS[i]; return null; }
+function etfPapiere(typ){
+  var o=[],i,p,e,l=etfListe().filter(function(x){ return x&&x.symbol; }),nur=(typ==='TRIM'||typ==='SELL');
+  for(i=0;i<ETF_POSITIONS.length;i++){ p=ETF_POSITIONS[i]; e=etfEintrag(p.t); o.push({sym:p.t,isin:p.isin||(e&&e.isin)||'',cls:p.cls||(e&&e.klasse)||'',name:(e&&e.name)||p.name||p.t,da:true}); }
+  if(nur) return o;
   l.sort(etfCmpRolle);
-  var html = '<option value="">-- ETF w\u00e4hlen --</option>';
-  for(i=0;i<l.length;i++){
-    e = l[i];
-    if(e.symbol === alt) da = true;
-    html += '<option value="' + etfEsc(e.symbol) + '">' + etfEsc(e.symbol) + ' - ' + etfEsc(e.name) + ' (' + etfEsc(e.klasse) + ')</option>';
-  }
-  html += '<option value="__free__">-- Freie Eingabe --</option>';
-  sel.innerHTML = html;
-  if(da || alt === '__free__') sel.value = alt;
+  for(i=0;i<l.length;i++) if(!etfPos(l[i].symbol)) o.push({sym:l[i].symbol,isin:l[i].isin||'',cls:l[i].klasse||'',name:l[i].name||l[i].symbol,da:false});
+  return o;
 }
-
-function etfFillExisting(){
-  var sel = document.getElementById('etf-sel-existing');
-  if(!sel) return;
-  var html = '<option value="">-- Position w\u00e4hlen --</option>';
-  var i;
-  for(i=0;i<ETF_POSITIONS.length;i++){
-    var p = ETF_POSITIONS[i];
-    html += '<option value="' + p.t + '">' + p.t + ' -- ' + p.name + '</option>';
-  }
-  i = sel.value; sel.innerHTML = html; sel.value = i; if(sel.selectedIndex < 0) sel.value = '';  /* S787: laufende Auswahl bleibt */
+function etfFinde(txt,typ){
+  var w=String(txt||'').toLowerCase().split(/\s+/).filter(function(x){ return x; });
+  return etfPapiere(typ).filter(function(p){ var h=(p.sym+' '+p.name+' '+p.isin).toLowerCase(),i; for(i=0;i<w.length;i++) if(h.indexOf(w[i])<0) return false; return true; });
 }
-
-/* Typ-Umschaltung: BUY/ADD -> Baustein-Auswahl; TRIM/SELL -> Bestand-Auswahl */
-function etfTypChange(){
-  var typ = (document.getElementById('etf-typ')||{}).value || 'BUY';
-  var isBuy = (typ === 'BUY');  /* S532: wie dpTypChange -- nur BUY waehlt aus der Liste */
-  var g;
-  g=document.getElementById('etf-sel-existing-grp'); if(g) g.style.display = isBuy ? 'none':'block';
-  g=document.getElementById('etf-core-grp'); if(g) g.style.display = isBuy ? 'block':'none';
-  if(isBuy) etfCoreChange();
-  else { var fg=document.getElementById('etf-free-grp'); if(fg) fg.style.display='none'; }
+var ETF_KL_WORT={E:'Aktien',A:'Anleihen',G:'Gold',R:'Rohstoffe',D:'Bitcoin',C:'Geldmarkt'};
+function etfTreffer(auf){
+  var el=document.getElementById('etf-treffer'),l,h='',i,p;
+  if(!el) return;
+  if(!auf){ el.style.display='none'; return; }
+  l=etfFinde(ETF_WAHL?'':elVal('etf-papier'),etfTyp());
+  for(i=0;i<l.length;i++){ p=l[i]; h+='<button type="button" data-sym="'+etfEsc(p.sym)+'" onclick="etfWaehle(this.getAttribute(\'data-sym\'))">'+etfEsc(p.name)+'<small>'+etfEsc(p.sym)+(p.isin?' &middot; '+etfEsc(p.isin):'')+(ETF_KL_WORT.hasOwnProperty(p.cls)?' &middot; '+ETF_KL_WORT[p.cls]:'')+(p.da?' &middot; im Bestand':'')+'</small></button>'; }
+  if(!h) h='<div style="padding:8px 9px;font-size:11px;color:#9fb0c0">'+((etfTyp()==='TRIM'||etfTyp()==='SELL')?'Im Bestand nicht gefunden.':'Nicht in der Liste.')+'</div>';
+  el.innerHTML=h; el.style.display='block';
 }
-
-/* Kern-Auswahl -> Freifelder ein/aus */
-function etfCoreChange(){
-  var v = (document.getElementById('etf-sel-core')||{}).value || '';
-  var fg = document.getElementById('etf-free-grp');
-  if(fg) fg.style.display = (v === '__free__') ? 'grid' : 'none';
-  /* S490 A-6: Auswahl aus der Liste setzt Symbol/ISIN/Name/Klasse aus dem Eintrag (etf_rang) */
-  var c = (v && v !== '__free__') ? etfFindCore(v) : null, f = {'etf-symbol':'sym', 'etf-isin':'isin', 'etf-name':'name', 'etf-cls':'cls'}, k, el;
-  if(!c) return;
-  for(k in f){
-    if(!f.hasOwnProperty(k)) continue;
-    el = document.getElementById(k);
-    if(el) el.value = c[f[k]];
-  }
+function etfFokusWeg(ev){ var g=document.getElementById('etf-papier-grp'); if(g&&ev&&ev.target&&!g.contains(ev.target)) etfTreffer(false); }
+function etfPapierTipp(){ ETF_WAHL=null; elTxt('etf-papier-msg',''); elTxt('etf-kurs-hint',''); etfTreffer(true); }
+function etfFreiZeigen(an){ var g=document.getElementById('etf-free-grp'); ETF_FREI=an; if(g) g.style.display=an?'grid':'none'; }
+function etfWaehle(sym){
+  var l=etfPapiere('ADD'),i;
+  for(i=0;i<l.length;i++) if(l[i].sym===sym) ETF_WAHL={sym:l[i].sym,isin:l[i].isin,cls:l[i].cls,name:l[i].name};
+  if(!ETF_WAHL||ETF_WAHL.sym!==sym) return false;
+  elVal('etf-papier',ETF_WAHL.name+' ('+sym+')');
+  etfFreiZeigen(false); etfTreffer(false); etfPapierStand();
+  return true;
 }
+/* Selbst eintragen: der Suchtext wandert in das passende Feld */
+function etfSelbst(){
+  var q=elVal('etf-papier').trim(),x;
+  etfTreffer(false); elTxt('etf-papier-msg','');
+  if(etfTyp()==='TRIM'||etfTyp()==='SELL'){ elTxt('etf-papier-msg','Verkaufen kannst Du nur, was im Bestand steht. Trage zuerst den Kauf ein.<button type="button" onclick="etfTypSetzen(\'BUY\');etfSelbst()">Kauf eintragen</button>'); return; }
+  if(!ETF_WAHL&&q) elVal(/^[A-Za-z]{2}[A-Za-z0-9]{10}$/.test(q)?'etf-isin':(/^\S+\.[A-Za-z]{1,3}$/.test(q)?'etf-symbol':'etf-name'),q);
+  ETF_WAHL=null; elVal('etf-papier',''); etfFreiZeigen(true); etfFreiPruef(true);
+  x=document.getElementById('etf-symbol'); if(x&&x.focus) x.focus();
+}
+function etfTypSetzen(t){ elVal('etf-typ',t); etfTypChange(); }
+function etfTypChange(){ var t=etfTyp(); if((t==='TRIM'||t==='SELL')&&ETF_FREI) etfFreiZeigen(false); etfTreffer(false); etfPapierStand(); }
+/* Art der Buchung gegen Bestand: Frage am Feld statt Abweisung beim Speichern. true = passt */
+function etfArtFrage(sym){
+  var t=etfTyp(),da=!!etfPos(sym),h='';
+  if(t==='ADD'&&!da) h='Dieses Papier h&auml;ltst Du noch nicht. Als Erstkauf eintragen?<button type="button" onclick="etfTypSetzen(\'BUY\')">Ja, als Erstkauf</button>';
+  else if(t==='BUY'&&da) h='Dieses Papier h&auml;ltst Du schon. Als Nachkauf eintragen?<button type="button" onclick="etfTypSetzen(\'ADD\')">Ja, als Nachkauf</button>';
+  else if((t==='TRIM'||t==='SELL')&&!da) h='Dieses Papier steht nicht in Deinem Bestand.';
+  elTxt('etf-papier-msg',h);
+  return !h;
+}
+function etfPapierStand(){
+  var s=ETF_WAHL?ETF_WAHL.sym:(ETF_FREI?elVal('etf-symbol').toUpperCase().trim():'');
+  if(s) etfArtFrage(s); else elTxt('etf-papier-msg','');
+  elTxt('etf-kurs-hint',s?etfKursFehltTxt(s):'');
+}
+/* S793 B-4: Satz vor dem Speichern und an der Position; '' = Kurs da oder Tagesdaten noch nicht geladen */
+function etfKursFehltTxt(sym){
+  if(!etfListe().length||etfKurs(sym)) return '';
+  return etfEintrag(sym)?'F&uuml;r dieses Papier fehlt heute der Kurs. Gewinn und Rendite fehlen, bis er wieder da ist.'
+    :'F&uuml;r dieses Papier hat die Seite noch keinen Kurs. Gewinn und Rendite fehlen, bis es in die Liste aufgenommen ist.';
+}
+/* S793 B-3: Aufbau und Pruefziffer (ISO 6166: Buchstaben als Zahl 10 bis 35, dann Luhn) */
+function isinNorm(s){ return String(s||'').replace(/\s/g,'').toUpperCase(); }
+function isinOk(s){
+  var z='',i,n,q=0,c;
+  if(!/^[A-Z]{2}[A-Z0-9]{9}[0-9]$/.test(s)) return false;
+  for(i=0;i<12;i++){ c=s.charCodeAt(i); z+=c>64?String(c-55):s.charAt(i); }
+  for(i=0;i<z.length;i++){ n=parseInt(z.charAt(z.length-1-i),10); if(i%2===1){ n*=2; if(n>9) n-=9; } q+=n; }
+  return q%10===0;
+}
+/* Kuerzel zu einer ISIN aus Tagesliste oder Stammdaten (B-2) */
+function etfSymZuIsin(s){
+  var l=etfListe(),i;
+  if(!s) return '';
+  for(i=0;i<l.length;i++) if(l[i]&&l[i].symbol&&isinNorm(l[i].isin)===s) return l[i].symbol;
+  l=(typeof _etfStamm!=='undefined'&&_etfStamm&&_etfStamm.etf)?_etfStamm.etf:[];
+  for(i=0;i<l.length;i++) if(l[i]&&l[i].symbol&&isinNorm(l[i].isin)===s) return l[i].symbol;
+  return '';
+}
+/* fertig = Feld verlassen: erst dann die Meldungen, die beim Tippen stoeren wuerden */
+function etfFreiPruef(fertig){
+  var s=elVal('etf-symbol').toUpperCase().trim(),n=isinNorm(elVal('etf-isin')),v,h='';
+  if(fertig&&!n&&isinOk(s)){ n=s; s=''; elVal('etf-isin',n); elVal('etf-symbol',''); }
+  v=etfSymZuIsin(n);
+  if(!v&&s&&etfEintrag(s)) v=s;
+  if(v) h='Gemeint ist '+etfEsc(v)+'?<button type="button" data-sym="'+etfEsc(v)+'" onclick="etfUebernehmen(this.getAttribute(\'data-sym\'))">&Uuml;bernehmen</button>';
+  else if(n&&(fertig||n.length>=12)&&!isinOk(n)) h='Die ISIN stimmt nicht. Pr&uuml;fe sie in Deinem Depotauszug.';
+  elTxt('etf-isin-msg',h);
+  if(s) elTxt('etf-symbol-msg','');
+  if(fertig||!s){ if(s) etfArtFrage(s); else elTxt('etf-papier-msg',''); elTxt('etf-kurs-hint',s?etfKursFehltTxt(s):''); }
+}
+function etfUebernehmen(sym){ if(etfWaehle(sym)){ elVal('etf-symbol',''); elVal('etf-isin',''); elVal('etf-name',''); elTxt('etf-isin-msg',''); return; } elVal('etf-symbol',sym); etfFreiPruef(true); }
 
 function etfAdd(){
-  var typ = ((document.getElementById('etf-typ')||{}).value || 'BUY').toUpperCase();
-  var sym='', name='', cls='', isin='';
-  if(typ === 'BUY'){
-    var coreVal = (document.getElementById('etf-sel-core')||{}).value || '';
-    if(coreVal === '__free__'){
-      sym  = ((document.getElementById('etf-symbol')||{}).value||'').toUpperCase().trim();
-      isin = ((document.getElementById('etf-isin')||{}).value||'').toUpperCase().trim();
-      name = ((document.getElementById('etf-name')||{}).value||'').trim() || sym;
-      cls  = (document.getElementById('etf-cls')||{}).value || 'E';
-    } else if(coreVal){
-      var c = etfFindCore(coreVal);
-      if(c){ sym=c.sym; name=c.name; cls=c.cls; isin=c.isin; }
-    }
+  var typ=etfTyp(),sym='',name='',cls='',isin='',w,l;
+  if(ETF_FREI){
+    sym=elVal('etf-symbol').toUpperCase().trim(); isin=isinNorm(elVal('etf-isin')); name=elVal('etf-name').trim()||sym; cls=elVal('etf-cls')||'E';
+    if(!sym){ elTxt('etf-symbol-msg','Bitte das K&uuml;rzel eintragen.'); w=document.getElementById('etf-symbol'); if(w&&w.focus) w.focus(); return; }
   } else {
-    sym = (document.getElementById('etf-sel-existing')||{}).value || '';
-    var ex = null, xi;
-    for(xi=0;xi<ETF_POSITIONS.length;xi++){ if(ETF_POSITIONS[xi].t === sym){ ex=ETF_POSITIONS[xi]; break; } }
-    if(ex){ name=ex.name; cls=ex.cls; isin=ex.isin; }
+    if(!ETF_WAHL&&elVal('etf-papier').trim()){ l=etfFinde(elVal('etf-papier'),typ); if(l.length===1) etfWaehle(l[0].sym); }
+    if(!ETF_WAHL){ elTxt('etf-papier-msg','Bitte w&auml;hle ein Papier oder trage es selbst ein.'); w=document.getElementById('etf-papier'); if(w&&w.focus) w.focus(); return; }
+    w=etfPos(ETF_WAHL.sym); sym=ETF_WAHL.sym; name=ETF_WAHL.name; cls=ETF_WAHL.cls; isin=ETF_WAHL.isin;
+    if(w&&typ!=='BUY'){ name=w.name; cls=w.cls; isin=w.isin; }
   }
-  var shares = parseFloat((document.getElementById('etf-shares')||{}).value);
-  var price  = parseFloat((document.getElementById('etf-price')||{}).value);
+  if(!etfArtFrage(sym)) return;
+  var shares=zahlLesen(elVal('etf-shares')),price=zahlLesen(elVal('etf-price'));
   var dt     = (document.getElementById('etf-date')||{}).value;
   var cur    = 'EUR';  /* S790 F-4 */
 
-  if(!sym){ alert('Bitte Baustein waehlen oder Symbol eingeben.'); return; }
   if(!shares || shares <= 0){ alert('Anzahl ungueltig.'); return; }
   if(!price || price <= 0){ alert('Kurs ungueltig.'); return; }
   if(!dt){ alert('Datum fehlt.'); return; }
@@ -5270,10 +5311,11 @@ function etfAdd(){
   if(etfTxSave(tx)===false) return;
   etfLoad();
   etfRender();
-  etfFillExisting();
   /* Eingabefelder leeren */
-  var ids=['etf-shares','etf-price','etf-date','etf-symbol','etf-isin','etf-name'], ii;
+  ETF_WAHL=null; etfFreiZeigen(false); etfPapierStand();
+  var ids=['etf-papier','etf-shares','etf-price','etf-date','etf-symbol','etf-isin','etf-name'], ii;
   for(ii=0;ii<ids.length;ii++){ var el=document.getElementById(ids[ii]); if(el) el.value=''; }
+  buchBetrag('etf'); elTxt('etf-isin-msg',''); elTxt('etf-symbol-msg','');
   buchFormLeeren('etf');
 }
 
@@ -5372,7 +5414,8 @@ function etfRangTxt(e){
 
 /* S792 N-2: ISIN der Buchung passt nicht zur ISIN des Kuerzels (etf_rang) -- nur Hinweis, keine Sperre */
 function etfIsinFalsch(p,e){ function n(x){ return String(x||'').replace(/\s/g,'').toUpperCase(); } return !!(e&&n(p.isin)&&n(e.isin)&&n(p.isin)!==n(e.isin)); }
-function etfIsinZeile(p,e,nc,bg){ return etfIsinFalsch(p,e)?'<tr class="best-isin" style="background:'+bg+'"><td colspan="'+nc+'" style="padding:0 6px 5px"><div style="position:-webkit-sticky;position:sticky;left:6px;width:280px;white-space:normal;color:#ffcf70;font-size:10px;line-height:1.3">K&uuml;rzel und ISIN passen nicht zusammen. Pr&uuml;fe das Papier in Deinem Depotauszug.</div></td></tr>':''; }
+function etfHinwZeile(cls,s,nc,bg){ return s?'<tr class="'+cls+'" style="background:'+bg+'"><td colspan="'+nc+'" style="padding:0 6px 5px"><div style="position:-webkit-sticky;position:sticky;left:6px;width:280px;white-space:normal;color:#ffcf70;font-size:10px;line-height:1.3">'+s+'</div></td></tr>':''; }
+function etfIsinZeile(p,e,nc,bg){ return etfHinwZeile('best-isin',etfIsinFalsch(p,e)?'K&uuml;rzel und ISIN passen nicht zusammen. Pr&uuml;fe das Papier in Deinem Depotauszug.':'',nc,bg); }
 function etfRenderTable(){
   var el=document.getElementById('etf-holdings'),leg=document.getElementById('etf-legende');
   if(!el) return;
@@ -5406,7 +5449,7 @@ function etfRenderTable(){
       c.rang='<td class="etf-rang" style="padding:5px 6px;text-align:center;color:#dce8f5">'+etfRangTxt(e)+'</td>';
       h+='<tr class="etf-pos" data-sym="'+etfEsc(p.t)+'" style="background:'+(idx%2===0?'#0a1628':'#0c1a2e')+'">';
       for(z=0;z<folge.length;z++) h+=c[folge[z]];
-      h+='</tr>'+bestFremdZeile(p,folge.length,idx%2===0?'#0a1628':'#0c1a2e')+etfIsinZeile(p,e,folge.length,idx%2===0?'#0a1628':'#0c1a2e');
+      h+='</tr>'+bestFremdZeile(p,folge.length,idx%2===0?'#0a1628':'#0c1a2e')+etfIsinZeile(p,e,folge.length,idx%2===0?'#0a1628':'#0c1a2e')+etfHinwZeile('best-ohnekurs',etfKursFehltTxt(p.t),folge.length,idx%2===0?'#0a1628':'#0c1a2e');
       idx++;
     }
   }
@@ -5531,7 +5574,7 @@ function etfRenderTxLog(){
   }
   el.innerHTML = out + '</table></div>';
 }
-/* S494 B-1: ETF-Storno. Neuberechnung wie etfImport (etfTxSave -> etfLoad -> etfRender -> etfFillExisting),
+/* S494 B-1: ETF-Storno. Neuberechnung wie etfImport (etfTxSave -> etfLoad -> etfRender),
    dazu Allok-Felder (allocPrefillFromEtf) und Depot-Risiko-Block (Soll liest den ETF-Bestand, S491). */
 function etfTxStorno(idx, el){
   var r = txStornoLauf(etfTxLoad(), idx, el);
@@ -5539,7 +5582,6 @@ function etfTxStorno(idx, el){
   if(etfTxSave(r.log)===false) return;
   etfLoad();
   etfRender();
-  try { etfFillExisting(); } catch(fe){}
   try { allocPrefillFromEtf(); } catch(ae){}
   alert('Buchung storniert: ' + r.txt);
 }
@@ -5593,7 +5635,6 @@ function etfImportData(data){
         if(etfTxSave(validTx)===false) return;
         etfLoad();
         etfRender();
-        try { etfFillExisting(); } catch(fe){}
         alert(validTx.length + ' ETF-Transaktionen importiert.');
         return;
       }
@@ -5616,7 +5657,6 @@ function etfImportData(data){
       if(etfTxSave(importTx)===false) return;
       etfLoad();
       etfRender();
-      try { etfFillExisting(); } catch(fe){}
       alert(valid.length + ' ETF-Positionen importiert.');
     } catch(err){
       alert('ETF-Import-Fehler: ' + err.message);
@@ -6107,7 +6147,33 @@ var BUCH_RANGBASIS='z';  /* Basis von rang12m (z_rang, Rangbasis 12+6 seit S701;
 var BUCH_DATUM_ID={dp:'dp-buy-date',etf:'etf-date',me:'me-datum'};
 function buchLaufDatum(){ var m=meMacro(); return (m&&typeof m.run_date==='string'&&/^\d{4}-\d{2}-\d{2}/.test(m.run_date))?m.run_date.substring(0,10):null; }
 function buchAbweichend(d,lauf){ return (typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&lauf)?(d!==lauf):null; }
-function buchHinweisTxt(lauf){ return 'Buchungsdatum und geladener Lauf weichen ab. Rang und Etikett stammen vom Lauf '+k1Datum(lauf)+'; die Auswertung nimmt den Stand des Ordertags aus der Datensenke.'; }
+function buchHinweisTxt(lauf){ return 'Rang und Signal in dieser Buchung stammen vom '+k1Datum(lauf)+', nicht vom Buchungstag. Menge, Kurs und Gewinn stimmen trotzdem.'; }  /* S793 B-5; bei ETF ohne Hinweis */
+/* S793 B-7: Zahl mit Komma oder Punkt. Beide Zeichen: das letzte trennt die Nachkommastellen, das andere Tausender in Dreiergruppen.
+   Ein Zeichen einmal: Nachkommastellen; mehrmals: Tausender. Sonst null, nie eine geratene Zahl. */
+function zahlLesen(s){
+  var t=String(s===null||s===undefined?'':s).replace(/[\s\u00a0\u202f']/g,'').replace(/(EUR|\u20ac)$/i,''),p=t.lastIndexOf('.'),k=t.lastIndexOf(','),d=p>k?'.':',',a=d==='.'?',':'.',g;
+  if(!/^(\d[\d.,]*|[.,]\d+)$/.test(t)) return null;
+  if(p<0&&k<0) return parseFloat(t);
+  g=t.split(d);
+  if(t.indexOf(a)<0&&g.length>2) return /^\d{1,3}([.,]\d{3})+$/.test(t)?parseFloat(t.replace(/[.,]/g,'')):null;
+  if(g.length!==2) return null;
+  if(t.indexOf(a)>=0&&!/^\d{1,3}([.,]\d{3})+$/.test(g[0])) return null;
+  return parseFloat((g[0].replace(/[.,]/g,'')||'0')+'.'+(g[1]||'0'));
+}
+function zahlDe(x,min,max){ return x.toLocaleString('de-DE',{minimumFractionDigits:min,maximumFractionDigits:max}); }
+/* Kontrolle unter den Feldern: Betrag, bei drei Stellen nach einem einzelnen Zeichen zusaetzlich die gelesene Zahl */
+var BUCH_ZAHL_ID={dp:['dp-shares','dp-buy-price'],etf:['etf-shares','etf-price']};
+function buchBetrag(px){
+  var el=document.getElementById(px+'-betrag'),a=BUCH_ZAHL_ID[px],z=[],i,r,h='',w=['Anzahl','Kurs'];
+  if(!el) return;
+  for(i=0;i<2;i++){
+    r=String((document.getElementById(a[i])||{}).value||''); z[i]=zahlLesen(r);
+    if(r.trim()&&z[i]===null) h+='<div style="color:#ffcf70">'+w[i]+': Das ist keine Zahl. Zum Beispiel 1.234,56.</div>';
+    else if(/^\s*[1-9]\d{0,2}[.,]\d{3}\s*$/.test(r)) h+='<div style="color:#ffcf70">'+w[i]+' gelesen als '+zahlDe(z[i],0,6)+'. F&uuml;r Tausend schreibe '+r.replace(/[\s.,]/g,'')+'.</div>';
+  }
+  if(z[0]>0&&z[1]>0) h='<div class="buch-zus">Zusammen '+zahlDe(z[0]*z[1],2,2)+' EUR</div>'+h;
+  el.innerHTML=h;
+}
 function buchHerkunftHtml(px,wert){
   var h='<span class="buch-herkunft-txt">Herkunft der Entscheidung:</span> ',k,n=0;
   for(k in BUCH_HERKUNFT) if(BUCH_HERKUNFT.hasOwnProperty(k)){
@@ -6201,8 +6267,8 @@ function dpAdd(){
   } else {
     tk = document.getElementById('dp-sel-existing').value;
   }
-  var shares = parseFloat(document.getElementById('dp-shares').value);
-  var buyPrc = parseFloat(document.getElementById('dp-buy-price').value);
+  var shares = zahlLesen(document.getElementById('dp-shares').value);  /* S793 B-7 */
+  var buyPrc = zahlLesen(document.getElementById('dp-buy-price').value);
   var buyDt  = document.getElementById('dp-buy-date').value;
   var curr   = 'EUR';  /* S790 F-4: Kurs immer in EUR laut Abrechnung */
 
@@ -6268,6 +6334,7 @@ function dpAdd(){
   document.getElementById('dp-shares').value = '';
   document.getElementById('dp-buy-price').value = '';
   document.getElementById('dp-buy-date').value = '';
+  buchBetrag('dp');
   buchFormLeeren('dp');  /* S624: keine Vorbelegung fuer die naechste Buchung */
   if(typ === 'BUY'){
     document.getElementById('dp-ticker').value = '';
@@ -6331,12 +6398,12 @@ function dpRenderSummary(){
       +'</div>';
   }
   var soll=dpSollLoad(),ohneAlle=z.ohne+z.nAus,out='',hat=(z.a.val+z.e.val)>0;
-  var nennO=ohneAlle>0?bestOhneKurs(z.allT):'';  /* S661 B-6 */
+  var nennO=bestOhneGesamt(z,hat);  /* S661 B-6, S793 F-1 */
   /* S606 T-7 (Konzept 2.0, 3.1a): Gesamtvermoegen = Einzeltitel + alle ETF/ETC/ETN + Cash + Werte ausserhalb (Nenner gvNenner) */
   var _gvg=(typeof gvNenner==='function')?gvNenner(z.a.val,z.e.val):null,gvSum=z.val+(_gvg?_gvg.x:0);
   var cashU=(_gvg&&_gvg.cash!==null)?gvCashHtml(_gvg.kr,soll):'<span class="best-k-cash-fehlt">Bargeld nicht erfasst</span>';
-  out+=kachel('best-k-gesamt','GESAMTDEPOT',hat?bestEur(gvSum):'n/a','#dce8f5',cashU+(nennO?' &middot; '+nennO:''),
-    'Gesamtverm&ouml;gen: Einzeltitel + alle ETF/ETC/ETN + Bargeld + Werte au&szlig;erhalb des Depots.'+(ohneAlle>0?' Summe ohne die Positionen ohne Kurs; nie als 0 gerechnet.':''));
+  out+=kachel('best-k-gesamt','GESAMTDEPOT',hat?bestEur(gvSum):'n/a','#dce8f5',cashU+(nennO.u?' &middot; '+nennO.u:''),
+    'Gesamtverm&ouml;gen: Einzeltitel + alle ETF/ETC/ETN + Bargeld + Werte au&szlig;erhalb des Depots.'+nennO.h);
   if(z.ohne>0 || !hat){
     out+=kachel('best-k-einzel','EINZELTITEL','n/a','#dce8f5',z.ohne>0?('unvollst&auml;ndig - '+bestOhneKurs(z.ohneT)):'','Anteil erst bei voller Bewertung.');
   } else {
@@ -6537,7 +6604,7 @@ function rdStand(){
   }
   return s;
 }
-function rdOhneTxt(r){ return r.ohne.length?' &middot; '+bestOhneKurs(r.ohne.map(function(k){ return etfEsc(k.substring(2)); })):''; }
+function rdOhneTxt(r){ return r.ohne.length?'<br>'+bestOhneKurs(r.ohne.map(function(k){ return etfEsc(k.substring(2)); })):''; }
 function rdKachel(s){
   var r=s.r,o={lbl:'RENDITE 12 MONATE',val:s.val,col:'#7a9bb5',sub:s.sub,hilfe:''},z='';
   function teil(n,x){ return '<div>'+n+' '+(x?rdPct(x.q)+(x.ab?' (ab '+dpDatumTxt(x.ab)+')':''):'--')+'</div>'; }
@@ -7614,7 +7681,15 @@ function bestZahlen(){
   return {a:a,e:e,val:a.val+e.val,cost:a.cost+e.cost,fr:a.fr+e.fr,frVal:a.frVal+e.frVal,ohne:a.ohne+e.ohne,nAus:e.nAus,n:a.n+e.n,ohneT:a.ohneT.concat(e.ohneT),allT:a.ohneT.concat(e.ohneT,e.ausT)};
 }
 /* S661 B-6: Positionen ohne Kurs mit Kuerzel (hoechstens drei, Rest als Zahl) */
-function bestOhneKurs(l){ return 'ohne Kurs: '+(l.length>3?l.slice(0,3).join(', ')+' +'+(l.length-3):l.join(', ')); }
+function bestOhneKurs(l,kauf){ var s=l.length>3?l.slice(0,3).join(', ')+' +'+(l.length-3):l.join(', '); return kauf?s+' zum Kaufpreis':'ohne Kurs: '+s; }
+/* S793 F-1: GESAMTDEPOT rechnet ETF ohne Kurs zum Kaufpreis (allocEtfKlassen), Einzeltitel ohne Kurs fehlen; nur Text */
+function bestOhneGesamt(z,hat){
+  var a=z.a.ohneT,e=z.e.ohneT.concat(z.e.ausT),l=[],h='';
+  if(!hat) return {u:z.allT.length?bestOhneKurs(z.allT):'',h:''};
+  if(a.length){ l.push(bestOhneKurs(a)); h+=' Ohne Kurs fehlt ein Einzeltitel in der Summe.'; }
+  if(e.length){ l.push(bestOhneKurs(e,true)); h+=' Ohne Kurs z&auml;hlt ein ETF im Gesamtdepot und in den Anteilen zum Kaufpreis. Gewinn, Rendite, Drawdown, Kern-Quote und Wertverlauf lassen ihn weg.'; }
+  return {u:l.join(' &middot; '),h:h};
+}
 /* Gewicht einer Zeile im Gesamtdepot; fehlt ihr Kurs: n/a */
 function bestGewicht(wert,gesamt){
   if(wert===null || !(gesamt>0)) return 'n/a';
@@ -7832,10 +7907,11 @@ function etfToggleTx(){
 /* S490 A-4, S494 B-3: EIN Praedikat Kern-Quote; Kachel und Erlaeuterung lesen es. q null = keine Zahl (AP-3). */
 /* Buchungsregeln nach dem Aktien-Muster (Kla 04.11.2026): EINE Pruefung fuer beide Abschnitte; '' = zulaessig. */
 function txMengenPruef(typ,t,n,pos,ort){
-  if(typ==='BUY') return pos?('BUY: '+t+' bereits im '+ort+'. ADD verwenden.'):'';
-  if(!pos) return typ+': '+t+' nicht im '+ort+'.';
-  if(typ==='TRIM' && n>=pos.shares-0.0001) return 'TRIM: Anzahl ('+n+') >= Bestand ('+pos.shares+'). Fuer Vollverkauf SELL nutzen.';
-  if(typ==='SELL' && Math.abs(n-pos.shares)>0.0001) return 'SELL: Anzahl ('+n+') != Bestand ('+pos.shares+'). Fuer Teilverkauf TRIM nutzen.';
+  var w={BUY:'Erstkauf',ADD:'Nachkauf',TRIM:'Teilverkauf',SELL:'Verkauf alles'};  /* S793 N-1: Woerter wie in den Formularen */
+  if(typ==='BUY') return pos?(w.BUY+': '+t+' bereits im '+ort+'. '+w.ADD+' verwenden.'):'';
+  if(!pos) return w[typ]+': '+t+' nicht im '+ort+'.';
+  if(typ==='TRIM' && n>=pos.shares-0.0001) return w.TRIM+': Anzahl ('+n+') >= Bestand ('+pos.shares+'). F\u00fcr den ganzen Bestand '+w.SELL+' verwenden.';
+  if(typ==='SELL' && Math.abs(n-pos.shares)>0.0001) return w.SELL+': Anzahl ('+n+') != Bestand ('+pos.shares+'). F\u00fcr einen Teil '+w.TRIM+' verwenden.';
   return '';
 }
 /* Import-Kennung: '' = zulaessig, sonst Grund. Altdatei ohne version nur im Aktien-Import (S530 A-6). */
@@ -11875,7 +11951,7 @@ function ddTabPunkt(){ var p=document.getElementById('tb6-punkt'),n; if(!p) retu
 function ddAnders(l){ var i,j,e; for(i=0;i<l.length;i++){ e=l[i]; if(e.type==='checkbox'){ if(e.checked!==e.defaultChecked) return true; } else if(e.tagName==='SELECT'){ for(j=0;j<e.options.length;j++) if(e.options[j].selected!==e.options[j].defaultSelected&&e.querySelector('option[selected]')) return true; } else if(e.value!==e.defaultValue) return true; } return false; }
 function ddUngesp(k){
   var f=document.getElementById(DD_FORM[k]||''),i,l,e;
-  if(k==='buchung'){ l=['dp-ticker','dp-shares','dp-buy-price','etf-shares','etf-price','etf-symbol']; for(i=0;i<l.length;i++){ e=document.getElementById(l[i]); if(e&&String(e.value).replace(/\s/g,'')!=='') return true; } return false; }
+  if(k==='buchung'){ l=['dp-ticker','dp-shares','dp-buy-price','etf-papier','etf-shares','etf-price','etf-symbol','etf-isin','etf-name']; for(i=0;i<l.length;i++){ e=document.getElementById(l[i]); if(e&&String(e.value).replace(/\s/g,'')!=='') return true; } return false; }
   if(k==='betrag'){ e=document.getElementById('me-ci-mb'); return !!e&&ddAnders([e]); }
   if(k==='ersatz') return ddAnders(document.querySelectorAll('#dd-ersatz-body input:not([type=file])'));
   if(!f) return false;
@@ -11943,7 +12019,7 @@ function ddSollNeu(msg){
 function ddAusNeu(){ var r=ddRoh(CASH_KEY)+'|'+ddRoh(AUS_KEY); if(document.getElementById('best-aus-cash')&&r===DD_AUS_RAW&&(ddUngesp('bargeld')||ddUngesp('ausserhalb'))) return; ausRender(); }
 var DD_ER_RAW;
 function ddErNeu(zwang){ var b=document.getElementById('dd-ersatz-body'),r=ddRoh(ER_KEY); if(!b) return; if(!zwang&&b.innerHTML&&r===DD_ER_RAW&&ddUngesp('ersatz')) return; DD_ER_RAW=r; b.innerHTML=meErsatzHtml(); ddZeilen(); }
-function ddFormInit(){ try{ buchFormInit(); }catch(e){} dpFillTitel(); etfFillCoreSelect(); etfFillExisting(); etfTypChange(); }
+function ddFormInit(){ try{ buchFormInit(); }catch(e){} dpFillTitel(); etfPapierStand(); }
 function ddBetragSpeichern(){
   var m=parseFloat(meVal('me-ci-mb')),p=meProfilRoh(),el=document.getElementById('dd-betrag-msg'),t='';
   if(!(m>=0)) t='Betrag: keine Zahl ab 0. Nichts gespeichert.';
@@ -12491,7 +12567,7 @@ function rBondETF(){
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
       <div>
         <div style="font-size:16px;font-weight:800;color:#dce8f5">&#128203; Berichte</div>
-        <div style="font-family:monospace;font-size:10px;color:var(--mut)">StockIQ v6.6.85 &middot; Daten aus scores.json</div>
+        <div style="font-family:monospace;font-size:10px;color:var(--mut)">StockIQ v6.6.86 &middot; Daten aus scores.json</div>
       </div>
       <button id="rpt-close-btn" onclick="rptClose()" style="background:rgba(255,255,255,.1);border:none;color:#dce8f5;font-size:18px;padding:6px 12px;border-radius:8px;cursor:pointer">&#10005;</button>
     </div>

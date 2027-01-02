@@ -8,40 +8,54 @@
   "erzeugt": "2026-10-20T17:53:40",
   "skript_version": "1.0",
   "skript_md5": "3663b12e4844b0cb094aebb0f8d43cef",
-  "liste_version": "09388bf7ba03f1550c51025d6eda6042",
-  "fund_juno_version": "7.9.64",
+  "liste_version": "314825452fc9717ac5e9c6b96ac3f966",
+  "fund_juno_version": "7.9.72",
   "mapping_version": "8a86bb1f7edaffb2c3d8dbb11879a833",
   "sektor_namen_gleich_scores": true,
-  "n_gesamt": 28,
+  "n_gesamt": 30,
   "n_mit_laendern": 15,
-  "n_mit_sektoren": 18,
+  "n_mit_sektoren": 20,
   "n_vollstaendig": 14,
   "quellen": {
    "Global X API-csv": 1,
    "SPDR holdings-daily xlsx": 2,
    "abgeleitet: MSCI World ex EMU = iShares latest-holdings.csv IE00B4L5Y983 ohne AT BE DE ES FI FR IE IT NL PT, neu normiert": 1,
-   "iShares latest-holdings.csv": 11,
-   "manuell (Kla-Download)": 8,
+   "iShares latest-holdings.csv": 12,
+   "manuell (Kla-Download)": 9,
    "n. a.": 5
   },
   "konzept": "Konzept ETF im Depot v1.3 Abschn. 5a; Region-Tabelle Konzept Depot-Soll v1.1 Abschn. 2.2",
   "hinweis": "Stand je ETF und je Feld (stand_land aus der Datei, stand_sektor = Abruf); kein gemeinsames Datum.",
+  "nachtraege_frueher": [
+   {
+    "datum": "2026-11-18T19:32:57",
+    "sprint": "S601",
+    "symbole": [
+     "EXVM.DE",
+     "DBXP.DE",
+     "EL4S.DE"
+    ],
+    "felder_neu": [
+     "laufzeitband",
+     "quelle_laufzeit",
+     "stand_laufzeit"
+    ],
+    "skript_version": "1.4",
+    "skript_md5": "bd62a66c416e46a2987e1848ac53ea5a",
+    "hinweis": "Nachtrag zum Freeze 20261020 (nach S509, S525): EXVM.DE (Klasse C Geldmarkt) und DBXP.DE (Klasse A, 1-3 J.) neu; Stammdatum laufzeitband/quelle_laufzeit/stand_laufzeit je ETF (Klassen A und C mit Wert, sonst null); uebrige Felder unveraendert, kein neuer Abruf; erzeugt bleibt der Stand des Freeze."
+   }
+  ],
   "nachtrag": {
-   "datum": "2026-11-18T19:32:57",
-   "sprint": "S601",
+   "datum": "2027-01-02",
+   "sprint": "S793",
    "symbole": [
-    "EXVM.DE",
-    "DBXP.DE",
-    "EL4S.DE"
+    "EXXT.DE",
+    "XDEW.DE"
    ],
-   "felder_neu": [
-    "laufzeitband",
-    "quelle_laufzeit",
-    "stand_laufzeit"
-   ],
+   "felder_neu": [],
    "skript_version": "1.4",
-   "skript_md5": "bd62a66c416e46a2987e1848ac53ea5a",
-   "hinweis": "Nachtrag zum Freeze 20261020 (nach S509, S525): EXVM.DE (Klasse C Geldmarkt) und DBXP.DE (Klasse A, 1-3 J.) neu; Stammdatum laufzeitband/quelle_laufzeit/stand_laufzeit je ETF (Klassen A und C mit Wert, sonst null); uebrige Felder unveraendert, kein neuer Abruf; erzeugt bleibt der Stand des Freeze."
+   "skript_md5": "a5f02a6ae49848d113c5c5d7d2a1bb26",
+   "hinweis": "Nachtrag zum Freeze 20261020 (nach S509, S525, S601): EXXT.DE und XDEW.DE neu, Sektoren vom 02.01.2027, Laender fehlen (Quelle nicht abrufbar); die 28 vorhandenen Eintraege unveraendert, jeder mit seinem Stand; erzeugt bleibt der Stand des Freeze."
   }
  },
  "etf": [
@@ -2048,6 +2062,106 @@
    "stand_laufzeit": null
   },
   {
+   "isin": "DE000A0F5UF5",
+   "symbol": "EXXT.DE",
+   "rolle": "THEMA",
+   "klasse": "E",
+   "quelle_sektor": "yfinance funds_data.sector_weightings (ohne Datum, Stand = Abruf)",
+   "stand_sektor": "2027-01-02",
+   "sektoren": {
+    "Basic Materials": 1.15,
+    "Communication Services": 12.32,
+    "Consumer Cyclical": 12.12,
+    "Consumer Defensive": 7.4,
+    "Energy": 0.47,
+    "Financial Services": 0.24,
+    "Healthcare": 5.16,
+    "Industrials": 5.81,
+    "Real Estate": 0.0,
+    "Technology": 54.14,
+    "Utilities": 1.19,
+    "sonstige": 0.0
+   },
+   "quelle_land": "iShares latest-holdings.csv",
+   "stand_land": null,
+   "laender": null,
+   "regionen": null,
+   "top": [
+    {
+     "name": "Apple Inc",
+     "gewicht": 8.8056,
+     "isin": null,
+     "ticker": "AAPL"
+    },
+    {
+     "name": "NVIDIA Corp",
+     "gewicht": 6.2662,
+     "isin": null,
+     "ticker": "NVDA"
+    },
+    {
+     "name": "Microsoft Corp",
+     "gewicht": 6.1661,
+     "isin": null,
+     "ticker": "MSFT"
+    },
+    {
+     "name": "Amazon.com Inc",
+     "gewicht": 4.7568,
+     "isin": null,
+     "ticker": "AMZN"
+    },
+    {
+     "name": "Tesla Inc",
+     "gewicht": 3.7045,
+     "isin": null,
+     "ticker": "TSLA"
+    },
+    {
+     "name": "Micron Technology Inc",
+     "gewicht": 3.6692,
+     "isin": null,
+     "ticker": "MU"
+    },
+    {
+     "name": "Advanced Micro Devices Inc",
+     "gewicht": 3.286,
+     "isin": null,
+     "ticker": "AMD"
+    },
+    {
+     "name": "Meta Platforms Inc Class A",
+     "gewicht": 3.2106,
+     "isin": null,
+     "ticker": "META"
+    },
+    {
+     "name": "Walmart Inc",
+     "gewicht": 2.9756,
+     "isin": null,
+     "ticker": "WMT"
+    },
+    {
+     "name": "Alphabet Inc Class A",
+     "gewicht": 2.9521,
+     "isin": null,
+     "ticker": "GOOGL"
+    }
+   ],
+   "positionen_n": null,
+   "gewicht_summe_roh": null,
+   "anteil_nicht_aktie": null,
+   "anlageklasse": "Aktien",
+   "vollstaendig": "nein",
+   "hinweis": [
+    "nicht abrufbar (Anker-Adresse HTTP 404)",
+    "Top 10, Untergrenze (yfinance top_holdings, ohne Datum)"
+   ],
+   "laufzeitband": null,
+   "quelle_laufzeit": null,
+   "stand_laufzeit": null
+  },
+  {
    "isin": "DE000A0S9GB0",
    "symbol": "4GLD.DE",
    "rolle": "KLASSE",
@@ -3527,6 +3641,106 @@
      "gewicht": 1.0071,
      "isin": null,
      "ticker": "MU"
+    }
+   ],
+   "positionen_n": null,
+   "gewicht_summe_roh": null,
+   "anteil_nicht_aktie": null,
+   "anlageklasse": "Aktien",
+   "vollstaendig": "nein",
+   "hinweis": [
+    "Laender nicht verfuegbar (Kla-Download ausstehend)",
+    "Top 10, Untergrenze (yfinance top_holdings, ohne Datum)"
+   ],
+   "laufzeitband": null,
+   "quelle_laufzeit": null,
+   "stand_laufzeit": null
+  },
+  {
+   "isin": "IE00BLNMYC90",
+   "symbol": "XDEW.DE",
+   "rolle": "AUSWEIS",
+   "klasse": "E",
+   "quelle_sektor": "yfinance funds_data.sector_weightings (ohne Datum, Stand = Abruf)",
+   "stand_sektor": "2027-01-02",
+   "sektoren": {
+    "Basic Materials": 3.71,
+    "Communication Services": 3.76,
+    "Consumer Cyclical": 11.32,
+    "Consumer Defensive": 6.59,
+    "Energy": 3.83,
+    "Financial Services": 14.04,
+    "Healthcare": 13.13,
+    "Industrials": 15.28,
+    "Real Estate": 5.95,
+    "Technology": 16.14,
+    "Utilities": 6.25,
+    "sonstige": 0.0
+   },
+   "quelle_land": "manuell (Kla-Download)",
+   "stand_land": null,
+   "laender": null,
+   "regionen": null,
+   "top": [
+    {
+     "name": "Moderna Inc",
+     "gewicht": 0.354,
+     "isin": null,
+     "ticker": "MRNA"
+    },
+    {
+     "name": "PTC Inc",
+     "gewicht": 0.3002,
+     "isin": null,
+     "ticker": "PTC"
+    },
+    {
+     "name": "IDEXX Laboratories Inc",
+     "gewicht": 0.2724,
+     "isin": null,
+     "ticker": "IDXX"
+    },
+    {
+     "name": "Accenture PLC Class A",
+     "gewicht": 0.2675,
+     "isin": null,
+     "ticker": "ACN"
+    },
+    {
+     "name": "AppLovin Corp Ordinary Shares - Class A",
+     "gewicht": 0.2643,
+     "isin": null,
+     "ticker": "APP"
+    },
+    {
+     "name": "Mettler-Toledo International Inc",
+     "gewicht": 0.2605,
+     "isin": null,
+     "ticker": "MTD"
+    },
+    {
+     "name": "GE HealthCare Technologies Inc Common Stock",
+     "gewicht": 0.2519,
+     "isin": null,
+     "ticker": "GEHC"
+    },
+    {
+     "name": "Marriott International Inc Class A",
+     "gewicht": 0.2499,
+     "isin": null,
+     "ticker": "MAR"
+    },
+    {
+     "name": "Allegion PLC",
+     "gewicht": 0.2492,
+     "isin": null,
+     "ticker": "ALLE"
+    },
+    {
+     "name": "Hasbro Inc",
+     "gewicht": 0.2489,
+     "isin": null,
+     "ticker": "HAS"
     }
    ],
    "positionen_n": null,
