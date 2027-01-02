@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:,">
-<meta name="version" content="6.6.83">
+<meta name="version" content="6.6.84">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>StockIQ v6.6.83</title>
+<title>StockIQ v6.6.84</title>
 <style>
 :root{
   --f-sans:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
@@ -92,6 +92,13 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 .dd-klein{font-size:11px;padding:2px 8px;margin-left:4px}
 .dd-feld{margin-top:10px;padding-top:10px;border-top:1px solid #1a2a3a;font-size:12px;color:#cfe0f0;line-height:1.5}
 .dd-auch{color:#ffcf70;font-size:11px;margin-top:4px}
+/* S791 Sicherung und anderes Geraet */
+.paket-k{display:inline-block;box-sizing:border-box;line-height:20px;background:#2d7dd2;border:1px solid #2d7dd2;color:#fff;font-size:12px;font-weight:700;padding:9px 16px;min-height:40px;border-radius:8px;cursor:pointer;margin:4px 8px 4px 0}
+.paket-k2{background:transparent;color:#00c8f0;border-color:#1a3050}
+.paket-g{font-weight:700;color:#dce8f5;margin:8px 0 2px}
+#paket-tab{border-collapse:collapse;width:100%;table-layout:fixed;font-size:12px;margin:6px 0}
+#paket-tab th,#paket-tab td{text-align:left;vertical-align:top;padding:4px 6px 4px 0;border-top:1px solid #1a2a3a;overflow-wrap:anywhere}
+#paket-warn{border:1px solid rgba(255,207,112,.6);color:#ffcf70;border-radius:8px;padding:8px 10px;margin:6px 0}
 .dd-t{display:none}
 [data-teil="bargeld"]>.dd-t-bargeld,[data-teil="ausserhalb"]>.dd-t-ausserhalb,[data-teil="mischung"]>.dd-t-mischung,[data-teil="papiere"]>.dd-t-papiere,[data-teil="steuer"]>.dd-t-steuer,[data-teil="grenzen"]>.dd-t-grenzen{display:block}
 #dd-kurz,.hilfe-ab{background:#0c1420;border:1px solid #1a2a3a;border-radius:10px;padding:10px 12px;margin-bottom:8px}
@@ -159,7 +166,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;padding:10px 16px 8px">
     <div>
       <div style="font-size:20px;font-weight:800">Stock<em style="color:#00c8f0;font-style:normal">IQ</em></div>
-      <div style="font-family:monospace;font-size:10px;color:var(--mut)">v6.6.83 &middot; <span id="hdr-cnt">--</span> Titel &middot; Datenstand <span id="hdr-date">--</span></div>
+      <div style="font-family:monospace;font-size:10px;color:var(--mut)">v6.6.84 &middot; <span id="hdr-cnt">--</span> Titel &middot; Datenstand <span id="hdr-date">--</span></div>
       <div id="hdr-rangbasis" style="font-family:monospace;font-size:10px;color:var(--mut)">Rangbasis Rang_C seit 09.12.2026; Rang_B als Challenger, Rang_A als Schatten</div>
     </div>
     <div id="hdr-rechts" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 6px;margin-left:auto;font-family:monospace;font-size:11px;color:var(--mut)">
@@ -513,7 +520,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 
 <div class="page" id="p6">
   <div style="font-size:20px;font-weight:800;margin-bottom:4px">&#128218; Hilfe</div>
-  <div style="font-family:monospace;font-size:11px;color:var(--mut);margin-bottom:18px">StockIQ v6.6.83 &middot; Stand Januar 2027</div>
+  <div style="font-family:monospace;font-size:11px;color:var(--mut);margin-bottom:18px">StockIQ v6.6.84 &middot; Stand Januar 2027</div>
   <button type="button" id="hilfe-kurz-k" class="dd-knopf" onclick="meZiel('kurz')" style="margin-bottom:12px">Zur Kurzanleitung</button>
   <details class="hilfe-ab" id="hilfe-monat"><summary>So arbeitet die Regel</summary><div class="hilfe-in">
     <div id="hilfe-monat-text"></div>
@@ -549,7 +556,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   </div></details>
   <details class="hilfe-ab" id="hilfe-bestand"><summary>Portfolio</summary><div class="hilfe-in">
     <div>Einzeltitel und ETF mit Wert, Gewinn und Verlauf, dazu geschlossene Positionen und der Vergleich Soll gegen Ist. Jede Aktie hat 12 Monate nach dem Erstkauf ihr Pr&uuml;fdatum; ETF haben keine Frist. Titel, die StockIQ nicht f&uuml;hrt, haben keinen aktuellen Kurs und kein Signal; ihr Wert fehlt in der Summe. Cash umfasst Bargeld, Geldmarkt-ETF und Anleihen mit h&ouml;chstens 1 Jahr Restlaufzeit.</div>
-    <div style="margin-top:6px"><b>Storno:</b> Eine Position entfernst Du, indem Du ihre Buchungen in der Transaktionshistorie stornierst oder sie verkaufst. Der Bestand l&auml;sst sich nicht pauschal l&ouml;schen. Speichere vor jedem gro&szlig;en Eingriff das Exportpaket.</div>
+    <div style="margin-top:6px"><b>Storno:</b> Eine Position entfernst Du, indem Du ihre Buchungen in der Transaktionshistorie stornierst oder sie verkaufst. Der Bestand l&auml;sst sich nicht pauschal l&ouml;schen. Sichere vor jedem gro&szlig;en Eingriff Deine Daten (Deine Daten, Sicherung und anderes Ger&auml;t).</div>
   </div></details>
   <details class="hilfe-ab" id="hilfe-sektor"><summary>Sektoren</summary><div class="hilfe-in">
     <div style="font-size:11px;color:var(--mut);margin-bottom:10px;line-height:1.7">
@@ -628,6 +635,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
         </tr>
       </thead>
       <tbody>
+<tr><td style="padding:5px 8px;color:#00e57a">v6.6.84</td><td style="padding:5px 8px;color:var(--mut)">Tab &bdquo;Deine Daten&ldquo;: &bdquo;Sicherung und anderes Ger&auml;t&ldquo; bringt Deine Daten auf ein anderes Ger&auml;t, &uuml;ber &bdquo;Teilen&ldquo; oder als Datei. Vor dem &Uuml;bernehmen stehen beide St&auml;nde nebeneinander; fehlt in der Datei etwas, das auf diesem Ger&auml;t steht, warnt die Seite. &bdquo;R&uuml;ckg&auml;ngig&ldquo; stellt den alten Stand wieder her, ein Schreibfehler ebenfalls. Ein Ger&auml;t ohne Bestand bietet &bdquo;Daten &uuml;bernehmen&ldquo; an. Kaufregel, Rang, Sperren, Kosten und Rechnung unver&auml;ndert.</td><td style="padding:5px 8px;color:var(--mut)">02.01.2027</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.83</td><td style="padding:5px 8px;color:var(--mut)">Tab &bdquo;Deine Daten&ldquo;: Fehlende Angaben f&uuml;hren direkt zum Feld, Bargeld und Werte au&szlig;erhalb haben je ein eigenes Datum. Die Auswahl der Anleihen zeigt alle Papiere mit Laufzeit, geordnet nach Deiner Laufzeitgrenze; die Grenze steht direkt darunter und gilt f&uuml;r Dein Profil. Neue Buchungen nur noch in EUR laut Abrechnung Deiner Bank; f&uuml;r &auml;ltere Buchungen in anderer W&auml;hrung wird kein Gewinn mehr gerechnet, Einstand und Gewinn nennen ihre Zahl. Geldmarkt-ETF stehen im Portfolio unter Cash / Geldmarkt. Kaufregel, Rang, Sperren, Kosten und gespeicherte Werte unver&auml;ndert.</td><td style="padding:5px 8px;color:var(--mut)">02.01.2027</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.82</td><td style="padding:5px 8px;color:var(--mut)">Neuer Tab &bdquo;Deine Daten&ldquo;: Alle Eingaben stehen an einem Ort, oben die Kurzanleitung; fehlende Angaben sind markiert, Meldungen f&uuml;hren direkt zum Feld. Die Tabs hei&szlig;en jetzt Aktien, Portfolio, Monatsentscheid und Sektoren. Die Hilfe ist k&uuml;rzer und nach Themen geordnet. Kachel Gesamtdepot: Cash enth&auml;lt auch Geldmarkt-ETF und kurzlaufende Anleihen. Die R&uuml;ckblick-Zahlen zu 1 und 2 Jahren gelten f&uuml;r die geltende Kaufregel, nach Kosten. Rang, Sperren, Kosten und gespeicherte Werte unver&auml;ndert.</td><td style="padding:5px 8px;color:var(--mut)">01.01.2027</td></tr>
 <tr><td style="padding:5px 8px;color:#00e57a">v6.6.81</td><td style="padding:5px 8px;color:var(--mut)">Warnstufe hoch (Steilanstieg des Titels oder seiner Branche) sperrt den Kauf jetzt bei jeder Anlageorientierung. Gesperrt ist auch ein Titel, dessen Warnstufe sich nicht bestimmen l&auml;sst; fehlt deshalb ein Vorschlag, steht das dabei. Das Profil hat vier Fragen statt f&uuml;nf; eine gespeicherte Antwort zur f&uuml;nften Frage bleibt, hat aber keine Wirkung mehr. Tab Monat: Gr&uuml;nde nach Titel und Branche getrennt, dazu der R&uuml;ckblick auf das erste Jahr nach dem Kauf. Rang, &uuml;brige Sperren und Kosten unver&auml;ndert.</td><td style="padding:5px 8px;color:var(--mut)">01.01.2027</td></tr>
@@ -741,7 +749,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 <div id="p8" style="display:none;padding:14px">
   <div style="font-size:18px;font-weight:800;margin-bottom:4px">&#128200; Portfolio</div>
   <div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:14px">
-    Einzeltitel und ETF &middot; Wertentwicklung &middot; v6.6.83
+    Einzeltitel und ETF &middot; Wertentwicklung &middot; v6.6.84
   </div>
   <div id="dp-summary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:14px"></div>
   <div id="bank-p8" class="bank-z"></div>
@@ -798,6 +806,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
 <div class="page" id="p10" oninput="ddZeilen()" onchange="ddZeilen()">
   <div id="dd-kopf" style="font-size:20px;font-weight:800;margin-bottom:4px">&#9998; Deine Daten</div>
   <div id="dd-status" style="font-size:12px;color:#cfe0f0;margin-bottom:10px"></div>
+  <div id="dd-uebern" style="display:none;font-size:11px;color:#9fb0c0;margin:-6px 0 10px"></div>
   <details id="dd-kurz"><summary id="dd-kurz-sum">Kurzanleitung</summary><div id="dd-kurz-body"></div></details>
   <div id="best-uebernahme"></div>
   <div class="dd-gruppe">JEDEN MONAT</div>
@@ -925,11 +934,20 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
     <button onclick="etfAdd()" style="width:100%;background:#2d7dd2;border:none;color:#fff;font-size:12px;font-weight:700;padding:9px;border-radius:8px;cursor:pointer">&#43; Buchung speichern</button>
     </div></details>
 </div></div>
-<div class="dd-punkt" id="dd-p-sicherung"><div class="dd-zeile"><span class="dd-name" id="dd-n-sicherung">Sicherung</span><span class="dd-stand" id="dd-s-sicherung"></span><button type="button" class="dd-knopf" id="dd-k-sicherung" data-t="&Ouml;ffnen" aria-expanded="false" onclick="ddKnopf('sicherung')">&Ouml;ffnen</button></div><div class="dd-feld" id="dd-f-sicherung" style="display:none">
-<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px"><button id="best-paket-btn" onclick="bestPaketExport()" title="Eine Datei mit Bestand, Soll, Protokoll und Lage f&uuml;r den Berater; sie entsteht nur auf diesem Ger&auml;t." style="background:rgba(0,229,122,.1);border:1px solid rgba(0,229,122,.3);color:#00e57a;font-size:10px;padding:4px 10px;border-radius:6px;cursor:pointer">&#8595; Exportpaket</button>
-<label id="best-paket-imp" title="Paket (stockiq_bestand_v3) einlesen: alle Teile werden erst gepr&uuml;ft, dann geschrieben und zur&uuml;ckgelesen. Einzeltitel- und ETF-Exporte nimmt der Knopf ebenfalls an." style="background:rgba(0,229,122,.1);border:1px solid rgba(0,229,122,.3);color:#00e57a;font-size:10px;padding:4px 10px;border-radius:6px;cursor:pointer">&#8593; Import Paket<input type="file" accept=".json" onchange="bestPaketImport(event)" style="display:none"></label></div>
-<div id="best-import-quittung" style="font-size:11px;color:#00e57a;margin:-6px 0 12px;line-height:1.5"></div>
-<div style="font-size:11px;color:#9fb0c0;margin-bottom:4px">Nur ein Teil:</div><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px"><span>Einzeltitel</span><button onclick="dpExport()" style="background:rgba(0,200,240,.1);border:1px solid rgba(0,200,240,.3);color:#00c8f0;font-size:10px;padding:4px 10px;border-radius:6px;cursor:pointer">&#8595; Export</button><label style="background:rgba(0,229,122,.1);border:1px solid rgba(0,229,122,.3);color:#00e57a;font-size:10px;padding:4px 10px;border-radius:6px;cursor:pointer">&#8593; Import<input type="file" accept=".json" onchange="dpImport(event)" style="display:none"></label></div><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px"><span>ETF</span><button onclick="etfExport()" style="background:rgba(0,200,240,.1);border:1px solid rgba(0,200,240,.3);color:#00c8f0;font-size:10px;padding:4px 10px;border-radius:6px;cursor:pointer">&#8595; Export</button><label style="background:rgba(0,229,122,.1);border:1px solid rgba(0,229,122,.3);color:#00e57a;font-size:10px;padding:4px 10px;border-radius:6px;cursor:pointer">&#8593; Import<input type="file" accept=".json" onchange="etfImport(event)" style="display:none"></label></div>
+<div class="dd-punkt" id="dd-p-sicherung"><div class="dd-zeile"><span class="dd-name" id="dd-n-sicherung">Sicherung und anderes Ger&auml;t</span><span class="dd-stand" id="dd-s-sicherung"></span><button type="button" class="dd-knopf" id="dd-k-sicherung" data-t="&Ouml;ffnen" aria-expanded="false" onclick="ddKnopf('sicherung')">&Ouml;ffnen</button></div><div class="dd-feld" id="dd-f-sicherung" style="display:none">
+<div id="paket-haupt">
+<div class="paket-g">Von diesem Ger&#228;t</div>
+<button type="button" class="paket-k" id="paket-teilen" style="display:none" onclick="bestPaketTeilen()">Teilen</button><button type="button" class="paket-k" id="best-paket-btn" onclick="bestPaketExport()">Als Datei speichern</button>
+<div class="paket-g">Auf dieses Ger&#228;t</div>
+<label for="paket-datei" class="paket-k" id="best-paket-imp" role="button" tabindex="0" onkeydown="if(event.keyCode===13)this.click()">Datei w&#228;hlen</label><input type="file" id="paket-datei" accept=".json,.txt,application/json,text/plain" onchange="bestPaketImport(event)" style="display:none">
+<div style="font-size:11px;color:#9fb0c0;margin:4px 0 8px">Die Daten enthalten Dein Depot und sind nicht verschl&#252;sselt. Schicke sie nur an Dich selbst.</div>
+</div>
+<div id="paket-msg" role="status" style="font-size:12px;line-height:1.5"></div>
+<div id="paket-ansicht"></div>
+<div id="best-import-quittung" style="font-size:11px;color:#00e57a;margin:4px 0;line-height:1.5"></div>
+<div id="paket-zurueck" style="display:none;font-size:11px;color:#9fb0c0;margin:4px 0 8px"></div>
+<details id="paket-teil"><summary style="cursor:pointer;font-size:11px;color:#9fb0c0;margin-bottom:6px">Nur einen Teil</summary><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px"><span>Einzeltitel</span><button onclick="dpExport()" style="background:rgba(0,200,240,.1);border:1px solid rgba(0,200,240,.3);color:#00c8f0;font-size:10px;padding:4px 10px;border-radius:6px;cursor:pointer">&#8595; Export</button><label style="background:rgba(0,229,122,.1);border:1px solid rgba(0,229,122,.3);color:#00e57a;font-size:10px;padding:4px 10px;border-radius:6px;cursor:pointer">&#8593; Import<input type="file" accept=".json" onchange="dpImport(event)" style="display:none"></label></div><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px"><span>ETF</span><button onclick="etfExport()" style="background:rgba(0,200,240,.1);border:1px solid rgba(0,200,240,.3);color:#00c8f0;font-size:10px;padding:4px 10px;border-radius:6px;cursor:pointer">&#8595; Export</button><label style="background:rgba(0,229,122,.1);border:1px solid rgba(0,229,122,.3);color:#00e57a;font-size:10px;padding:4px 10px;border-radius:6px;cursor:pointer">&#8593; Import<input type="file" accept=".json" onchange="etfImport(event)" style="display:none"></label></div>
+</details>
 </div></div>
   <div class="dd-gruppe">SELTEN</div>
 <div class="dd-punkt" id="dd-p-profil"><div class="dd-zeile"><span class="dd-name" id="dd-n-profil">Profil</span><span class="dd-stand" id="dd-s-profil"></span><button type="button" class="dd-knopf" id="dd-k-profil" data-t="&Auml;ndern" aria-expanded="false" onclick="meZiel('profil')">&Auml;ndern</button></div></div>
@@ -948,7 +966,7 @@ body{background:var(--bg);color:var(--txt);font-family:var(--f-sans);padding:0}
   <div id="dd-park" style="display:none"><div id="best-aus-body"></div></div>
 </div><!-- Ende p10 Deine Daten -->
 
-<div style="font-family:monospace;font-size:10px;color:var(--mut);text-align:center;padding:8px">StockIQ v6.6.83 &middot; Claude (Anthropic) &middot; Januar 2027</div>
+<div style="font-family:monospace;font-size:10px;color:var(--mut);text-align:center;padding:8px">StockIQ v6.6.84 &middot; Claude (Anthropic) &middot; Januar 2027</div>
 
 <!-- ============================================================
      CORE DATA & SCORING
@@ -3842,7 +3860,7 @@ function loadScores() {
         }
         if ((mac.gold_eur || mac.silver_eur) && typeof rGSR === 'function') { rGSR(); }
       }
-      var PAGE_VERSION = 'v6.6.83';
+      var PAGE_VERSION = 'v6.6.84';
       window.SIQ_PAGE_VERSION = PAGE_VERSION;  /* S572 A-4: meta.page_version im Exportpaket */
       if (mac && mac.dashboard_version
           && mac.dashboard_version !== PAGE_VERSION
@@ -4785,7 +4803,7 @@ function allocImportFile(inp){
   reader.onload = function(e){
     try{
       var data = JSON.parse(e.target.result);
-      if(data && data.version === 'stockiq_bestand_v3'){ alert('Diese Datei ist ein Exportpaket (stockiq_bestand_v3). Bitte unter Deine Daten, Sicherung "Import Paket" nutzen. Nichts importiert.'); return; }  /* S572 A-4; S606 T-9 */
+      if(data && data.version === 'stockiq_bestand_v3'){ alert('Diese Datei ist ein Exportpaket (stockiq_bestand_v3). Bitte unter Deine Daten, Sicherung und anderes Ger\u00e4t, \u201eDatei w\u00e4hlen\u201c nutzen. Nichts importiert.'); return; }  /* S572 A-4; S606 T-9 */
       var ids = ['stocks','etfs','bonds','gold','commod','cash'];
       for(var i=0;i<ids.length;i++){
         var el = document.getElementById('ai-'+ids[i]);
@@ -6813,7 +6831,7 @@ function geraetName(fragen){
   try{ n=localStorage.getItem(GERAET_KEY); }catch(e){ n=null; }
   if(n) return n;
   if(!fragen) return null;
-  n=window.prompt('Name dieses Ger\u00e4ts f\u00fcr das Exportpaket (zum Beispiel iPhone oder Laptop):','');
+  n=window.prompt('Name dieses Ger\u00e4ts (zum Beispiel iPhone oder Laptop):','');
   n=(n===null||n===undefined)?'':String(n).replace(/^\s+|\s+$/g,'');
   if(!n) return null;
   try{ localStorage.setItem(GERAET_KEY,n); }catch(e2){}
@@ -6913,20 +6931,48 @@ function bestPaketDaten(geraet){
   return o;
 }
 var SICH_KEY='stockiq_sicherung_v1';  /* S787: nur {erstellt: JJJJ-MM-TT}; nicht im Exportpaket */
+/* S791 A-4: Dateiname mit Ortszeit und Geraet; Leser nehmen das Feld exported, nicht den Namen */
+function paketName(o,end){
+  var d=new Date(o.exported),z=function(n){ return (n<10?'0':'')+n; },g=String((o.meta&&o.meta.geraet)||'').replace(/\u00e4/g,'ae').replace(/\u00f6/g,'oe').replace(/\u00fc/g,'ue').replace(/\u00c4/g,'Ae').replace(/\u00d6/g,'Oe').replace(/\u00dc/g,'Ue').replace(/\u00df/g,'ss').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-+|-+$/g,'').substring(0,24);
+  return 'stockiq_bestand_v3_'+d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'_'+z(d.getHours())+z(d.getMinutes())+'_'+(g||'Geraet')+(end||'.json');
+}
+function paketMeldung(t,gelb){ var e=document.getElementById('paket-msg'); if(e){ e.textContent=t||''; e.style.color=gelb?'#ffcf70':'#00e57a'; } }
 function bestPaketExport(){
   var o,blob,url,a;
-  try{ o=bestPaketDaten(geraetName(true)); }catch(ex){ alert('Exportpaket nicht erstellt: '+(ex&&ex.message)); return null; }
+  try{ o=bestPaketDaten(geraetName(true)); }catch(ex){ alert('Datei nicht erstellt: '+(ex&&ex.message)); return null; }
   blob=new Blob([JSON.stringify(o,null,2)],{type:'application/json'});
   url=URL.createObjectURL(blob);
   a=document.createElement('a');
   a.href=url;
-  a.download='stockiq_bestand_v3_'+o.exported.slice(0,10)+'.json';
+  a.download=paketName(o);
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
   gvSchreiben(SICH_KEY,{erstellt:dpHeute()}); ddZeilen();
   return o;
+}
+/* S791 A-2: Teilen-Menue des Geraets. Endung .json, sonst .txt; ohne canShare bleibt der Knopf weg. Die Datei entsteht
+   synchron im Tipp, sonst verfaellt die Erlaubnis des Browsers. */
+var PAKET_TXT=false;
+function paketDatei(inhalt,name){ return new window.File([inhalt],name,{type:/\.txt$/.test(name)?'text/plain':'application/json'}); }
+function paketEndung(){
+  var l=PAKET_TXT?['.txt']:['.json','.txt'],i;
+  try{ if(!window.File||!navigator.share||!navigator.canShare) return ''; for(i=0;i<l.length;i++) if(navigator.canShare({files:[paketDatei('{}','x'+l[i])]})) return l[i]; }catch(e){}
+  return '';
+}
+function bestPaketTeilen(){
+  var end=paketEndung(),neu=geraetName(false)===null,o,p;
+  paketMeldung('');
+  if(!end) return false;
+  function fehler(e){
+    if(e&&e.name==='AbortError') return;
+    if(!neu&&end==='.json'){ PAKET_TXT=true; if(!paketEndung()) PAKET_TXT=false; }
+    paketMeldung((neu||(PAKET_TXT&&end==='.json'))?'Tippe noch einmal auf \u201eTeilen\u201c.':'Teilen ging nicht. Nimm \u201eAls Datei speichern\u201c.',true);
+  }
+  try{ o=bestPaketDaten(geraetName(true)); p=navigator.share({files:[paketDatei(JSON.stringify(o,null,2),paketName(o,end))]}); }catch(ex){ fehler(ex); return false; }
+  if(p&&p.then) p.then(function(){ gvSchreiben(SICH_KEY,{erstellt:dpHeute()}); ddZeilen(); },fehler);
+  return true;
 }
 
 /* Depot Import aus JSON (v5.9.69) */
@@ -7021,9 +7067,9 @@ function txImportKennung(data,eigene,ohneErlaubt){
   if(Array.isArray(data) && data.length && data[0] && data[0].date && data[0].tickers) return 'Diese Datei ist ein Verlauf. Bitte "Verlauf importieren" nutzen.';
   var v=(data && !Array.isArray(data))?data.version:undefined;
   if(v===eigene) return '';
-  if(v==='stockiq_depot_v2') return 'Diese Datei ist ein Einzeltitel-Export. Bitte unter Deine Daten, Sicherung den Import Einzeltitel nutzen.';
-  if(v==='stockiq_etf_v2') return 'Diese Datei ist ein ETF-Export. Bitte unter Deine Daten, Sicherung den Import ETF nutzen.';
-  if(v==='stockiq_bestand_v3') return 'Diese Datei ist ein Exportpaket (stockiq_bestand_v3). Bitte "Import Paket" nutzen. Nichts importiert.';  /* S572 A-4; S606 T-9 */
+  if(v==='stockiq_depot_v2') return 'Diese Datei ist ein Einzeltitel-Export. Bitte unter Deine Daten, Sicherung und anderes Ger\u00e4t, \u201eDatei w\u00e4hlen\u201c nutzen.';
+  if(v==='stockiq_etf_v2') return 'Diese Datei ist ein ETF-Export. Bitte unter Deine Daten, Sicherung und anderes Ger\u00e4t, \u201eDatei w\u00e4hlen\u201c nutzen.';
+  if(v==='stockiq_bestand_v3') return 'Diese Datei ist ein Exportpaket (stockiq_bestand_v3). Bitte \u201eDatei w\u00e4hlen\u201c nutzen. Nichts importiert.';  /* S572 A-4; S606 T-9 */
   if(v===undefined || v===null){
     if(!ohneErlaubt) return 'Datei ohne Kennung '+eigene+'. Nichts importiert.';
     var l=Array.isArray(data)?data:(data?(data.tx||data.positions):null),i;
@@ -7033,11 +7079,11 @@ function txImportKennung(data,eigene,ohneErlaubt){
   return 'Unbekannte Kennung '+String(v)+'. Nichts importiert.';
 }
 /* ============================================================
-   S606 T-9 (Konzept Depot-Soll 3.3, Import-Tabelle): EIN Knopf "Import Paket" im Tab Bestand, Weiche nach version.
+   S606 T-9 (Konzept Depot-Soll 3.3, Import-Tabelle): EIN Knopf "Datei waehlen" (S791) in Deine Daten, Weiche nach version.
    stockiq_bestand_v3 -> alle Teile (depot, etf, soll, monat, ersatz, profil, cash, ausserhalb) erst pruefen, dann
    schreiben, dann zuruecklesen; Quittung je Teil mit Zahl der Eintraege und verworfenen Zeilen. stockiq_depot_v2 oder
    Altform -> nur Aktien und Soll (dpImportData); stockiq_etf_v2 -> nur ETF (etfImportData); Verlauf -> Hinweis; sonst
-   abweisen. lage wird nie gelesen. Vor dem ersten v3-Import: "Vorher Verlauf sichern?" (Restregel v251).
+   abweisen. lage wird nie gelesen. Verlauf sichern (Restregel v251): Knopf in der Ansicht vor dem Ueberschreiben (S791).
    Schluessel bleiben getrennt (3.3 Speicher); fehlt ein Teil in der Datei, bleibt der Speicher dieses Teils unveraendert.
    ============================================================ */
 var PAKET_IMP_KEY='stockiq_paket_import_v1';
@@ -7102,28 +7148,171 @@ function bestPaketTeilTxt(t){
   if(t.k==='cash') return t.nm+': '+(t.daten.betrag===null?'nicht erfasst':bestEur(t.daten.betrag));
   return t.nm+': '+t.n+(t.n===1?' Eintrag, ':' Eintr\u00e4ge, ')+t.verw+' verworfen';
 }
-/* schreibt die geprueften Teile; je Teil Rueckleseprobe; Rueckgabe Quittungszeilen */
+/* schreibt die geprueften Teile; je Teil Rueckleseprobe; Rueckgabe Quittungszeilen, q.fehler = Namen der gescheiterten Teile (S791) */
 function bestPaketSchreiben(r){
   var q=[],i,t,ok,s;
+  q.fehler=[];
   for(i=0;i<r.teile.length;i++){
     t=r.teile[i];
     if(t.daten===null){ q.push(bestPaketTeilTxt(t)+' (Speicher unver\u00e4ndert)'); continue; }
     ok=false;
-    if(t.k==='depot'){ ok=dpTxSave(t.daten)!==false; if(ok){ DEPOT_POSITIONS=dpAggregate(t.daten); depotSave(); ok=JSON.stringify(dpTxLoad())===JSON.stringify(t.daten); } }
-    else if(t.k==='etf'){ ok=etfTxSave(t.daten)!==false; if(ok){ etfLoad(); ok=JSON.stringify(etfTxLoad())===JSON.stringify(t.daten); } }
+    if(t.k==='depot'){ ok=gvSchreiben(TX_KEY,t.daten); if(ok){ DEPOT_POSITIONS=dpAggregate(t.daten); depotSave(); ok=JSON.stringify(dpTxLoad())===JSON.stringify(t.daten); } }
+    else if(t.k==='etf'){ ok=gvSchreiben(ETF_TX_KEY,t.daten); if(ok){ etfLoad(); ok=JSON.stringify(etfTxLoad())===JSON.stringify(t.daten); } }
     else if(t.k==='soll'){ ok=dpSollSave(t.daten.o,t.daten.stand); s=dpSollRoh(); ok=ok&&!!s&&dpSollValid(dpSollLoad())===''; }
     else if(t.k==='monat') ok=gvSchreiben(ME_KEY,t.daten);
     else if(t.k==='ersatz') ok=gvSchreiben(ER_KEY,t.daten);
     else if(t.k==='profil') ok=gvSchreiben(OB_KEY,t.daten);
     else if(t.k==='cash') ok=gvSchreiben(CASH_KEY,t.daten);
     else if(t.k==='ausserhalb') ok=gvSchreiben(AUS_KEY,t.daten);
+    if(!ok) q.fehler.push(t.nm);
     q.push(bestPaketTeilTxt(t)+(ok?' - geschrieben, zur\u00fcckgelesen gleich':' - FEHLER beim Schreiben oder Zur\u00fccklesen'));
   }
   return q;
 }
-/* Kern der Weiche; Rueckgabe {art, ok, quittung[]} (fuer Tests). Dialoge: confirm/alert. */
+/* S791 A-6: Stand vor der Uebernahme, roh je Schluessel (null = gab es nicht); EIN Schluessel, nur der letzte Stand; nicht im Paket */
+var VOR_KEY='stockiq_vorstand_v1';
+function paketKeys(){ return [TX_KEY,DEPOT_KEY,ETF_TX_KEY,DP_SOLL_KEY,ME_KEY,ER_KEY,OB_KEY,CASH_KEY,AUS_KEY,PAKET_IMP_KEY,'stockiq_peak_v1']; }
+function vorStand(){ var o={},k=paketKeys(),i; for(i=0;i<k.length;i++) o[k[i]]=ddRoh(k[i]); return o; }
+/* setzt die Schluessel roh zurueck; erst leeren, dann schreiben (Platz); true = alles byte-gleich */
+function vorSetzen(o){
+  var k,l=[],i;
+  for(k in o) if(o.hasOwnProperty(k)&&ddRoh(k)!==o[k]) l.push(k);
+  for(i=0;i<l.length;i++) try{ localStorage.removeItem(l[i]); }catch(e){}
+  for(i=0;i<l.length;i++) if(o[l[i]]!==null) try{ localStorage.setItem(l[i],o[l[i]]); }catch(e2){}
+  for(k in o) if(o.hasOwnProperty(k)&&ddRoh(k)!==o[k]) return false;
+  return true;
+}
+/* Pruefzahl ueber die Eintraege; aendert sie sich nach der Uebernahme, fragt Rueckgaengig nach */
+function vorMarke(){
+  var p=meLoad(),s=[ddRoh(TX_KEY),ddRoh(ETF_TX_KEY),ddRoh(DP_SOLL_KEY),ddRoh(ER_KEY),ddRoh(OB_KEY),ddRoh(CASH_KEY),ddRoh(AUS_KEY),JSON.stringify([p.eintraege,p.pruefentscheide,p.param,p.kaufdatum_echt])].join('|'),h=5381,i;
+  for(i=0;i<s.length;i++) h=((h*33)^s.charCodeAt(i))>>>0;
+  return s.length+'-'+h;
+}
+/* alles neu lesen und zeichnen (nach Uebernahme, Ruecknahme, gescheitertem Schreiben) */
+function paketNeuZeichnen(){
+  var pr=gvLs(OB_KEY);
+  depotLoad(); etfLoad(); ME_UI.ci=null; ME_UI.ciAnl=null;
+  try{ if(pr){ renderProfileBadge(pr); obSchliessen(); } else document.getElementById('profile-badge').style.display='none'; }catch(e1){}
+  try{ initBestand(); ddSollNeu(); }catch(e2){}
+  try{ meRender(); }catch(e3){}
+}
+function bestPaketZurueck(){
+  var v=gvLs(VOR_KEY),jetzt,f={},k=paketKeys(),i;
+  if(!v||!paketObj(v.werte)) return false;
+  if(v.nach!==vorMarke()&&!confirm('Seit der \u00dcbernahme hat sich auf diesem Ger\u00e4t etwas ge\u00e4ndert. Das geht beim R\u00fcckg\u00e4ngigmachen verloren. Fortfahren?')) return false;
+  for(i=0;i<k.length;i++) if(typeof v.werte[k[i]]==='string'||v.werte[k[i]]===null) f[k[i]]=v.werte[k[i]];
+  jetzt=vorStand();
+  if(!vorSetzen(f)){ vorSetzen(jetzt); paketNeuZeichnen(); paketMeldung('R\u00fcckg\u00e4ngig ging nicht. Der Stand von eben ist unver\u00e4ndert.',true); return false; }
+  try{ localStorage.removeItem(VOR_KEY); }catch(e){}
+  BEST_IMP_QUITTUNG=''; paketNeuZeichnen();
+  vorSetzen(f);  /* das Zeichnen kann den Hoechststand neu setzen */
+  paketMeldung('Der Stand vor der \u00dcbernahme ist wiederhergestellt.');
+  return true;
+}
+/* S791 A-5: Vergleich vor dem Ueberschreiben. Rein lesend. */
+function paketZeit(s){ var d=new Date(s),z=function(n){ return (n<10?'0':'')+n; }; return (typeof s!=='string'||isNaN(d.getTime()))?'unbekannt':z(d.getDate())+'.'+z(d.getMonth()+1)+'.'+d.getFullYear()+', '+z(d.getHours())+':'+z(d.getMinutes()); }
+function paketMax(l,f){ var m='',i,v; for(i=0;i<l.length;i++){ v=l[i]?String(l[i][f]||'').substring(0,10):''; if(v>m) m=v; } return m; }
+function paketSort(v){ var k,l=[]; if(Array.isArray(v)) return '['+v.map(paketSort).join()+']'; if(!paketObj(v)) return v===undefined?'null':JSON.stringify(v); for(k in v) if(v.hasOwnProperty(k)) l.push(k); return '{'+l.sort().map(function(x){ return x+':'+paketSort(v[x]); }).join()+'}'; }
+/* steht in a eine Angabe, die in b fehlt oder anders ist (Datumsfelder zaehlen nicht)? */
+function paketAnders(a,b){ var k; if(!paketObj(a)) return false; b=paketObj(b)?b:{}; for(k in a) if(a.hasOwnProperty(k)&&k!=='stand'&&k!=='uebernommen'&&a[k]!==null&&a[k]!==undefined&&paketSort(a[k])!==paketSort(b[k])) return true; return false; }
+function paketZahl(n,e,m){ return n+' '+(n===1?e:m); }
+function paketVergleich(d,r){
+  var T={},i,j,q=gvQuelle(),tx=dpTxLoad().concat(etfTxLoad()),m=meLoad(),s=dpSollRoh(),p=gvLs(OB_KEY),er=gvLs(ER_KEY)||{},N,z=[],f=[],a,b,l,x,h=dpHeute(),bleibt='nicht im Paket, bleibt';
+  for(i=0;i<r.teile.length;i++) T[r.teile[i].k]=r.teile[i].daten;
+  function datum(v){ return v?dpDatumTxt(String(v).substring(0,10)):'--'; }
+  function zeile(n,hier,neu){ z.push([n,hier,(neu===bleibt&&(hier==='--'||hier==='keine'||hier==='nicht erfasst'||hier==='0'))?hier:neu]); }
+  function aus(o){ var n=0,y; for(y=0;y<AUS_FELDER.length;y++) n+=(o&&o[AUS_FELDER[y]])||0; return n; }
+  function geld(v,st){ return v===null||v===undefined?'nicht erfasst':bestEur(v)+(st?', '+datum(st):''); }
+  /* juenger, oder vom selben Tag mit anderem Inhalt: steht hier und fehlt im Paket */
+  function juenger(n,st,stN,anders,immer){ st=String(st||'').substring(0,10); stN=String(stN||'').substring(0,10); if(!anders) return; if(immer||st>stN) f.push(n+(st?' vom '+datum(st):'')); else if(st===stN) f.push(n+(st?' vom '+datum(st):'')+' mit anderen Angaben'); }
+  N=(T.depot||[]).concat(T.etf||[]);
+  zeile('Ger\u00e4t',geraetName(false)||'ohne Namen',(d.meta&&d.meta.geraet)||'ohne Namen');
+  zeile('Stand','jetzt',paketZeit(d.exported));
+  zeile('Buchungen',String(tx.length),(T.depot===null&&T.etf===null)?bleibt:String(N.length));
+  zeile('Letzte Buchung',datum(paketMax(tx,'d')),datum(paketMax(N,'d')));
+  zeile('Bargeld',geld(q.cash,q.cashStand),T.cash===null?bleibt:geld(T.cash.betrag,T.cash.stand));
+  zeile('Werte au\u00dferhalb',q.da&&aus(q.aus)>0?geld(aus(q.aus),q.stand):'keine',T.ausserhalb===null?bleibt:(aus(T.ausserhalb)>0?geld(aus(T.ausserhalb),T.ausserhalb.stand):'keine'));
+  zeile('Letzter Monatsentscheid',datum(paketMax(m.eintraege,'datum')),T.monat===null?bleibt:datum(paketMax(T.monat.eintraege||[],'datum')));
+  zeile('Mischung (Soll) vom',datum(s&&s.stand),T.soll===null?bleibt:datum(T.soll.stand));
+  zeile('Profil vom',datum(p&&p.datum),T.profil===null?bleibt:datum(T.profil.datum));
+  /* Buchungen: mehrfach gleiche zaehlen einzeln */
+  l=[];
+  [['depot',dpTxLoad()],['etf',etfTxLoad()]].forEach(function(y){
+    var da={},k,n; if(T[y[0]]===null) return;
+    for(n=0;n<T[y[0]].length;n++){ x=T[y[0]][n]; k=[x.t,x.d,x.typ,x.n,x.px].join('|'); da[k]=(da[k]||0)+1; }
+    for(n=0;n<y[1].length;n++){ x=y[1][n]; k=[x.t,x.d,x.typ,x.n,x.px].join('|'); if(da[k]>0) da[k]--; else l.push(x); }
+  });
+  if(l.length) f.push(paketZahl(l.length,'Buchung','Buchungen')+' (letzte '+datum(paketMax(l,'d'))+')');
+  if(T.monat!==null){
+    a=m.eintraege; b=T.monat.eintraege||[]; l=[];
+    for(i=0;i<a.length;i++){ x=false; for(j=0;j<b.length;j++) if(b[j]&&a[i]&&b[j].datum===a[i].datum&&b[j].stand===a[i].stand&&meKaeufe(b[j]).length>=meKaeufe(a[i]).length) x=true; if(!x) l.push(a[i]); }
+    if(l.length) f.push(paketZahl(l.length,'Monatsentscheid','Monatsentscheide')+' (letzter '+datum(paketMax(l,'datum'))+')');
+    a=Array.isArray(m.pruefentscheide)?m.pruefentscheide:[]; b=Array.isArray(T.monat.pruefentscheide)?T.monat.pruefentscheide:[]; l=0;
+    for(i=0;i<a.length;i++){ x=false; for(j=0;j<b.length;j++) if(b[j]&&a[i]&&b[j].t===a[i].t&&b[j].stand===a[i].stand&&(!a[i].zurueck||b[j].zurueck)) x=true; if(!x) l++; }
+    if(l) f.push(paketZahl(l,'Entscheid','Entscheide')+' Halten oder Verkaufen');
+    a=m.param.kauftag; b=(T.monat.param&&T.monat.param.kauftag)||{}; for(i in a) if(a.hasOwnProperty(i)&&i>=h.substring(0,7)&&b[i]!==a[i]) f.push('Kauftag '+datum(a[i]));
+    a=paketObj(m.kaufdatum_echt)?m.kaufdatum_echt:{}; b=T.monat.kaufdatum_echt||{}; l=[]; for(i in a) if(a.hasOwnProperty(i)&&b[i]!==a[i]) l.push(i);
+    if(l.length) f.push('Kaufdatum '+l.join(', '));
+  }
+  if(T.cash!==null&&q.cash!==null) juenger('Bargeld',q.cashStand,T.cash.stand,q.cash!==T.cash.betrag,T.cash.betrag===null);
+  if(T.ausserhalb!==null&&q.da){ a={}; for(i=0;i<AUS_FELDER.length;i++) if(q.aus[AUS_FELDER[i]]>0) a[AUS_FELDER[i]]=q.aus[AUS_FELDER[i]]; juenger('Werte au\u00dferhalb',q.stand,T.ausserhalb.stand,paketAnders(a,T.ausserhalb)); }
+  if(T.soll!==null&&s) juenger('Mischung, Papiere, Steuer und Grenzen',s.stand,T.soll.stand,paketAnders(s,T.soll.o));
+  if(T.profil!==null&&p) juenger('Profil',p.datum,T.profil.datum,paketAnders(p,T.profil));
+  if(T.ersatz!==null){ l=[]; for(i in er) if(er.hasOwnProperty(i)&&paketAnders(er[i],T.ersatz[i])) l.push(i); if(l.length) f.push('Ersatzpapier f\u00fcr '+l.join(', ')); }
+  for(i=0,j=0;i<r.teile.length;i++) j+=r.teile[i].verw||0;
+  return {zeilen:z,fehlt:f,verw:j,leer:tx.length===0&&m.eintraege.length===0&&q.cash===null&&!s};
+}
+function paketQuittung(r){ var n=0,a=[],i,t; for(i=0;i<r.teile.length;i++){ t=r.teile[i]; if(t.daten===null) continue; if(t.k==='depot'||t.k==='etf') n+=t.n; else a.push({soll:'Mischung, Papiere, Steuer und Grenzen',monat:'Monatsentscheide',ausserhalb:'Werte au\u00dferhalb'}[t.k]||t.nm); } return [paketZahl(n,'Buchung','Buchungen')].concat(a).join(', '); }
+var PAKET_NEU=null;  /* gepruefte Datei, wartet auf Uebernehmen oder Abbrechen; nur Speicher der Seite */
+function paketAnsicht(){
+  var e=document.getElementById('paket-ansicht'),g=document.getElementById('paket-haupt'),v,h='',i;
+  if(!e) return;
+  if(g) g.style.display=PAKET_NEU?'none':'';
+  if(!PAKET_NEU){ e.innerHTML=''; return; }
+  v=paketVergleich(PAKET_NEU.d,PAKET_NEU.r);
+  if(v.fehlt.length) h+='<div id="paket-warn">Auf diesem Ger\u00e4t gibt es Eintr\u00e4ge, die im Paket fehlen: '+etfEsc(v.fehlt.join('; '))+'. \u00dcbernimmst Du, sind sie hier weg.</div>';
+  else if(!v.leer) h+='<div id="paket-gut">Im Paket fehlt kein Eintrag dieses Ger\u00e4ts.</div>';
+  if(v.verw) h+='<div id="paket-verw" style="color:#ffcf70">'+paketZahl(v.verw,'Buchung im Paket ist ung\u00fcltig und wird','Buchungen im Paket sind ung\u00fcltig und werden')+' nicht \u00fcbernommen.</div>';
+  h+='<table id="paket-tab"><tr><th></th><th>Dieses Ger\u00e4t</th><th>Aus der Datei</th></tr>';
+  for(i=0;i<v.zeilen.length;i++) h+='<tr><td>'+v.zeilen[i][0]+'</td><td>'+etfEsc(v.zeilen[i][1])+'</td><td>'+etfEsc(v.zeilen[i][2])+'</td></tr>';
+  h+='</table><div style="font-size:11px;color:#9fb0c0;margin-bottom:4px">Die Angaben aus dem Paket ersetzen die Angaben auf diesem Ger\u00e4t. Der Wertverlauf ist nicht im Paket und bleibt.'+(snapLesen('stockiq_snapshots_v1').length<30?' Du \u00fcbertr\u00e4gst ihn unter \u201e'+ddLink('verlauf','Verlauf sichern und importieren')+'\u201c.':'');
+  if(gvLs(PAKET_IMP_KEY)===null&&snapLesen('stockiq_snapshots_v1').length) h+=' <button type="button" class="dd-klein" id="paket-verlauf" onclick="snapExport()">Verlauf sichern</button>';
+  /* S791 N-1: mit Warnung ist Sichern der Hauptknopf und steht zuerst */
+  h+='</div>'+(v.fehlt.length?'<button type="button" class="paket-k" id="paket-erst" onclick="bestPaketExport()">Erst dieses Ger\u00e4t sichern</button><button type="button" class="paket-k paket-k2" id="paket-ja" onclick="bestPaketUebernehmen()">Trotzdem \u00fcbernehmen</button>':'<button type="button" class="paket-k" id="paket-ja" onclick="bestPaketUebernehmen()">\u00dcbernehmen</button>')
+    +'<button type="button" class="paket-k paket-k2" id="paket-nein" onclick="bestPaketAbbrechen()">Abbrechen</button>';
+  e.innerHTML=h;
+}
+function bestPaketAbbrechen(){ PAKET_NEU=null; paketAnsicht(); paketMeldung('Abgebrochen. Nichts ge\u00e4ndert.'); }
+function bestPaketUebernehmen(){
+  var d=PAKET_NEU?PAKET_NEU.d:null,x;
+  if(!d) return false;
+  PAKET_NEU=null; paketMeldung('');
+  x=bestPaketImportData(d); paketAnsicht();
+  return x.ok;
+}
+/* Datei gelesen: Paket v3 pruefen und vergleichen, nichts schreiben; Teil-Exporte wie bisher */
+function bestPaketEinlesen(data){
+  var r;
+  PAKET_NEU=null; paketMeldung('');
+  if(!paketObj(data)||data.version!=='stockiq_bestand_v3'){ paketAnsicht(); return bestPaketImportData(data); }
+  r=bestPaketPruefen(data);
+  if(r.fehler.length) paketMeldung('Datei fehlerhaft, nichts \u00fcbernommen: '+r.fehler.join('; ')+'.',true);
+  else { PAKET_NEU={d:data,r:r}; BEST_IMP_QUITTUNG=''; ddPaket(); }
+  paketAnsicht();
+  return {art:'v3',ok:false,wartet:!r.fehler.length};
+}
+/* Kopfzeile (A-8), Rueckgaengig (A-6), Teilen-Knopf (A-2), Quittung */
+function ddPaket(){
+  var i=gvLs(PAKET_IMP_KEY),v=gvLs(VOR_KEY),e=document.getElementById('dd-uebern');
+  if(e){ e.style.display=(i&&i.letzter)?'block':'none'; e.textContent=(i&&i.letzter)?'\u00dcbernommen am '+ddDatum(i.letzter)+(i.geraet?' von '+i.geraet:'')+(i.stand?' (Stand '+paketZeit(i.stand)+')':''):''; }
+  e=document.getElementById('paket-zurueck');
+  if(e){ e.style.display=v?'block':'none'; e.innerHTML=v?'Der Stand vor der \u00dcbernahme vom '+etfEsc(ddDatum(v.am))+' ist noch da. <button type="button" class="dd-klein" id="paket-rueck" onclick="bestPaketZurueck()">R\u00fcckg\u00e4ngig</button>':''; }
+  e=document.getElementById('paket-teilen'); if(e) e.style.display=paketEndung()?'':'none';
+  e=document.getElementById('best-import-quittung'); if(e) e.textContent=BEST_IMP_QUITTUNG||'';
+}
+/* Kern der Weiche; Rueckgabe {art, ok, quittung[]} (fuer Tests). v3 schreibt ohne Rueckfrage: gefragt hat die Ansicht davor (S791 A-5). */
 function bestPaketImportData(data){
-  var v,r,q,txt,i,erster;
+  var v,r,q,alt,vor;
   if(Array.isArray(data)&&data.length&&data[0]&&data[0].date&&data[0].tickers){ alert('Diese Datei ist ein Verlauf. Bitte "Verlauf importieren" nutzen. Nichts importiert.'); return {art:'verlauf',ok:false}; }
   v=(paketObj(data))?data.version:undefined;
   if(v==='stockiq_depot_v2'||(v===undefined&&(Array.isArray(data)||paketObj(data)))){
@@ -7137,17 +7326,15 @@ function bestPaketImportData(data){
   if(v!=='stockiq_bestand_v3'){ alert('Unbekannte Datei'+(v?' (Kennung '+String(v)+')':'')+'. Nichts importiert.'); return {art:'fremd',ok:false}; }
   r=bestPaketPruefen(data);
   if(r.fehler.length){ alert('Paket abgewiesen, nichts geschrieben:\n- '+r.fehler.join('\n- ')); return {art:'v3',ok:false,fehler:r.fehler}; }
-  erster=(gvLs(PAKET_IMP_KEY)===null);
-  if(erster&&confirm('Vorher Verlauf sichern?\n\nOK: Der Verlauf wird jetzt als Datei gesichert (wie der Knopf "Verlauf sichern"); danach geht es weiter.\nAbbrechen: ohne Sicherung weiter.')) snapExport();
-  txt=[]; for(i=0;i<r.teile.length;i++) txt.push(bestPaketTeilTxt(r.teile[i]));
-  if(!confirm('Import Paket'+(data.meta&&data.meta.geraet?' vom Ger\u00e4t '+data.meta.geraet:'')+(data.exported?' ('+String(data.exported).substring(0,10)+')':'')+':\n- '+txt.join('\n- ')+'\n\nDie Teile aus der Datei ersetzen den Speicher dieses Browsers. Fortfahren?')) return {art:'v3',ok:false};
+  alt=vorStand(); vor=ddRoh(VOR_KEY);
+  function zurueck(t){ var w={},g; w[VOR_KEY]=vor; try{ localStorage.removeItem(VOR_KEY); }catch(e0){} g=vorSetzen(alt); g=vorSetzen(w)&&g; paketNeuZeichnen(); vorSetzen(alt); t+=g?' Alles ist wie vorher.':' Auch der alte Stand lie\u00df sich nicht ganz zur\u00fcckschreiben. Sichere Deine Daten, bevor Du weitermachst.'; paketMeldung(t,true); return {art:'v3',ok:false,fehler:[t]}; }
+  if(!gvSchreiben(VOR_KEY,{am:dpHeute(),nach:null,werte:alt})) return zurueck('Nicht \u00fcbernommen: Der Speicher dieses Browsers ist voll.');
   q=bestPaketSchreiben(r);
-  gvSchreiben(PAKET_IMP_KEY,{letzter:dpHeute(),geraet:(data.meta&&data.meta.geraet)?data.meta.geraet:null});
-  try{ var pr=gvLs(OB_KEY); if(pr){ renderProfileBadge(pr); var ov=document.getElementById('onboarding-overlay'); if(ov) ov.style.display='none'; } }catch(e1){}
-  BEST_IMP_QUITTUNG='Import Paket '+dpDatumTxt(dpHeute())+': '+q.join('; ')+'. Der Teil lage wird nicht gelesen.';
-  try{ initBestand(); }catch(e2){}
-  try{ meRender(); }catch(e3){}
-  alert('Import Paket:\n- '+q.join('\n- '));
+  if(!q.fehler.length&&!gvSchreiben(PAKET_IMP_KEY,{letzter:dpHeute(),geraet:(data.meta&&data.meta.geraet)?String(data.meta.geraet):null,stand:typeof data.exported==='string'?data.exported:null})) q.fehler.push('Vermerk');
+  if(q.fehler.length) return zurueck('Nicht \u00fcbernommen: Schreiben ging nicht ('+q.fehler.join(', ')+').');
+  BEST_IMP_QUITTUNG='\u00dcbernommen am '+dpDatumTxt(dpHeute())+': '+paketQuittung(r)+'.';
+  paketNeuZeichnen();
+  gvSchreiben(VOR_KEY,{am:dpHeute(),nach:vorMarke(),werte:alt}); ddPaket();
   return {art:'v3',ok:true,quittung:q};
 }
 var BEST_IMP_QUITTUNG='';
@@ -7157,8 +7344,8 @@ function bestPaketImport(evt){
   rd=new FileReader();
   rd.onload=function(e){
     var d;
-    try{ d=JSON.parse(e.target.result); }catch(err){ alert('Import abgewiesen: keine JSON-Datei. Nichts importiert.'); return; }
-    bestPaketImportData(d);
+    try{ d=String(e.target.result); if(d.charCodeAt(0)===65279) d=d.substring(1); d=JSON.parse(d); }catch(err){ PAKET_NEU=null; paketAnsicht(); paketMeldung('Die Datei ist unvollst\u00e4ndig oder keine StockIQ-Datei. Nichts \u00fcbernommen.',true); return; }
+    bestPaketEinlesen(d);
   };
   rd.readAsText(file);
   evt.target.value='';
@@ -7190,7 +7377,7 @@ function bestRender(){
   bestOben();
   dpRenderRisk();
   uebRender();  /* S606 T-3 */
-  var iq=document.getElementById('best-import-quittung'); if(iq) iq.innerHTML=BEST_IMP_QUITTUNG?etfEsc(BEST_IMP_QUITTUNG):'';  /* S606 T-9 */
+  var iq=document.getElementById('best-import-quittung'); if(iq) iq.textContent=BEST_IMP_QUITTUNG||'';  /* S606 T-9 */
   ddZeilen();
 }
 function bestOben(){ var v=bestVerlaufDaten(); dpRenderSummary(v); dpRenderChart(v); snapAlttageZeigen(); }  /* S661 B-7 */
@@ -10821,7 +11008,7 @@ function meRenderForm(){
   h+='<div style="font-size:11px;color:#cfe0f0;margin:6px 0 4px">Grund '+(meKaufAbw(c,kt)?'<b style="color:#ffab00">(Pflicht: Abweichung vom Vorschlag)</b>':'(bei Verkaufswahl empfohlen)')+'<br><textarea id="me-grund" data-mk="grund" rows="2" style="width:100%;box-sizing:border-box;background:#0a1628;border:1px solid #1a3050;color:#dce8f5;font-size:11px;border-radius:4px;padding:3px"></textarea></div>';
   h+='<div id="me-herkunft-grp" class="buch-herkunft" style="font-size:11px;color:#cfe0f0;margin:6px 0 4px;line-height:1.8">'+buchHerkunftHtml('me',ME_UI.herkunft)+'</div>';  /* S624 W-4 */
   h+='<button type="button" id="me-buchen" onclick="meBuchen()" style="padding:6px 14px;background:#001a30;border:1px solid #00e57a;border-radius:5px;color:#00e57a;font-size:11px;cursor:pointer">Buchen und protokollieren</button> <button type="button" id="me-verwerfen" onclick="meFormVerwerfen()" style="padding:6px 14px;background:transparent;border:1px solid #1a3050;border-radius:5px;color:var(--mut);font-size:11px;cursor:pointer">Eingaben verwerfen</button> <span id="me-msg" style="font-size:11px;color:#ffab00"></span>';
-  h+='<div style="margin-top:8px;font-size:10px;color:#9fb0c0"><button type="button" id="me-paket-btn" onclick="bestPaketExport()" style="padding:4px 12px;background:transparent;border:1px solid #00e57a;border-radius:5px;color:#00e57a;font-size:10px;cursor:pointer">&#8595; Exportpaket</button> Datei f&uuml;r den Berater; sie entsteht nur auf diesem Ger&auml;t.</div>';  /* S572 A-4 */
+  h+='<div style="margin-top:8px;font-size:10px;color:#9fb0c0"><button type="button" id="me-paket-btn" onclick="bestPaketExport()" style="padding:4px 12px;background:transparent;border:1px solid #00e57a;border-radius:5px;color:#00e57a;font-size:10px;cursor:pointer">Als Datei speichern</button> '+ddLink('sicherung',ME_EIN.uebE)+'</div>';  /* S572 A-4 */
   el.innerHTML=h;
   meFormZurueck(el);  /* S606 T-10 */
   buchHinweis('me');  /* S624 */
@@ -11074,6 +11261,7 @@ var ME_EIN={kopf:'Dein Monatsentscheid \u2013 {m}',kopfKauftag:'Dein Kauftag:',e
   eOffen:'Erst bei Deiner Bank kaufen, dann hier eintragen. StockIQ gibt keine Order auf.',eKauf:'Kauf eintragen',eKauf2:'K\u00e4ufe eintragen',eVerkKauf:'Verkauf und Kauf eintragen',eVerkKauf2:'Verkauf und K\u00e4ufe eintragen',
   eGebucht:'Erledigt am {d}. N\u00e4chster Kauftag: {n}.',eNichts:'Diesen Monat nichts tun',eGrund:'Grund',
   dVoll:'Deine Daten: vollst\u00e4ndig, Bargeld vom {d}.',dFehlt1:'Deine Daten: {n} fehlt.',dFehltN:'Deine Daten: {n} fehlen.',dAnsehen:'Ansehen',
+  uebF:'Du nutzt StockIQ schon auf einem anderen Ger\u00e4t?',uebK:'Daten \u00fcbernehmen',uebE:'Auf anderes Ger\u00e4t bringen',  /* S791 A-7 */
   bEinr:'Einrichtung \u00e4ndern',bHinweis:'Ohne diese Angabe ist der Vorschlag nur ein Hinweis.',
   fuss:'Vorschlag einer Regel, kein Rat. Du entscheidest.',fussK:'Wie die Regel arbeitet',
   ciKopf:'Schritt {i} von 5',ciUeb:'So \u00fcbernehmen',ciAend:'\u00c4ndern',ciWeiter:'Weiter',ciEintr:'Eintragen',ciFehlt:'fehlt',
@@ -11349,7 +11537,7 @@ function meEinKaufBlock(c,st){
 /* ---- Block 3 Erledigt? (D-7; Knopf 'Diesen Monat nichts tun' nach Messauftrag 4, Grund Pflicht, nicht vorbelegt) ---- */
 function meEinErledigtBlock(c){
   var b=meBuchungTag(c),h='';
-  if(b) h+=meEz(meEf(ME_EIN.eGebucht,{d:b,n:dpDatumTxt(meEinNaechsterKauftag(c))}),null,'me-ein-antwort');
+  if(b) h+=meEz(meEf(ME_EIN.eGebucht,{d:b,n:dpDatumTxt(meEinNaechsterKauftag(c))}),null,'me-ein-antwort')+'<div style="font-size:12px;margin-top:4px">'+ddLink('sicherung',ME_EIN.uebE)+'</div>';  /* S791 A-7 */
   else {
     h+=meEz(ME_EIN.eOffen,null,'me-ein-eoffen')+meEk(meTgVl(c).length===2?(meVkGewaehlt()?ME_EIN.eVerkKauf2:ME_EIN.eKauf2):(meVkGewaehlt()?ME_EIN.eVerkKauf:ME_EIN.eKauf),'meEinBuchung()','me-ein-buchen');
     h+='<div class="me-ein-nichts" style="font-size:11px;color:#9fb0c0;margin-top:6px"><label>'+ME_EIN.eGrund+' <input type="text" id="me-ein-nichts-grund" oninput="meEinNichtsPruef()" style="background:#0a1628;border:1px solid #1a3050;color:#dce8f5;font-size:11px;border-radius:4px;padding:2px 4px;width:220px;max-width:60%"></label> '
@@ -11402,7 +11590,8 @@ var ME_ZIEL={
   bargeld:{tab:6,punkt:'bargeld',feld:'best-aus-cash'},
   buchung:{tab:6,punkt:'buchung',auf:'dp-add-box',zu:'etf-add-box',feld:'dp-typ'},
   buchung_etf:{tab:6,punkt:'buchung',auf:'etf-add-box',zu:'dp-add-box',feld:'etf-typ'},
-  sicherung:{tab:6,punkt:'sicherung',feld:'best-paket-btn'},
+  sicherung:{tab:6,punkt:'sicherung',feld:function(){ return PAKET_NEU?'paket-nein':(paketEndung()?'paket-teilen':'best-paket-btn'); }},
+  uebernehmen:{tab:6,punkt:'sicherung',feld:function(){ return PAKET_NEU?'paket-nein':'best-paket-imp'; }},  /* S791 A-7 */
   profil:{tab:6,overlay:true,feld:'dd-k-profil'},
   mischung:{tab:6,punkt:'mischung',feld:'dp-soll-ks-AKTIEN'},
   papiere:{tab:6,punkt:'papiere',feld:function(){ return 'dp-soll-rp-'+(ddPapFehlt()[0]||'ANLEIHEN'); }},  /* S790 A-2: erste fehlende Anlageart */
@@ -11521,6 +11710,7 @@ function ddZeilen(){
   ddAuch('dd-soll-auch',a); ddAuch('dd-aus-auch',(DD_OFFEN==='bargeld'&&ddUngesp('ausserhalb'))?['Werte au\u00dferhalb des Depots']:((DD_OFFEN==='ausserhalb'&&ddUngesp('bargeld'))?['Bargeld']:[]));
   ddSpruenge();
   ddTabPunkt();
+  ddPaket();  /* S791 */
 }
 function ddAuch(id,a){ var e=document.getElementById(id); if(e) e.textContent=a.length?'Speichern umfasst auch Deine \u00c4nderungen in: '+a.join(', ')+'.':''; }
 function ddKnopf(k){ if(DD_OFFEN===k) ddZu(); else { if(k==='buchung'){ document.getElementById('dp-add-box').open=true; document.getElementById('etf-add-box').open=false; } ddAuf(k); } }
@@ -11577,9 +11767,10 @@ var KURZ_KAUFTAG=[
   ['Lies \u201eKaufen?\u201c. Dort stehen bis zu zwei Aktien mit Betrag und Risiko, oder warum es diesmal keine gibt.',[]],
   ['Ist Dein Aktienanteil voll, kannst Du tauschen. Trage vorher Kirchensteuer und Freibetrag ein.',[['steuer','Steuer']]],
   ['Kaufe oder verkaufe bei Deiner Bank. Trage es danach im Monatsentscheid unter \u201eErledigt?\u201c ein.',[['erledigt','Erledigt?']]],
-  ['Speichere das Exportpaket. Das ist Deine Sicherung.',[['sicherung','Sicherung']]]];
-var KURZ_REGEL='Ein Kauftag je Monat, nie der 31.12. F\u00e4llt er aus, hole ihn nach. Weichst Du vom Vorschlag ab, nenne beim Eintragen den Grund. Nimm immer dasselbe Ger\u00e4t: Deine Angaben bleiben im Browser und werden nicht abgeglichen.';
-var KURZ_APP='\u00d6ffne die Seite im Browser und lege sie \u00fcber Teilen auf den Home-Bildschirm. Browser und Symbol k\u00f6nnen getrennte Speicher haben. Nutze deshalb immer denselben Weg. Hast Du schon Daten eingetragen, erstelle vorher das Exportpaket und importiere es danach.';
+  ['Sichere Deine Daten: teilen oder als Datei speichern. So kommen sie auch auf ein anderes Ger\u00e4t.',[['sicherung','Sicherung']]]];
+var KURZ_REGEL='Ein Kauftag je Monat, nie der 31.12. F\u00e4llt er aus, hole ihn nach. Weichst Du vom Vorschlag ab, nenne beim Eintragen den Grund.';
+var KURZ_GERAET='Deine Angaben bleiben im Browser und werden nicht abgeglichen. Auf ein anderes Ger\u00e4t bringst Du sie unter \u201eSicherung und anderes Ger\u00e4t\u201c: hier \u201eTeilen\u201c oder \u201eAls Datei speichern\u201c, dort \u201eDatei w\u00e4hlen\u201c und \u201e\u00dcbernehmen\u201c. Trage danach nur auf einem der Ger\u00e4te weiter ein.';
+var KURZ_APP='\u00d6ffne die Seite im Browser und lege sie \u00fcber Teilen auf den Home-Bildschirm. Browser und Symbol k\u00f6nnen getrennte Speicher haben. Nutze deshalb immer denselben Weg. Hast Du schon Daten eingetragen, speichere sie vorher unter \u201eSicherung und anderes Ger\u00e4t\u201c als Datei. W\u00e4hle die Datei danach dort aus, wo Du die Seite k\u00fcnftig nutzt.';
 /* D-3, C-7: Meldung der Seite, Handlung, Sprung */
 var KURZ_MELDUNG=[
   ['\u201eDeine Daten: \u2026 fehlt\u201c','\u00d6ffne den gelb markierten Punkt und trage die Angabe ein.','fehl'],
@@ -11599,6 +11790,7 @@ function kurzHtml(){
   h+=u+'So gehst Du am Kauftag vor</div>';
   for(i=0;i<KURZ_KAUFTAG.length;i++){ x=KURZ_KAUFTAG[i]; b=''; for(j=0;j<x[1].length;j++) b+=kurzKnopf(x[1][j][0],x[1][j][1]); h+='<div class="dd-kz">'+(i+1)+'. '+x[0]+b+'</div>'; }
   h+='<div class="dd-kz">'+KURZ_REGEL+'</div>';
+  h+=u+'Auf ein anderes Ger\u00e4t</div><div class="dd-kz">'+KURZ_GERAET+'</div>';  /* S791 N-5 */
   h+=u+'Die Seite sagt \u2026 das tust Du</div>';
   for(i=0;i<KURZ_MELDUNG.length;i++){ x=KURZ_MELDUNG[i]; h+='<div class="dd-kz">'+x[0]+': '+x[1]+(x[2]==='fehl'?'<span id="kurz-fehl"></span>':kurzKnopf(x[2],'\u00d6ffnen'))+'</div>'; }
   h+=u+'Als App nutzen</div><div class="dd-kz">'+KURZ_APP+'</div>';
@@ -11704,7 +11896,8 @@ function meEinfachRender(c){
   h+='<div class="me-ein-kauftag" style="font-size:11px;color:#9fb0c0;margin-bottom:6px">'+ME_EIN.kopfKauftag+' <input type="date" id="me-ein-kauftag" value="'+c.kd.datum+'" onchange="meKauftagSetzen(this)" onkeydown="if(event.keyCode===13)meKauftagSetzen(this)" style="background:#0a1628;border:1px solid #1a3050;color:#dce8f5;font-size:11px;border-radius:4px;padding:1px 3px">'+meKtHeuteK()+'</div>'+meKtWarn(c);  /* S702 (T-11) */
   if(ME_UI.quittung) h+='<div id="me-ein-quittung" style="font-size:11px;color:#00e57a;margin-bottom:8px">'+ME_UI.quittung+'</div>';
   if(s) h+=meCiHtml(s,st,c);
-  else h+=meEinVerkaufBlock(c)+meEinKaufBlock(c,st)+meEinTauschBlock(c)+meEinErledigtBlock(c);  /* S785 (N38) */
+  if(!st[5]) h+='<div id="me-ueb" style="font-size:12px;color:#cfe0f0;margin:8px 0">'+ME_EIN.uebF+' '+ddLink('uebernehmen',ME_EIN.uebK)+'</div>';  /* S791 A-7 */
+  if(!s) h+=meEinVerkaufBlock(c)+meEinKaufBlock(c,st)+meEinTauschBlock(c)+meEinErledigtBlock(c);  /* S785 (N38) */
   h+=meEinBestand()+meEinFuss();
   el.innerHTML=h;
 }
@@ -12100,7 +12293,7 @@ function rBondETF(){
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
       <div>
         <div style="font-size:16px;font-weight:800;color:#dce8f5">&#128203; Berichte</div>
-        <div style="font-family:monospace;font-size:10px;color:var(--mut)">StockIQ v6.6.83 &middot; Daten aus scores.json</div>
+        <div style="font-family:monospace;font-size:10px;color:var(--mut)">StockIQ v6.6.84 &middot; Daten aus scores.json</div>
       </div>
       <button id="rpt-close-btn" onclick="rptClose()" style="background:rgba(255,255,255,.1);border:none;color:#dce8f5;font-size:18px;padding:6px 12px;border-radius:8px;cursor:pointer">&#10005;</button>
     </div>
@@ -12497,7 +12690,7 @@ function getSectorSignalsForSnapshot(macro) {
   };
 }
 </script>
-<div id="onboarding-overlay" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(6,10,16,.92);z-index:9000;align-items:center;justify-content:center"><div style="background:#0c1420;border:1px solid #1a2a3a;border-radius:16px;padding:24px;max-width:360px;width:90%"><div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:4px" id="ob-step-label">Schritt 1 / 3</div><div style="font-size:16px;font-weight:700;margin-bottom:16px;color:#dce8f5" id="ob-question">--</div><div id="ob-options" style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px"></div><div style="display:flex;justify-content:space-between;align-items:center"><button id="ob-back" onclick="obBack()" style="font-family:monospace;font-size:11px;padding:6px 14px;border-radius:8px;border:1px solid #1a2a3a;color:var(--mut);background:transparent;cursor:pointer">Zur&uuml;ck</button><button id="ob-next" onclick="obNext()" style="font-family:monospace;font-size:11px;padding:6px 14px;border-radius:8px;border:none;color:#000;background:var(--acc);cursor:pointer">Weiter</button></div></div></div>
+<div id="onboarding-overlay" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(6,10,16,.92);z-index:9000;align-items:center;justify-content:center"><div style="background:#0c1420;border:1px solid #1a2a3a;border-radius:16px;padding:24px;max-width:360px;width:90%"><div style="font-family:monospace;font-size:10px;color:var(--mut);margin-bottom:4px" id="ob-step-label">Schritt 1 / 3</div><div style="font-size:16px;font-weight:700;margin-bottom:16px;color:#dce8f5" id="ob-question">--</div><div id="ob-options" style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px"></div><div style="display:flex;justify-content:space-between;align-items:center"><button id="ob-back" onclick="obBack()" style="font-family:monospace;font-size:11px;padding:6px 14px;border-radius:8px;border:1px solid #1a2a3a;color:var(--mut);background:transparent;cursor:pointer">Zur&uuml;ck</button><button id="ob-next" onclick="obNext()" style="font-family:monospace;font-size:11px;padding:6px 14px;border-radius:8px;border:none;color:#000;background:var(--acc);cursor:pointer">Weiter</button></div><div id="ob-ueb" style="display:none;font-size:12px;color:#cfe0f0;margin-top:14px">Du nutzt StockIQ schon auf einem anderen Ger&#228;t? <a href="#" class="dd-link" onclick="obSchliessen();meZiel('uebernehmen');return false" style="color:#00c8f0">Daten &#252;bernehmen</a></div></div></div>
 <script>
 var OB_STEP=0;
 var OB_SEL=[null,null,null,null];
@@ -12539,6 +12732,7 @@ function showOnboarding(){
   OB_ALT=(p&&typeof p==='object')?p:null;
   OB_SEL=OB_ALT?[OB_ALT.horizont||null,OB_ALT.entnahmen||null,OB_ALT.orientierung||null,OB_ALT.verlust||null]:[null,null,null,null];
   obRender();
+  var ou=document.getElementById('ob-ueb'); if(ou) ou.style.display=(!OB_ALT&&ddLeer())?'block':'none';  /* S791 A-7 */
   var ov=document.getElementById('onboarding-overlay');if(ov){ov.style.display='flex';}
 }
 function obRender(){
